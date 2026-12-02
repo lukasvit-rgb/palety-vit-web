@@ -6,7 +6,8 @@ import { Menu, X } from "lucide-react";
 import { B } from "@/lib/base";
 
 const LINKS = [
-  { href: "/prodej-palet/", label: "Katalog palet" },
+  { href: "/prodej-palet/", label: "Prodej palet" },
+  { href: "/katalog/", label: "Katalog" },
   { href: "/vykup-palet/", label: "Výkup" },
   { href: "/opravene-palety/", label: "Opravy" },
   { href: "/kdo-jsme/", label: "Kdo jsme" },

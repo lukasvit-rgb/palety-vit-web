@@ -5,7 +5,7 @@ import { B } from "@/lib/base";
 import { HeroVideo } from "@/components/hero-video";
 
 const SERVICES = [
-  { title: "Prodej palet", text: "Použité EUR palety a další rozměry, většinou skladem.", link: "Projít katalog", href: "/prodej-palet/", img: B + "/foto/lv-87.jpg", alt: "Stoh použitých EUR palet v areálu" },
+  { title: "Prodej palet", text: "Použité EUR palety a další rozměry, většinou skladem.", link: "Více o prodeji", href: "/prodej-palet/", img: B + "/foto/lv-87.jpg", alt: "Stoh použitých EUR palet v areálu" },
   { title: "Výkup palet", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", link: "Prodat palety", href: "/vykup-palet/", img: B + "/foto/lv-80.jpg", alt: "Vykoupené palety připravené k třídění" },
   { title: "Opravy", text: "Opravujeme EUR palety s licencí EPAL i UIC.", link: "Poptat opravu", href: "/opravene-palety/", img: B + "/foto/lv-27.jpg", alt: "Špalíky palet se značkou CZ-0753 HT" },
   { title: "Doprava", text: "Po celé ČR, ideálně plný kamion.", link: "Domluvit dopravu", href: "/kontakt/", img: B + "/foto/lv-38.jpg", alt: "Palety naložené v kamionu" },
@@ -95,13 +95,13 @@ export default function Home() {
           <div className="beat">
             <h2 className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-tight tracking-[-0.015em]">Katalog palet</h2>
             <p className="mt-4 max-w-md text-[18px] leading-relaxed text-grey-light">EUR palety ve třech třídách, jednorázové palety, další rozměry, nástavce a víka. U každé najdete parametry a poptáte ji jedním klikem.</p>
-            <Link href="/prodej-palet/" className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">Projít katalog</Link>
+            <Link href="/katalog/" className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">Projít katalog</Link>
           </div>
           <div className="border-t border-line-dark">
             {KATEGORIE.map((k) => {
               const n = PRODUKTY.filter((p) => p.kat === k.id);
               return (
-                <Link key={k.id} href={`/prodej-palet/${n.length === 1 ? n[0].slug + "/" : "#katalog"}`} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line-dark py-5">
+                <Link key={k.id} href={n.length === 1 ? `/katalog/${n[0].slug}/` : `/katalog/#${k.id}`} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line-dark py-5">
                   <div>
                     <div className="text-[22px] font-semibold">{k.nazev}</div>
                     <div className="mt-1 text-[16px] text-grey-light">{k.text}</div>

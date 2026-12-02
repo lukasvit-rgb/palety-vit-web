@@ -30,7 +30,7 @@ export default async function ProduktStranka({ params }: { params: Promise<{ slu
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-6 pb-14 pt-10 md:grid-cols-[1fr_1fr] md:px-12 md:pb-20 md:pt-14">
           <div className="beat">
             <nav className="text-[14px] text-grey-light" aria-label="Drobečková navigace">
-              <Link href="/prodej-palet/" className="hover:text-white">Katalog palet</Link>
+              <Link href="/katalog/" className="hover:text-white">Katalog palet</Link>
               <span className="mx-2">/</span>
               <span>{kat.nazev}</span>
             </nav>
@@ -112,7 +112,7 @@ export default async function ProduktStranka({ params }: { params: Promise<{ slu
             <h2 className={`beat ${H2}`}>Další z kategorie {kat.nazev}</h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-3">
               {souvisejici.map((x) => (
-                <Link key={x.slug} href={`/prodej-palet/${x.slug}/`} className="group overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/40">
+                <Link key={x.slug} href={`/katalog/${x.slug}/`} className="group overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/40">
                   <ProduktObraz p={x} className="aspect-[4/3]" />
                   <div className="p-5">
                     <h3 className="text-[18px] font-semibold">{x.nazev}</h3>

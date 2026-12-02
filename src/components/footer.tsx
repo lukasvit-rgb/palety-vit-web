@@ -18,7 +18,8 @@ export function Footer() {
             <span className="block text-grey-light">Po–Pá 7:00–15:00</span>
           </div>
           <div className="text-[16px] leading-8 text-[#e3ddd3]">
-            <Link href="/prodej-palet/" className="block hover:text-white">Katalog palet</Link>
+            <Link href="/prodej-palet/" className="block hover:text-white">Prodej palet</Link>
+            <Link href="/katalog/" className="block hover:text-white">Katalog palet</Link>
             <Link href="/vykup-palet/" className="block hover:text-white">Výkup palet</Link>
             <Link href="/opravene-palety/" className="block hover:text-white">Opravené palety</Link>
             <Link href="/kdo-jsme/" className="block hover:text-white">Kdo jsme</Link>
