@@ -11,7 +11,7 @@ export function ProduktObraz({ p, className = "" }: { p: Produkt; className?: st
     );
   }
   return (
-    <div className={`flex items-center justify-center bg-[#efe9df] bg-[linear-gradient(rgba(22,19,20,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.07)_1px,transparent_1px)] bg-[length:16px_16px] ${className}`}>
+    <div className={`flex items-center justify-center bg-[#f6f3ee] bg-[linear-gradient(rgba(22,19,20,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.07)_1px,transparent_1px)] bg-[length:16px_16px] ${className}`}>
       <PalletSketch rozmer={p.rozmer} kind={p.kind} label={`Půdorys: ${p.nazev}`} className="h-[86%] max-h-[300px] w-auto" />
     </div>
   );

@@ -24,7 +24,7 @@ export default function KdoJsme() {
           <div className="beat px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
             <p className="text-[16px] text-grey-light">Kdo jsme</p>
             <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-              Jsme Lukáš a Ondřej, <span className="mark">bráchové od palet</span>
+              Jsme Lukáš a Ondřej, bráchové od palet
             </h1>
             <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">
               Palety Vít jsme založili na konci roku 2019 v Lomničce u Tišnova. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme.

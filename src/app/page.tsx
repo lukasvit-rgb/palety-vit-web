@@ -40,7 +40,7 @@ export default function Home() {
               Palety vám přivezeme, vykoupíme i opravíme. Nabídku pošleme nejpozději další pracovní den a dovezeme je tak, jak jsme se domluvili.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/kontakt/" className="rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">Poptat palety</Link>
+              <Link href="/kontakt/" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</Link>
               <Link href="/vykup-palet/" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Chci prodat palety</Link>
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap gap-3">
             <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
-            <Link href="/kontakt/" className="rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">Poptat palety</Link>
+            <Link href="/kontakt/" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</Link>
           </div>
         </div>
       </section>

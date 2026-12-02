@@ -35,7 +35,7 @@ export function PageHero({
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
           {cta && (
-            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">
+            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
               {cta.label}
             </Link>
           )}
@@ -54,12 +54,12 @@ export function PageHero({
             </h1>
             <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
             {cta && (
-              <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">
+              <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
                 {cta.label}
               </Link>
             )}
           </div>
-          <div className="rounded-[8px] bg-[#efe9df] bg-[linear-gradient(rgba(22,19,20,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.07)_1px,transparent_1px)] bg-[length:16px_16px] p-6 text-ink">
+          <div className="rounded-[8px] bg-[#f6f3ee] bg-[linear-gradient(rgba(22,19,20,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.07)_1px,transparent_1px)] bg-[length:16px_16px] p-6 text-ink">
             <p className="font-mono text-[13px] text-grey">Paleta EUR 1 · 1200 × 800 × 144 mm</p>
             {/* asset: brand-assets — výkres palety z brand kitu, dokreslí se čarou */}
             <PalletDrawing label={alt} />
@@ -78,7 +78,7 @@ export function PageHero({
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
           {cta && (
-            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">
+            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
               {cta.label}
             </Link>
           )}
@@ -102,7 +102,7 @@ export function CtaBand({ title, text, label = "Poptat palety", href = "/kontakt
         </div>
         <div className="flex flex-wrap gap-3">
           <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
-          <Link href={href} className="rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">{label}</Link>
+          <Link href={href} className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">{label}</Link>
         </div>
       </div>
     </section>

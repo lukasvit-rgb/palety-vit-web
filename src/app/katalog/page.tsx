@@ -17,7 +17,7 @@ export default function Katalog() {
         <div className="beat mx-auto max-w-[1280px] px-6 pb-12 pt-14 md:px-12 md:pb-16 md:pt-20">
           <p className="text-[16px] text-grey-light">Katalog</p>
           <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-            Katalog <span className="mark">palet</span>
+            Katalog palet
           </h1>
           <p className="mt-6 max-w-[36rem] text-[18px] leading-[1.6] text-[#d8d1c6]">Vyberte druh, řekněte nám počet a místo. Nabídku pošleme nejpozději další pracovní den.</p>
           <nav className="mt-10 flex flex-wrap gap-2" aria-label="Kategorie katalogu">

@@ -33,7 +33,7 @@ export function PalletSketch({ rozmer, kind, label, className = "" }: { rozmer: 
         {kind === "nastavec" && (
           <>
             <rect className="ln" pathLength={1} x={x0} y={y0} width={w} height={h} strokeWidth={2} fill={WOOD} />
-            <rect className="ln" pathLength={1} x={x0 + frame} y={y0 + frame} width={w - 2 * frame} height={h - 2 * frame} strokeWidth={2} fill="#efe9df" />
+            <rect className="ln" pathLength={1} x={x0 + frame} y={y0 + frame} width={w - 2 * frame} height={h - 2 * frame} strokeWidth={2} fill="#f6f3ee" />
             {[[x0, y0], [x0 + w - frame, y0], [x0, y0 + h - frame], [x0 + w - frame, y0 + h - frame]].map(([x, y], i) => (
               <rect key={i} className="fi" x={x} y={y} width={frame} height={frame} fill={INK} />
             ))}

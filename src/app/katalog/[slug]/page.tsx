@@ -39,7 +39,7 @@ export default async function ProduktStranka({ params }: { params: Promise<{ slu
             </h1>
             <p className="mt-5 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{p.kratce}. Většinou skladem v Lomničce u Tišnova.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={poptat} className="rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">Poptat tuto paletu</Link>
+              <Link href={poptat} className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat tuto paletu</Link>
               <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
             </div>
           </div>

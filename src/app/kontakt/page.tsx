@@ -17,7 +17,7 @@ export default function Kontakt() {
         <div className="beat mx-auto max-w-[1280px] px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
           <p className="text-[16px] text-grey-light">Kontakt</p>
           <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-            Zavolejte, <span className="mark">nebo napište</span>
+            Zavolejte, nebo napište
           </h1>
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             <a href="tel:+420730154501" className="border-t border-line-dark pt-4">
@@ -72,7 +72,7 @@ export default function Kontakt() {
           <label className="grid gap-1.5 text-[16px]">Druh a počet palet<input className={field} name="palety" placeholder="např. EUR A, 561 ks na sobě" /></label>
           <label className="grid gap-1.5 text-[16px]">Místo<input className={field} name="misto" placeholder="obec nebo PSČ" /></label>
           <label className="grid gap-1.5 text-[16px]">Poznámka<textarea className={`${field} min-h-[110px]`} name="poznamka" /></label>
-          <button type="submit" className="mt-2 rounded-[3px] bg-ink px-6 py-4 font-semibold text-white transition-colors hover:bg-black">Poslat poptávku</button>
+          <button type="submit" className="mt-2 rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poslat poptávku</button>
         </form>
         <PrefillPaleta />
       </section>

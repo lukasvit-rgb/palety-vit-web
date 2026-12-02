@@ -17,7 +17,7 @@ const SCRIPTS = [{ src: B + "/vykup/js/qrcode.js" }, { src: B + "/vykup/js/calc.
 export default function Soukromnici() {
   return (
     <>
-      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=10"} />
+      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=11"} />
       <div className="vk" dangerouslySetInnerHTML={{ __html: html }} />
       <LegacyScripts scripts={SCRIPTS} />
     </>

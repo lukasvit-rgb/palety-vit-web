@@ -481,8 +481,8 @@
 .vk .pimg img{height:100%;transform:none!important}
 .vk .way:hover img{transform:none}
 /* Růžová jen jako fix (směr webu, fáze 1): tlačítka černá, ukazatele bílé */
-.vk .btn-signal,.vk .forkc .go,.vk .pick .go{background:#161314!important;color:#fff!important}
-.vk .btn-signal:hover,.vk .forkc .go:hover,.vk .pick .go:hover{background:#000!important}
+.vk .btn-signal,.vk .forkc .go,.vk .pick .go{background:#FF4FA3!important;color:#161314!important}
+.vk .btn-signal:hover,.vk .forkc .go:hover,.vk .pick .go:hover{background:#e0388b!important}
 .vk .no b{color:#161314}
 .vk .sb u{background:#fff}
 .vk .hud.final{border-color:#fff}
@@ -500,10 +500,10 @@
 @media(max-width:860px){.vk .calc{grid-template-columns:minmax(0,1fr)}.vk .calc>*{min-width:0}.vk .crow .nm{min-width:0}}
 @media(max-width:480px){.vk .btn{white-space:normal;max-width:100%;text-align:center}}
 /* ===== Příběh výkupu ve stylu značky: „živý výkres“ na papíře (rozhodnutí 2. 12. 2026) ===== */
-.vk .story:not(.home){height:220vh;background:#efe9df}
-.vk .story:not(.home) .stick{background-color:#efe9df;background-image:none}
+.vk .story:not(.home){height:220vh;background:#f6f3ee}
+.vk .story:not(.home) .stick{background-color:#f6f3ee;background-image:none}
 .vk .story:not(.home) .stick::before{display:none}
-.vk .story:not(.home) .sfade{background:#efe9df}
+.vk .story:not(.home) .sfade{background:#f6f3ee}
 .vk .story:not(.home) .sb{color:#8f877c}
 .vk .story:not(.home) .sb i{background:#d8d0c3}
 .vk .story:not(.home) .sb u{background:#161314}

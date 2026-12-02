@@ -32,7 +32,7 @@ if (false) { const pm0 = new THREE.PMREMGenerator(renderer);
     scene.environment = pm0.fromEquirectangular(hdr).texture; scene.environmentIntensity = 0.9;
     scene.background = hdr; scene.backgroundBlurriness = 0.06; scene.backgroundIntensity = 0.85;
     scene.fog.color.set(0xdfe6ea); dirty = true; }); }
-scene.fog = new THREE.Fog(0xefe9df, 330, 720);
+scene.fog = new THREE.Fog(0xf6f3ee, 330, 720);
 const camera = new THREE.PerspectiveCamera(28, 1, 1, 900);
 
 scene.add(new THREE.AmbientLight(0xffffff, 2.0));
@@ -55,7 +55,7 @@ const floorTex = (() => { const cv = document.createElement('canvas'); cv.width 
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(27, 12); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
 const phTex = (f, rx, ry, srgb) => { const t = new THREE.TextureLoader().load('/vykup/tex/ph/' + f, () => (dirty = true)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 const paperTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
-  g.fillStyle = '#efe9df'; g.fillRect(0, 0, 64, 64); g.fillStyle = 'rgba(22,19,20,0.10)'; g.fillRect(0, 0, 64, 1); g.fillRect(0, 0, 1, 64);
+  g.fillStyle = '#f6f3ee'; g.fillRect(0, 0, 64, 64); g.fillStyle = 'rgba(22,19,20,0.10)'; g.fillRect(0, 0, 64, 1); g.fillRect(0, 0, 1, 64);
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(200, 88); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(3200, 1400).translate(-450, 0, 0), new THREE.MeshBasicMaterial({ map: paperTex }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
