@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 const html = fs.readFileSync(path.join(process.cwd(), "src/content/vykup-soukromnici.html"), "utf8")
   .replace(/(["'(])\/(vykup\/|vykup-palet\/|dekujeme\/)/g, `$1${B}/$2`)
   .replace(/href="\/"/g, `href="${B}/"`);
-const SCRIPTS = [{ src: B + "/vykup/js/qrcode.js" }, { src: B + "/vykup/js/calc.js" }, { src: B + "/vykup/js/home3d.js", module: true }, { src: B + "/vykup/js/site.js" }];
+const SCRIPTS = [{ src: B + "/vykup/js/qrcode.js" }, { src: B + "/vykup/js/calc.js" }, { src: B + "/vykup/js/site.js" }, { src: B + "/vykup/js/home3d.js", module: true, when: "#pribeh" }];
 
 export default function Soukromnici() {
   return (
     <>
-      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=11"} />
+      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=12"} />
       <div className="vk" dangerouslySetInnerHTML={{ __html: html }} />
       <LegacyScripts scripts={SCRIPTS} />
     </>

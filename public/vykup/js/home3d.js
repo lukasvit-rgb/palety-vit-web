@@ -18,32 +18,32 @@ const QP = new URLSearchParams(location.search).get('p');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: QP !== null });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
-renderer.shadowMap.enabled = true;
+// Styl značky: „živý výkres“ – matné bílé modely s černými obrysy na papíře, bez stínů a tónování
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = false;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.75;
 // skutečná obloha (Poly Haven, CC0) jako zdroj světla, odlesků a pozadí
-{ const pm0 = new THREE.PMREMGenerator(renderer);
+if (false) { const pm0 = new THREE.PMREMGenerator(renderer);
   new RGBELoader().load('/vykup/tex/ph/sky.hdr', hdr => { hdr.mapping = THREE.EquirectangularReflectionMapping;
     scene.environment = pm0.fromEquirectangular(hdr).texture; scene.environmentIntensity = 0.9;
     scene.background = hdr; scene.backgroundBlurriness = 0.06; scene.backgroundIntensity = 0.85;
     scene.fog.color.set(0xdfe6ea); dirty = true; }); }
-scene.fog = new THREE.Fog(0xe4dfd6, 330, 720);
+scene.fog = new THREE.Fog(0xf6f3ee, 330, 720);
 const camera = new THREE.PerspectiveCamera(28, 1, 1, 900);
 
-scene.add(new THREE.HemisphereLight(0xdcE8f4, 0x8f877a, 0.3));
-const key = new THREE.DirectionalLight(0xfff1dc, 3.1);
+scene.add(new THREE.AmbientLight(0xffffff, 2.0));
+const key = new THREE.DirectionalLight(0xffffff, 1.5);
 key.position.set(-70, 120, 90);
 key.castShadow = true;
 key.shadow.mapSize.set(innerWidth < 760 ? 2048 : 4096, innerWidth < 760 ? 2048 : 4096);
 Object.assign(key.shadow.camera, { left: -190, right: 150, top: 130, bottom: -130, near: 10, far: 460 });
 key.shadow.bias = -0.0006; key.shadow.normalBias = 0.25; key.shadow.radius = 3.5; key.shadow.blurSamples = 12;
 scene.add(key); scene.add(key.target);
-const rim = new THREE.DirectionalLight(0xffe9d0, 0.8);
+const rim = new THREE.DirectionalLight(0xffffff, 0.35);
 rim.position.set(90, 50, -110);
 scene.add(rim);
 
@@ -54,7 +54,10 @@ const floorTex = (() => { const cv = document.createElement('canvas'); cv.width 
   for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(40,36,33,${0.015 + r() * 0.03})`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 10 + r() * 34, 8 + r() * 22, r() * 3, 0, 7); g.fill(); }
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(27, 12); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
 const phTex = (f, rx, ry, srgb) => { const t = new THREE.TextureLoader().load('/vykup/tex/ph/' + f, () => (dirty = true)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(3200, 1400).translate(-450, 0, 0), new THREE.MeshStandardMaterial({ map: phTex('asphalt_diff.jpg', 80, 35, true), normalMap: phTex('asphalt_nor.jpg', 80, 35), roughnessMap: phTex('asphalt_rough.jpg', 80, 35), color: 0xffffff, roughness: 1, normalScale: new THREE.Vector2(0.7, 0.7) }));
+const paperTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+  g.fillStyle = '#f6f3ee'; g.fillRect(0, 0, 64, 64); g.fillStyle = 'rgba(22,19,20,0.10)'; g.fillRect(0, 0, 64, 1); g.fillRect(0, 0, 1, 64);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(200, 88); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(3200, 1400).translate(-450, 0, 0), new THREE.MeshBasicMaterial({ map: paperTex }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
 const loader = new THREE.TextureLoader();
@@ -83,6 +86,7 @@ const CNT_FIX = 0;
 const unit = new THREE.BoxGeometry(1, 1, 1);
 const stampMat = f => new THREE.MeshStandardMaterial({ map: tex(f), roughness: 0.95, color: 0xf7ead2 });
 const epalM = stampMat('block_epal.jpg'), centM = stampMat('block_center.jpg');
+[woodMat, chipMat, epalM, centM].forEach(m => (m.userData.keep = true));   // dřevo a značky palet zůstávají (styl značky)
 const MAXP = 16, PH = 1.44;
 const mk = (mat, n) => { const m = new THREE.InstancedMesh(unit, mat, MAXP * n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; };
 const M_B = mk(woodMat, CNT[0]);
@@ -267,7 +271,7 @@ renderer.localClippingEnabled = true;
 // načte model, zmenší, otočí, postaví na zem a vystředí v osách x a z
 function loadModel(file, scale, rotY, done) {
   gltfLoader.load('/vykup/mdl/' + file, g => { const o = g.scene, w = new THREE.Group(); o.scale.setScalar(scale); o.rotation.y = rotY; w.add(o);
-    o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; } });
+    o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; [].concat(m.material).forEach(x => x && (x.userData.glb = 1)); } });
     const b = new THREE.Box3().setFromObject(w), c = b.getCenter(new THREE.Vector3()); o.position.set(-c.x, -b.min.y, -c.z);
     done(w, b.getSize(new THREE.Vector3()), o); dirty = true; });
 }
@@ -336,10 +340,10 @@ const STRAPS = [0, 1].map(st => [0, 1, 2].map(() => { const m = new THREE.Mesh(u
 const owner = person(jacket, false); scene.add(owner);
 const cashier = person(vest, false); scene.add(cashier);
 // mince nad paletami (doma) a bankovky (u nás)
-const coinM = new THREE.MeshStandardMaterial({ color: 0xe8b93a, roughness: 0.28, metalness: 0.9, emissive: 0x5a3d00, emissiveIntensity: 0.35 });
+const coinM = new THREE.MeshLambertMaterial({ color: 0xff4fa3 }); coinM.userData.keep = true;   // peníze = to, co platí: jediná růžová ve scéně
 const coins = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.5, 1.5, 0.34, 24).rotateX(Math.PI / 2), coinM, MAXP); coins.frustumCulled = false; coins.castShadow = true; scene.add(coins);
 const NOTE_T = (() => { const t = new THREE.TextureLoader().load('/vykup/tex/dollar.jpg', () => (dirty = true)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
-const notes = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.25), new THREE.MeshStandardMaterial({ map: NOTE_T, side: THREE.DoubleSide, roughness: 0.75 })); m.castShadow = true; scene.add(m); notes.push(m); }
+const notes = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.25), new THREE.MeshBasicMaterial({ map: NOTE_T, side: THREE.DoubleSide })); m.castShadow = true; scene.add(m); notes.push(m); }
 
 // modely auta (Škoda Octavia) a přívěsného vozíku nahradí moje kvádry
 const CAR_ROT = -Math.PI / 2, TRL_ROT = -Math.PI / 2;
@@ -385,7 +389,7 @@ const FORK_CLIP_X = -4.9;      // před touto rovinou (směrem k vidlicím) se m
 // skutečné postavy (skeny lidí) místo figurek z kvádrů
 function realPerson(grp, file, scale, yoff, t) {
   gltfLoader.load('/vykup/mdl/' + file, g => { const o = g.scene, w = new THREE.Group();
-    o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.frustumCulled = false; } });
+    o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.frustumCulled = false; [].concat(m.material).forEach(x => x && (x.userData.glb = 1)); } });
     if (g.animations.length) { const mx = new THREE.AnimationMixer(o); mx.clipAction(g.animations[0]).play(); mx.setTime(t || 0.5); grp.userData.mx = mx; grp.userData.dur = g.animations[0].duration; }
     grp.children.forEach(c => (c.visible = false));
     o.scale.multiplyScalar(scale); w.add(o); w.rotation.y = PERSON_ROT; w.position.y = -8.2 + yoff; grp.add(w); dirty = true; });
@@ -511,6 +515,39 @@ function update(p) {
   camera.lookAt(c[4], ty, c[6]);
 }
 
+// ---------- styl značky: přebarvení všech modelů (i těch, které se dotáhnou později)
+const BR_WHITE = new THREE.MeshLambertMaterial({ color: 0xf8f5f0 }), BR_DARK = new THREE.MeshLambertMaterial({ color: 0x4a4542 });
+const BR_LINE = new THREE.LineBasicMaterial({ color: 0x231f20 });
+const BR_LINE_FINE = new THREE.LineBasicMaterial({ color: 0x231f20, transparent: true, opacity: 0.45 });   // hustě modelované díly (kabina, vozík): jemnější čára
+const brMat = m => {
+  if (!m || m.isLineBasicMaterial || (m.isMeshBasicMaterial && !m.userData.glb)) return m;
+  if (m.userData && m.userData.keep && !m.map) return m;
+  if (m.map && m.userData.keep) { const n = new THREE.MeshLambertMaterial({ map: m.map, color: m.color, transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest, side: m.side }); n.clippingPlanes = m.clippingPlanes; return n; }
+  const c = m.color || new THREE.Color(1, 1, 1), L = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  let n = BR_WHITE; void L;   // vše matně bílé, obrys dělá kresbu
+  if (m.transparent && m.opacity < 0.9) n = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 });
+  if (m.clippingPlanes) { n = n.clone(); n.clippingPlanes = m.clippingPlanes; }
+  return n;
+};
+function brandify() {
+  scene.traverse(o => {
+    if (!o.isMesh || o.userData.br || o === floor) return;
+    o.userData.br = 1; o.castShadow = o.receiveShadow = false;
+    const wasGlb = [].concat(o.material).some(m => m && m.userData && m.userData.glb);
+    const plain = !o.isInstancedMesh && !Array.isArray(o.material) && !(o.material && o.material.map && o.material.userData.keep) && !(o.material && o.material.isMeshBasicMaterial);   // (GLB materiály jsou už převedené na Lambert)
+    o.material = Array.isArray(o.material) ? o.material.map(brMat) : brMat(o.material);
+    if (plain && !o.isSkinnedMesh && o.geometry && o.geometry.attributes.position.count < 80000 && !(o.material && o.material.isMeshBasicMaterial)) {
+      const dense = wasGlb && o.geometry.attributes.position.count > 1500, base = dense ? BR_LINE_FINE : BR_LINE;
+      const lm = o.material.clippingPlanes ? Object.assign(base.clone(), { clippingPlanes: o.material.clippingPlanes }) : base;
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, dense ? 60 : 35), lm); e.userData.br = 1; o.add(e);
+    }
+  });
+}
+// Krátké rolování: 5 kroků, každý dostane pětinu. Prvních 75 % pětiny hraje děj kroku, zbytek drží hotový stav.
+const STEP_A = [0, 0.16, 0.43, 0.64, 0.83], STEP_B = [0.15, 0.42, 0.63, 0.82, 0.99];
+const mapScroll = sp => { const i = Math.min(4, Math.floor(sp * 5)), f = sp * 5 - i, k = Math.min(1, f / 0.75); return STEP_A[i] + (STEP_B[i] - STEP_A[i]) * k; };
+const HOLD = [0.175, 0.375, 0.575, 0.775, 0.975];
+
 // ---------- vrstva s textem
 const CH = [0, 0.16, 0.43, 0.64, 0.83, 1.01];
 let lastCh = -1, lastShow = -2;
@@ -535,7 +572,7 @@ function overlay(p) {
 setPallets();
 addEventListener('calcchange', () => { setPallets(); dirty = true; });
 
-let progress = QP !== null ? +QP : 0, shown = progress, last = 0, visible = true, lastW = 0, lastH = 0;
+let scrollP = 0, progress = QP !== null ? +QP : 0, shown = progress, last = 0, visible = true, lastW = 0, lastH = 0;
 function resize() {
   const w = stick.clientWidth, h = stick.clientHeight;
   if (w === lastW && h === lastH) return;
@@ -548,10 +585,10 @@ function resize() {
 function readScroll() {
   if (QP !== null) return;
   const r = section.getBoundingClientRect();
-  progress = clamp(-r.top / (r.height - innerHeight));
+  scrollP = clamp(-r.top / (r.height - innerHeight)); progress = mapScroll(scrollP);
   visible = r.bottom > -100 && r.top < innerHeight + 100;
 }
-function draw() { update(shown); overlay(shown); renderer.render(scene, camera); dirty = false; }
+function draw() { brandify(); update(shown); overlay(shown); renderer.render(scene, camera); dirty = false; }
 // nápověda ke scrollování: objeví se, když člověk v příběhu chvíli stojí, a zmizí při pohybu
 const cue = $('scue'); let lastMove = performance.now(), lastP = -1;
 function cueTick(now) {
@@ -568,8 +605,20 @@ function frame(now) {
   const next = shown + (progress - shown) * (1 - Math.exp(-dt / 120));
   if (Math.abs(next - shown) > 0.00005 || dirty) { shown = Math.abs(progress - next) < 0.0002 ? progress : next; draw(); }
 }
+// po zastavení rolování uvnitř příběhu dojede stránka na nejbližší hotový krok (nic nezůstane napůl)
+let settleT = 0, autoScroll = false;
+addEventListener('scroll', () => {
+  clearTimeout(settleT); if (autoScroll || QP !== null) return;
+  settleT = setTimeout(() => {
+    const r = section.getBoundingClientRect(); if (r.top > 0 || r.bottom < innerHeight || scrollP < 0.03 || scrollP > 0.985) return;
+    const target = HOLD.reduce((a, b) => Math.abs(b - scrollP) < Math.abs(a - scrollP) ? b : a);
+    if (Math.abs(target - scrollP) < 0.02) return;
+    autoScroll = true; scrollTo({ top: r.top + scrollY + target * (section.offsetHeight - innerHeight), behavior: 'smooth' });
+    setTimeout(() => (autoScroll = false), 700);
+  }, 160);
+}, { passive: true });
 // kliknutím na krok v liště se stránka posune na jeho místo v příběhu
-const JUMP = [0.09, 0.26, 0.5, 0.72, 0.95];
+const JUMP = HOLD;
 sbs.forEach((el, i) => el.addEventListener('click', () => {
   const top = section.getBoundingClientRect().top + scrollY;
   scrollTo({ top: top + JUMP[i] * (section.offsetHeight - innerHeight), behavior: 'smooth' });
@@ -577,4 +626,4 @@ sbs.forEach((el, i) => el.addEventListener('click', () => {
 window.__story = p => { progress = shown = p; resize(); draw(); return loadedN; };
 resize(); draw();
 requestAnimationFrame(frame);
-window.__dbg = { THREE, scene, camera, renderer };
+
