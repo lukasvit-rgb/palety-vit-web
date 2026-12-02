@@ -38,7 +38,7 @@ export default function KdoJsme() {
       </section>
 
       <section className={`${WRAP} grid gap-10 py-20 md:grid-cols-[1fr_1.4fr] md:py-28`} data-anchor="slovo">
-        <h2 data-motion="lines" className={`beat ${H2}`}>Co řekneme, platí</h2>
+        <h2 className={`beat ${H2}`}>Co řekneme, platí</h2>
         <p className="text-[clamp(1.3rem,2.2vw,1.7rem)] leading-[1.45]">
           V oboru se často slibuje hodně. My radši méně, a to pak platí. Nabídka nejpozději další pracovní den, palety skoro vždy skladem a kamion, který přijede, jak jsme se domluvili.
         </p>
@@ -46,7 +46,7 @@ export default function KdoJsme() {
 
       <section className="bg-sand" data-anchor="casova-osa">
         <div className={`${WRAP} py-20 md:py-24`}>
-          <h2 data-motion="lines" className={`beat ${H2}`}>Jak jsme rostli</h2>
+          <h2 className={`beat ${H2}`}>Jak jsme rostli</h2>
           <ol className="mt-10 border-t border-ink">
             {OSA.map(([r, t]) => (
               <li key={r} className="grid grid-cols-[90px_1fr] gap-6 border-b border-black/10 py-5 md:grid-cols-[160px_1fr]">
@@ -61,7 +61,7 @@ export default function KdoJsme() {
       <section className="grid md:grid-cols-2" data-anchor="areal">
         <div className="relative min-h-[320px]"><img src={B + "/foto/dji-0002.jpg"} alt="Areál Palety Vít v Lomničce z dronu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
-          <h2 data-motion="lines" className={H2}>Vlastní areál se skladem a halou</h2>
+          <h2 className={H2}>Vlastní areál se skladem a halou</h2>
           <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Díky němu máme skoro vždy dost palet skladem. Kolem 30 000 kusů.</p>
         </div>
       </section>

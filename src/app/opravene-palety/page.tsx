@@ -29,7 +29,7 @@ export default function Opravy() {
 
       <section className={`${WRAP} grid gap-12 py-20 md:grid-cols-2 md:py-28`} data-anchor="co-opravujeme">
         <div className="beat">
-          <h2 data-motion="lines" className={H2}>Co opravujeme</h2>
+          <h2 className={H2}>Co opravujeme</h2>
           <ul className="mt-6 border-t border-black/10">
             {["Měníme zlomená a naštípnutá prkna.", "Měníme poškozené špalíky.", "Palety, které už dobře nedrží, zpevňujeme hřebíky."].map((x) => (
               <li key={x} className="border-b border-black/10 py-4 text-[18px]">{x}</li>
@@ -45,7 +45,7 @@ export default function Opravy() {
 
       <section className="bg-sand" data-anchor="licence">
         <div className={`${WRAP} py-20 md:py-24`}>
-          <h2 data-motion="lines" className={`beat ${H2}`}>Licence a kontrola</h2>
+          <h2 className={`beat ${H2}`}>Licence a kontrola</h2>
           <div className="mt-8 border-t border-ink">
             {LIC.map(([a, b, c]) => (
               <div key={a} className="grid gap-1 border-b border-black/10 py-5 md:grid-cols-[200px_240px_1fr] md:items-baseline">
@@ -60,7 +60,7 @@ export default function Opravy() {
       </section>
 
       <section className={`${WRAP} py-20 md:py-28`} data-anchor="dve-moznosti">
-        <h2 data-motion="lines" className={`beat ${H2}`}>Dvě možnosti</h2>
+        <h2 className={`beat ${H2}`}>Dvě možnosti</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           <div className="rounded-[8px] border border-black/10 p-7">
             <h3 className="text-[22px] font-semibold">Opravíme vaše palety</h3>

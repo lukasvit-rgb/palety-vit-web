@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PalletDrawing } from "./pallet-drawing";
 
 /* Sdílené bloky podstránek ve stylu úvodu: černý úvod, výzva na konci. */
 
@@ -60,8 +61,8 @@ export function PageHero({
           </div>
           <div className="rounded-[8px] bg-[#efe9df] bg-[linear-gradient(rgba(22,19,20,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.07)_1px,transparent_1px)] bg-[length:16px_16px] p-6 text-ink">
             <p className="font-mono text-[13px] text-grey">Paleta EUR 1 · 1200 × 800 × 144 mm</p>
-            {/* asset: brand-assets — výkres palety z brand kitu */}
-            <img src={img} alt={alt} className="mt-4 w-full" />
+            {/* asset: brand-assets — výkres palety z brand kitu, dokreslí se čarou */}
+            <PalletDrawing label={alt} />
           </div>
         </div>
       </section>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Pallet3D } from "@/components/pallet-3d";
-import { Reveal } from "@/components/reveal";
 import { B } from "@/lib/base";
 
 const SERVICES = [
@@ -65,14 +64,14 @@ export default function Home() {
 
       {/* SLUŽBY */}
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28" data-anchor="sluzby">
-        <Reveal>
-          <div className="beat" data-rv>
+        <div>
+          <div className="beat">
             <h2 data-motion="lines" className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-tight tracking-[-0.015em]">Co pro vás uděláme</h2>
             <p className="mt-3 max-w-xl text-[18px] text-grey">Použité dřevěné palety pro firmy, které vyrábějí a expedují.</p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
             {SERVICES.map((s, i) => (
-              <Link key={s.title} href={s.href} data-rv className={`group flex flex-col overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/30 ${i === 0 ? "lg:col-span-2 lg:row-span-2" : i === 1 ? "lg:col-span-2" : ""}`}>
+              <Link key={s.title} href={s.href} className={`group flex flex-col overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/30 ${i === 0 ? "lg:col-span-2 lg:row-span-2" : i === 1 ? "lg:col-span-2" : ""}`}>
                 <div className={`overflow-hidden ${i === 0 ? "aspect-[4/3] lg:aspect-auto lg:flex-1" : i === 1 ? "aspect-[4/3] lg:aspect-[16/6]" : "aspect-[4/3]"}`}>
                   <img src={s.img} alt={s.alt} className="h-full w-full object-cover" loading="lazy" />
                 </div>
@@ -86,7 +85,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* 3D PALETA */}
@@ -94,18 +93,18 @@ export default function Home() {
 
       {/* JAK TO PROBÍHÁ */}
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28" data-anchor="postup">
-        <Reveal>
-          <h2 data-motion="lines" className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold tracking-[-0.015em]">Jak to probíhá</h2>
+        <div>
+          <h2 className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold tracking-[-0.015em]">Jak to probíhá</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-3">
             {STEPS.map((s) => (
-              <div key={s.n} data-rv className="border-t border-ink pt-4">
+              <div key={s.n} className="border-t border-ink pt-4">
                 <div className="font-mono text-[16px] text-grey">{s.n}</div>
                 <h3 className="mt-4 text-[22px] font-semibold">{s.t}</h3>
                 <p className="mt-2 text-[16px] leading-relaxed text-grey">{s.d}</p>
               </div>
             ))}
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* POŠKOZENÉ PALETY */}
@@ -114,25 +113,25 @@ export default function Home() {
           <img src={B + "/foto/lv-86.jpg"} alt="Poškozená EUR paleta" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
           <span className="stamp absolute bottom-10 right-10 text-[30px]">VYKOUPÍME</span>
         </div>
-        <Reveal className="beat px-6 py-16 md:px-12 md:py-20">
-          <h2 data-motion="lines" className="text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.015em]">Poškozené palety nevyhazujte</h2>
-          <p data-rv className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">
+        <div className="beat px-6 py-16 md:px-12 md:py-20">
+          <h2 className="text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.015em]">Poškozené palety nevyhazujte</h2>
+          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">
             Vykoupíme je, nebo je opravíme. Opravujeme podle pravidel EPAL a UIC a značíme tak, jak mají být. Kvalitu každý měsíc kontroluje nezávislý inspektor.
           </p>
-          <div data-rv className="mt-6 flex flex-wrap gap-2 font-mono text-[13px]">
+          <div className="mt-6 flex flex-wrap gap-2 font-mono text-[13px]">
             {["EPAL CZ-326", "EUR / UIC", "ISPM 15 · CZ-0753 HT"].map((l) => (
               <span key={l} className="border border-ink px-3 py-2">{l}</span>
             ))}
           </div>
-          <div data-rv className="mt-8">
+          <div className="mt-8">
             <Link href="/vykup-palet/" className="inline-block rounded-[3px] bg-ink px-6 py-4 font-semibold text-white transition-colors hover:bg-ink-2">Prodat palety</Link>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* ČASTÉ DOTAZY */}
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28" data-anchor="dotazy">
-        <h2 data-motion="lines" className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold tracking-[-0.015em]">Na co se nás často ptáte</h2>
+        <h2 className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold tracking-[-0.015em]">Na co se nás často ptáte</h2>
         <div className="mt-8 border-t border-black/10">
           {FAQ.map((f) => (
             <div key={f.q} className="grid gap-2 border-b border-black/10 py-6 md:grid-cols-[1fr_1.6fr] md:gap-10">
@@ -145,28 +144,28 @@ export default function Home() {
 
       {/* KDO ZA TÍM STOJÍ */}
       <section className="mx-auto max-w-[1280px] px-6 pb-24 md:px-12" data-anchor="kdo-za-tim-stoji">
-        <Reveal className="grid items-center gap-10 md:grid-cols-[420px_1fr]">
-          <div data-rv className="aspect-[4/3] overflow-hidden rounded-[8px]">
+        <div className="grid items-center gap-10 md:grid-cols-[420px_1fr]">
+          <div className="aspect-[4/3] overflow-hidden rounded-[8px]">
             <img src={B + "/foto/lv-55.jpg"} alt="Lukáš a Ondřej Vítovi v hale mezi paletami" className="h-full w-full object-cover object-[50%_25%]" loading="lazy" />
           </div>
           <div className="beat">
-            <p data-rv className="text-[16px] text-grey">Kdo za tím stojí</p>
-            <h2 data-motion="lines" className="mt-3 text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.015em]">Zavoláte a domluvíte se s námi napřímo</h2>
-            <p data-rv className="mt-4 max-w-xl text-[18px] leading-relaxed text-grey">
+            <p className="text-[16px] text-grey">Kdo za tím stojí</p>
+            <h2 className="mt-3 text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.015em]">Zavoláte a domluvíte se s námi napřímo</h2>
+            <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-grey">
               Jsme bráchové Lukáš a Ondřej Vítovi. S partou deseti lidí palety vykupujeme, třídíme, opravujeme a vozíme. Zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme.
             </p>
-            <Link data-rv href="/kdo-jsme/" className="mt-6 inline-flex items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">
+            <Link href="/kdo-jsme/" className="mt-6 inline-flex items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">
               Poznejte nás <ArrowRight size={16} strokeWidth={1.5} />
             </Link>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* VÝZVA – černý rám */}
       <section className="bg-ink text-white" data-anchor="vyzva">
         <div className="beat mx-auto flex max-w-[1280px] flex-col gap-8 px-6 py-20 md:flex-row md:items-center md:justify-between md:px-12">
           <div>
-            <h2 data-motion="lines" className="text-[clamp(2.2rem,4vw,3.2rem)] font-semibold tracking-[-0.02em]">Potřebujete palety?</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,3.2rem)] font-semibold tracking-[-0.02em]">Potřebujete palety?</h2>
             <p className="mt-3 text-[18px] text-grey-light">Zavolejte nebo pošlete poptávku. Domluvíme se.</p>
           </div>
           <div className="flex flex-wrap gap-3">

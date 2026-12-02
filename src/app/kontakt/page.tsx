@@ -38,7 +38,7 @@ export default function Kontakt() {
 
       <section className={`${WRAP} grid gap-12 py-20 md:grid-cols-[1fr_1.3fr] md:py-28`} data-anchor="poptavka" id="poptavka">
         <div className="beat">
-          <h2 data-motion="lines" className={H2}>Co potřebujete?</h2>
+          <h2 className={H2}>Co potřebujete?</h2>
           <p className="mt-4 text-[18px] leading-relaxed text-grey">Nabídku pošleme nejpozději další pracovní den.</p>
           <div className="mt-10">
             <h3 className="text-[22px] font-semibold">Kde nás najdete</h3>

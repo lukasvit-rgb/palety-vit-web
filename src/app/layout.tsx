@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { TextMotion } from "@/components/text-motion";
+import { Signature } from "@/components/signature";
 import { B } from "@/lib/base";
 
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-archivo" });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <TextMotion />
+        <Signature />
       </body>
     </html>
   );

@@ -36,7 +36,7 @@ export default function Prodej() {
 
       <section className={`${WRAP} py-20 md:py-28`} data-anchor="tridy">
         <div className="beat">
-          <h2 data-motion="lines" className={H2}>Jakou kvalitu dostanete</h2>
+          <h2 className={H2}>Jakou kvalitu dostanete</h2>
           <p className="mt-3 max-w-2xl text-[18px] text-grey">U tříd A a B má každá paleta čitelné označení EPAL nebo EUR/UIC. Konečné zařazení dělá třídění u nás.</p>
         </div>
         <div className="mt-10 border-t border-ink">
@@ -54,7 +54,7 @@ export default function Prodej() {
 
       <section className="bg-sand" data-anchor="dalsi-palety">
         <div className={`${WRAP} grid gap-10 py-16 md:grid-cols-[1fr_1.4fr] md:py-20`}>
-          <h2 data-motion="lines" className={`beat ${H2}`}>Další palety</h2>
+          <h2 className={`beat ${H2}`}>Další palety</h2>
           <ul className="grid gap-x-10 sm:grid-cols-2">
             {["Jednorázové palety 1200 × 800", "Palety 1200 × 1000", "Atypické rozměry", "Paletové ohrádky a víka"].map((x) => (
               <li key={x} className="border-b border-black/10 py-4 text-[18px]">{x}</li>
@@ -66,7 +66,7 @@ export default function Prodej() {
       <section className={`${WRAP} py-20 md:py-28`} data-anchor="kamion">
         <div className="beat grid gap-10 md:grid-cols-[1fr_1.2fr]">
           <div>
-            <h2 data-motion="lines" className={H2}>Kolik palet se vejde do kamionu</h2>
+            <h2 className={H2}>Kolik palet se vejde do kamionu</h2>
             <p className="mt-4 text-[18px] leading-relaxed text-grey">V zámku se jich vejde víc, takže doprava na kus vyjde levněji. Na sobě je ale chce většina firem, protože jdou rovnou do automatického zakladače.</p>
             <p className="mt-6 text-[18px] font-semibold">Používáte automatický zakladač? Pak vám palety naložíme na sobě.</p>
           </div>
@@ -87,7 +87,7 @@ export default function Prodej() {
       <section className="grid bg-sand md:grid-cols-2" data-anchor="doprava">
         <div className="relative min-h-[300px]"><img src={B + "/foto/lv-38.jpg"} alt="Palety naložené v kamionu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
-          <h2 data-motion="lines" className={H2}>Dovezeme je, nebo si pro ně přijeďte</h2>
+          <h2 className={H2}>Dovezeme je, nebo si pro ně přijeďte</h2>
           <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Vozíme po celé ČR, ideálně plný kamion. Menší množství domluvíme podle vzdálenosti. Dodání obvykle do několika dní.</p>
           <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Můžete si pro palety přijet do Lomničky. Po domluvě vás naložíme do 30 minut. Pondělí až pátek 7:00–15:00.</p>
         </div>

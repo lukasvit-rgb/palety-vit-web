@@ -18,7 +18,7 @@ const SCRIPTS = [{ src: B + "/vykup/js/site.js" }, { src: B + "/vykup/js/obce.js
 export default function Vykup() {
   return (
     <>
-      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=4"} />
+      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=6"} />
       {/* ROZCESTNÍK – černý rám, palety v hlavní roli */}
       <section className="relative overflow-hidden bg-ink text-white" data-anchor="rozcestnik">
         <div className="absolute inset-y-0 right-0 w-full md:w-[56%]">

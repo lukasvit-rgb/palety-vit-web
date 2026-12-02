@@ -475,3 +475,8 @@
 .vk input:focus,.vk select:focus,.vk textarea:focus{border-bottom-color:var(--ink)}
 .vk button.sb:focus-visible{outline-color:var(--signal)}
 .vk .doc,.vk .pay,.vk .sum,.vk .grp{border-radius:8px}
+/* Klidnější pohyb (unslop): kratší 3D příběhy, obsah bez najíždění */
+.vk .story,.vk .story.home{height:300vh}
+.vk .rv{opacity:1!important;transform:none!important;transition:none!important}
+.vk .pimg img{height:100%;transform:none!important}
+.vk .way:hover img{transform:none}
