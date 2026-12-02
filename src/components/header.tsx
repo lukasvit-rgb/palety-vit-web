@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { B } from "@/lib/base";
 
 const LINKS = [
-  { href: "/prodej-palet/", label: "Prodej palet" },
+  { href: "/prodej-palet/", label: "Katalog palet" },
   { href: "/vykup-palet/", label: "Výkup" },
   { href: "/opravene-palety/", label: "Opravy" },
   { href: "/kdo-jsme/", label: "Kdo jsme" },
@@ -28,7 +28,7 @@ export function Header() {
             <Link
               key={l.href}
               href={l.href}
-              className={`text-[16px] transition-colors hover:text-white ${path === l.href ? "text-white underline underline-offset-8" : "text-[#e3ddd3]"}`}
+              className={`text-[16px] transition-colors hover:text-white ${path.startsWith(l.href) ? "text-white underline underline-offset-8" : "text-[#e3ddd3]"}`}
             >
               {l.label}
             </Link>

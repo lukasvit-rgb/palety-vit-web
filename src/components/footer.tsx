@@ -18,10 +18,11 @@ export function Footer() {
             <span className="block text-grey-light">Po–Pá 7:00–15:00</span>
           </div>
           <div className="text-[16px] leading-8 text-[#e3ddd3]">
-            <Link href="/prodej-palet/" className="block hover:text-white">Prodej palet</Link>
+            <Link href="/prodej-palet/" className="block hover:text-white">Katalog palet</Link>
             <Link href="/vykup-palet/" className="block hover:text-white">Výkup palet</Link>
             <Link href="/opravene-palety/" className="block hover:text-white">Opravené palety</Link>
             <Link href="/kdo-jsme/" className="block hover:text-white">Kdo jsme</Link>
+            <Link href="/blog/" className="block hover:text-white">Blog</Link>
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-2 border-t border-line-dark pt-6 text-[13px] text-[#8f877b] md:flex-row md:justify-between">

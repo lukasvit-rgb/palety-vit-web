@@ -12,7 +12,7 @@ const LABELS = [
   { b: "3 spodní prkna", s: "Co nejde opravit, rozebereme na materiál." },
 ];
 
-export function Pallet3D() {
+export function Pallet3D({ title = "Každý kus má cenu" }: { title?: string }) {
   useEffect(() => {
     if (document.querySelector('script[data-pallet3d]')) return;
     const s = document.createElement("script");
@@ -26,7 +26,7 @@ export function Pallet3D() {
       <div className="stick">
         <div className="head beat">
           <p className="font-mono text-[14px] text-grey-light">Paleta EUR 1200 × 800</p>
-          <h2 className="mt-3 text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.05] tracking-[-0.02em]">Každý kus má cenu</h2>
+          <h2 className="mt-3 text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.05] tracking-[-0.02em]">{title}</h2>
         </div>
         <canvas id="cv3d" aria-label="3D model palety EUR, při rolování se rozloží na jednotlivé díly" role="img" />
         {LABELS.map((l) => (

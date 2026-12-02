@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { H2, WRAP } from "@/components/blocks";
 import { B } from "@/lib/base";
+import { PrefillPaleta } from "@/components/prefill-paleta";
 
 export const metadata: Metadata = {
   title: "Kontakt",
@@ -73,6 +74,7 @@ export default function Kontakt() {
           <label className="grid gap-1.5 text-[16px]">Poznámka<textarea className={`${field} min-h-[110px]`} name="poznamka" /></label>
           <button type="submit" className="mt-2 rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poslat poptávku</button>
         </form>
+        <PrefillPaleta />
       </section>
     </>
   );

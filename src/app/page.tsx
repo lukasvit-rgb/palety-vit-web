@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Pallet3D } from "@/components/pallet-3d";
+import { KATEGORIE, PRODUKTY } from "@/content/katalog";
 import { B } from "@/lib/base";
+import { HeroVideo } from "@/components/hero-video";
 
 const SERVICES = [
-  { title: "Prodej palet", text: "Použité EUR palety a další rozměry, většinou skladem.", link: "Poptat palety", href: "/prodej-palet/", img: B + "/foto/lv-87.jpg", alt: "Stoh použitých EUR palet v areálu" },
+  { title: "Prodej palet", text: "Použité EUR palety a další rozměry, většinou skladem.", link: "Projít katalog", href: "/prodej-palet/", img: B + "/foto/lv-87.jpg", alt: "Stoh použitých EUR palet v areálu" },
   { title: "Výkup palet", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", link: "Prodat palety", href: "/vykup-palet/", img: B + "/foto/lv-80.jpg", alt: "Vykoupené palety připravené k třídění" },
   { title: "Opravy", text: "Opravujeme EUR palety s licencí EPAL i UIC.", link: "Poptat opravu", href: "/opravene-palety/", img: B + "/foto/lv-27.jpg", alt: "Špalíky palet se značkou CZ-0753 HT" },
   { title: "Doprava", text: "Po celé ČR, ideálně plný kamion.", link: "Domluvit dopravu", href: "/kontakt/", img: B + "/foto/lv-38.jpg", alt: "Palety naložené v kamionu" },
@@ -44,8 +45,8 @@ export default function Home() {
             </div>
           </div>
           <div className="relative min-h-[360px] md:min-h-[600px]">
-            {/* asset: brand-assets — profi focení 2024 */}
-            <img src={B + "/foto/lv-03.jpg"} alt="Vozík převáží stoh palet v areálu Palety Vít" className="absolute inset-0 h-full w-full object-cover object-[40%_50%]" />
+            {/* asset: brand-assets — profi video 2024 (kratší verze), fotka jako záloha */}
+            <HeroVideo />
           </div>
         </div>
         <div className="mx-auto grid max-w-[1280px] border-t border-line-dark sm:grid-cols-3" data-anchor="cisla">
@@ -89,7 +90,29 @@ export default function Home() {
       </section>
 
       {/* 3D PALETA */}
-      <Pallet3D />
+      <section className="bg-ink text-white" data-anchor="katalog">
+        <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-20 md:grid-cols-[1fr_1.4fr] md:px-12 md:py-28">
+          <div className="beat">
+            <h2 className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-tight tracking-[-0.015em]">Katalog palet</h2>
+            <p className="mt-4 max-w-md text-[18px] leading-relaxed text-grey-light">EUR palety ve třech třídách, jednorázové palety, další rozměry, nástavce a víka. U každé najdete parametry a poptáte ji jedním klikem.</p>
+            <Link href="/prodej-palet/" className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">Projít katalog</Link>
+          </div>
+          <div className="border-t border-line-dark">
+            {KATEGORIE.map((k) => {
+              const n = PRODUKTY.filter((p) => p.kat === k.id);
+              return (
+                <Link key={k.id} href={`/prodej-palet/${n.length === 1 ? n[0].slug + "/" : "#katalog"}`} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line-dark py-5">
+                  <div>
+                    <div className="text-[22px] font-semibold">{k.nazev}</div>
+                    <div className="mt-1 text-[16px] text-grey-light">{k.text}</div>
+                  </div>
+                  <ArrowRight size={20} strokeWidth={1.5} className="text-grey-light transition-colors group-hover:text-white" />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* JAK TO PROBÍHÁ */}
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28" data-anchor="postup">
