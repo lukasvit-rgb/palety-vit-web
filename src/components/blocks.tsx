@@ -1,0 +1,112 @@
+import Link from "next/link";
+
+/* Sdílené bloky podstránek ve stylu úvodu: černý úvod, výzva na konci. */
+
+export function PageHero({
+  eyebrow,
+  title,
+  mark,
+  text,
+  cta,
+  img,
+  alt,
+  variant = "split",
+}: {
+  eyebrow: string;
+  title: string;
+  mark?: string;
+  text: string;
+  cta?: { label: string; href: string };
+  img: string;
+  alt: string;
+  variant?: "split" | "photo" | "drawing";
+}) {
+  if (variant === "photo") {
+    return (
+      <section className="relative overflow-hidden bg-ink text-white" data-anchor="uvod-fotka">
+        {/* asset: brand-assets — profi focení 2024, fotka přes celou šířku */}
+        <img src={img} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(22,19,20,.92)_0%,rgba(22,19,20,.7)_40%,rgba(22,19,20,.1)_80%)]" />
+        <div className="beat relative mx-auto max-w-[1280px] px-6 pb-24 pt-20 md:px-12 md:pb-32 md:pt-28">
+          <p className="text-[16px] text-grey-light">{eyebrow}</p>
+          <h1 data-motion="words" className="mt-5 max-w-[40rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
+            {title} {mark && <span className="mark">{mark}</span>}
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
+          {cta && (
+            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
+              {cta.label}
+            </Link>
+          )}
+        </div>
+      </section>
+    );
+  }
+  if (variant === "drawing") {
+    return (
+      <section className="bg-ink text-white" data-anchor="uvod-vykres">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-6 pb-16 pt-14 md:grid-cols-[1fr_1fr] md:px-12 md:pb-20 md:pt-20">
+          <div className="beat">
+            <p className="text-[16px] text-grey-light">{eyebrow}</p>
+            <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
+              {title} {mark && <span className="mark">{mark}</span>}
+            </h1>
+            <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
+            {cta && (
+              <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
+                {cta.label}
+              </Link>
+            )}
+          </div>
+          <div className="rounded-[8px] bg-[#efe9df] bg-[linear-gradient(rgba(22,19,20,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.07)_1px,transparent_1px)] bg-[length:16px_16px] p-6 text-ink">
+            <p className="font-mono text-[13px] text-grey">Paleta EUR 1 · 1200 × 800 × 144 mm</p>
+            {/* asset: brand-assets — výkres palety z brand kitu */}
+            <img src={img} alt={alt} className="mt-4 w-full" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+  return (
+    <section className="bg-ink text-white" data-anchor="uvod">
+      <div className="mx-auto grid max-w-[1280px] md:grid-cols-[1.15fr_1fr]">
+        <div className="beat px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
+          <p className="text-[16px] text-grey-light">{eyebrow}</p>
+          <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
+            {title} {mark && <span className="mark">{mark}</span>}
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
+          {cta && (
+            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
+              {cta.label}
+            </Link>
+          )}
+        </div>
+        <div className="relative min-h-[300px] md:min-h-[460px]">
+          {/* asset: brand-assets — profi focení 2024 */}
+          <img src={img} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand({ title, text, label = "Poptat palety", href = "/kontakt/" }: { title: string; text: string; label?: string; href?: string }) {
+  return (
+    <section className="bg-ink text-white" data-anchor="vyzva">
+      <div className="beat mx-auto flex max-w-[1280px] flex-col gap-8 px-6 py-20 md:flex-row md:items-center md:justify-between md:px-12">
+        <div>
+          <h2 data-motion="lines" className="text-[clamp(2rem,3.8vw,3rem)] font-semibold tracking-[-0.02em]">{title}</h2>
+          <p className="mt-3 text-[18px] text-grey-light">{text}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
+          <Link href={href} className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">{label}</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export const H2 = "text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-tight tracking-[-0.015em]";
+export const WRAP = "mx-auto max-w-[1280px] px-6 md:px-12";

@@ -1,103 +1,180 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Pallet3D } from "@/components/pallet-3d";
+import { Reveal } from "@/components/reveal";
+import { B } from "@/lib/base";
+
+const SERVICES = [
+  { title: "Prodej palet", text: "Použité EUR palety a další rozměry, většinou skladem.", link: "Poptat palety", href: "/prodej-palet/", img: B + "/foto/lv-87.jpg", alt: "Stoh použitých EUR palet v areálu" },
+  { title: "Výkup palet", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", link: "Prodat palety", href: "/vykup-palet/", img: B + "/foto/lv-80.jpg", alt: "Vykoupené palety připravené k třídění" },
+  { title: "Opravy", text: "Opravujeme EUR palety s licencí EPAL i UIC.", link: "Poptat opravu", href: "/opravene-palety/", img: B + "/foto/lv-27.jpg", alt: "Špalíky palet se značkou CZ-0753 HT" },
+  { title: "Doprava", text: "Po celé ČR, ideálně plný kamion.", link: "Domluvit dopravu", href: "/kontakt/", img: B + "/foto/lv-38.jpg", alt: "Palety naložené v kamionu" },
+];
+
+const STEPS = [
+  { n: "01", t: "Zavoláte nebo napíšete", d: "Kolik kusů, jaké palety a kam je vezeme." },
+  { n: "02", t: "Pošleme nabídku", d: "Nejpozději další pracovní den. Cena bez DPH, doprava zvlášť." },
+  { n: "03", t: "Dovezeme, jak jsme se domluvili", d: "Na sobě, nebo v zámku. Termín, který platí." },
+];
+
+const FAQ = [
+  { q: "Máte palety skladem hned?", a: "Většinou ano. Ověříme to a ozveme se. Můžete si pro ně i přijet: po domluvě vás naložíme do 30 minut." },
+  { q: "Kolik palet se vejde do kamionu?", a: "EUR palet na sobě 561, v zámku až 756. Na sobě je chce většina firem kvůli automatickým zakladačům." },
+  { q: "Odvezete mi 200 poškozených palet?", a: "Do zhruba 40 km od Lomničky si přijedeme už pro 100 kusů. Dál jezdíme pro plný kamion." },
+  { q: "Proč na webu nejsou ceny?", a: "Cena záleží na druhu, stavu, množství a dopravě. Napište nám a nabídku pošleme nejpozději další pracovní den." },
+  { q: "Vykupujete i plastové palety?", a: "Ne. Věnujeme se jen dřevěným paletám." },
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      {/* ÚVOD – černý rám */}
+      <section className="bg-ink text-white" data-anchor="uvod">
+        <div className="mx-auto grid max-w-[1280px] md:grid-cols-[1.1fr_1fr]">
+          <div className="beat px-6 pb-16 pt-14 md:px-12 md:pb-24 md:pt-24">
+            <p className="text-[16px] text-grey-light">Použité dřevěné palety pro firmy · Lomnička u Tišnova</p>
+            <h1 data-motion="words" className="mt-5 text-[clamp(3rem,7vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
+              Co řekneme, <span className="mark">platí.</span>
+            </h1>
+            <p className="mt-7 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">
+              Palety vám přivezeme, vykoupíme i opravíme. Nabídku pošleme nejpozději další pracovní den a dovezeme je tak, jak jsme se domluvili.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/kontakt/" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</Link>
+              <Link href="/vykup-palet/" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Chci prodat palety</Link>
+            </div>
+          </div>
+          <div className="relative min-h-[360px] md:min-h-[600px]">
+            {/* asset: brand-assets — profi focení 2024 */}
+            <img src={B + "/foto/lv-03.jpg"} alt="Vozík převáží stoh palet v areálu Palety Vít" className="absolute inset-0 h-full w-full object-cover object-[40%_50%]" />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <div className="mx-auto grid max-w-[1280px] border-t border-line-dark sm:grid-cols-3" data-anchor="cisla">
+          {[
+            ["300 000", "palet ročně projde naším areálem"],
+            ["561 / 756", "palet v kamionu na sobě / v zámku"],
+            ["od 2019", "na Moravě, vozíme po celé ČR"],
+          ].map(([n, t], i) => (
+            <div key={n} className={`px-6 py-7 md:px-12 ${i < 2 ? "sm:border-r sm:border-line-dark" : ""}`}>
+              <div className="tabular text-[34px] font-semibold">{n}</div>
+              <div className="mt-1 text-[14px] text-grey-light">{t}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SLUŽBY */}
+      <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28" data-anchor="sluzby">
+        <Reveal>
+          <div className="beat" data-rv>
+            <h2 data-motion="lines" className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-tight tracking-[-0.015em]">Co pro vás uděláme</h2>
+            <p className="mt-3 max-w-xl text-[18px] text-grey">Použité dřevěné palety pro firmy, které vyrábějí a expedují.</p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+            {SERVICES.map((s, i) => (
+              <Link key={s.title} href={s.href} data-rv className={`group flex flex-col overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/30 ${i === 0 ? "lg:col-span-2 lg:row-span-2" : i === 1 ? "lg:col-span-2" : ""}`}>
+                <div className={`overflow-hidden ${i === 0 ? "aspect-[4/3] lg:aspect-auto lg:flex-1" : i === 1 ? "aspect-[4/3] lg:aspect-[16/6]" : "aspect-[4/3]"}`}>
+                  <img src={s.img} alt={s.alt} className="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-[22px] font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-grey">{s.text}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">
+                    {s.link} <ArrowRight size={16} strokeWidth={1.5} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 3D PALETA */}
+      <Pallet3D />
+
+      {/* JAK TO PROBÍHÁ */}
+      <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28" data-anchor="postup">
+        <Reveal>
+          <h2 data-motion="lines" className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold tracking-[-0.015em]">Jak to probíhá</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-3">
+            {STEPS.map((s) => (
+              <div key={s.n} data-rv className="border-t border-ink pt-4">
+                <div className="font-mono text-[16px] text-grey">{s.n}</div>
+                <h3 className="mt-4 text-[22px] font-semibold">{s.t}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-grey">{s.d}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* POŠKOZENÉ PALETY */}
+      <section className="grid bg-sand md:grid-cols-2" data-anchor="vykup">
+        <div className="relative min-h-[320px]">
+          <img src={B + "/foto/lv-86.jpg"} alt="Poškozená EUR paleta" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <span className="stamp absolute bottom-10 right-10 text-[30px]">VYKOUPÍME</span>
+        </div>
+        <Reveal className="beat px-6 py-16 md:px-12 md:py-20">
+          <h2 data-motion="lines" className="text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.015em]">Poškozené palety nevyhazujte</h2>
+          <p data-rv className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">
+            Vykoupíme je, nebo je opravíme. Opravujeme podle pravidel EPAL a UIC a značíme tak, jak mají být. Kvalitu každý měsíc kontroluje nezávislý inspektor.
+          </p>
+          <div data-rv className="mt-6 flex flex-wrap gap-2 font-mono text-[13px]">
+            {["EPAL CZ-326", "EUR / UIC", "ISPM 15 · CZ-0753 HT"].map((l) => (
+              <span key={l} className="border border-ink px-3 py-2">{l}</span>
+            ))}
+          </div>
+          <div data-rv className="mt-8">
+            <Link href="/vykup-palet/" className="inline-block rounded-[3px] bg-ink px-6 py-4 font-semibold text-white transition-colors hover:bg-ink-2">Prodat palety</Link>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ČASTÉ DOTAZY */}
+      <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28" data-anchor="dotazy">
+        <h2 data-motion="lines" className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold tracking-[-0.015em]">Na co se nás často ptáte</h2>
+        <div className="mt-8 border-t border-black/10">
+          {FAQ.map((f) => (
+            <div key={f.q} className="grid gap-2 border-b border-black/10 py-6 md:grid-cols-[1fr_1.6fr] md:gap-10">
+              <h3 className="text-[18px] font-semibold">{f.q}</h3>
+              <p className="text-[16px] leading-relaxed text-grey">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* KDO ZA TÍM STOJÍ */}
+      <section className="mx-auto max-w-[1280px] px-6 pb-24 md:px-12" data-anchor="kdo-za-tim-stoji">
+        <Reveal className="grid items-center gap-10 md:grid-cols-[420px_1fr]">
+          <div data-rv className="aspect-[4/3] overflow-hidden rounded-[8px]">
+            <img src={B + "/foto/lv-55.jpg"} alt="Lukáš a Ondřej Vítovi v hale mezi paletami" className="h-full w-full object-cover object-[50%_25%]" loading="lazy" />
+          </div>
+          <div className="beat">
+            <p data-rv className="text-[16px] text-grey">Kdo za tím stojí</p>
+            <h2 data-motion="lines" className="mt-3 text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.015em]">Zavoláte a domluvíte se s námi napřímo</h2>
+            <p data-rv className="mt-4 max-w-xl text-[18px] leading-relaxed text-grey">
+              Jsme bráchové Lukáš a Ondřej Vítovi. S partou deseti lidí palety vykupujeme, třídíme, opravujeme a vozíme. Zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme.
+            </p>
+            <Link data-rv href="/kdo-jsme/" className="mt-6 inline-flex items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">
+              Poznejte nás <ArrowRight size={16} strokeWidth={1.5} />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* VÝZVA – černý rám */}
+      <section className="bg-ink text-white" data-anchor="vyzva">
+        <div className="beat mx-auto flex max-w-[1280px] flex-col gap-8 px-6 py-20 md:flex-row md:items-center md:justify-between md:px-12">
+          <div>
+            <h2 data-motion="lines" className="text-[clamp(2.2rem,4vw,3.2rem)] font-semibold tracking-[-0.02em]">Potřebujete palety?</h2>
+            <p className="mt-3 text-[18px] text-grey-light">Zavolejte nebo pošlete poptávku. Domluvíme se.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
+            <Link href="/kontakt/" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
