@@ -49,7 +49,7 @@ export function Header() {
               {l.label}
             </Link>
           ))}
-          <Link href="/kontakt/" onClick={() => setOpen(false)} className="mt-6 block rounded-[3px] bg-pink px-4 py-3.5 text-center font-semibold text-ink">
+          <Link href="/kontakt/" onClick={() => setOpen(false)} className="mt-6 block rounded-[3px] bg-white px-4 py-3.5 text-center font-semibold text-ink">
             Poptat palety
           </Link>
         </nav>

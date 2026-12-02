@@ -1,28 +1,51 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { B } from "@/lib/base";
 
 /* Úvodní video z profi natáčení (kratší verze, úsek bez nápisů): kamion, sklad, oprava, nakládka.
-   Na mobilu a při vypnutých animacích zůstává fotka, video se vůbec nestahuje. */
+   Na mobilu a při vypnutých animacích zůstává fotka, video se vůbec nestahuje.
+   Tlačítko pauzy: smyčka delší než 5 s musí jít zastavit (přístupnost). */
 export function HeroVideo() {
   const [video, setVideo] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    const ok = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches;
-    setVideo(ok);
+    setVideo(matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches);
   }, []);
   const poster = B + "/foto/lv-03.jpg";
-  return video ? (
-    <video
-      className="absolute inset-0 h-full w-full object-cover"
-      src={B + "/video/palety-vit-praxe.mp4"}
-      poster={poster}
-      autoPlay
-      muted
-      loop
-      playsInline
-      aria-label="Záběry z areálu Palety Vít: nakládka kamionu, sklad palet, oprava a vozík"
-    />
-  ) : (
-    <img src={poster} alt="Vozík převáží stoh palet v areálu Palety Vít" className="absolute inset-0 h-full w-full object-cover object-[40%_50%]" />
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) { v.play(); setPaused(false); } else { v.pause(); setPaused(true); }
+  };
+  return (
+    <>
+      <img src={poster} alt="Vozík převáží stoh palet v areálu Palety Vít" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[40%_50%]" />
+      {video && (
+        <>
+          <video
+            ref={ref}
+            className="absolute inset-0 h-full w-full object-cover"
+            src={B + "/video/palety-vit-praxe.mp4"}
+            poster={poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="Záběry z areálu Palety Vít: nakládka kamionu, sklad palet, oprava a vozík"
+          />
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={paused ? "Spustit video" : "Zastavit video"}
+            className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-ink/70 text-white transition-colors hover:bg-ink"
+          >
+            {paused ? <Play size={16} strokeWidth={1.5} /> : <Pause size={16} strokeWidth={1.5} />}
+          </button>
+        </>
+      )}
+    </>
   );
 }

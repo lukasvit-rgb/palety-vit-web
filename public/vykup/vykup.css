@@ -480,3 +480,22 @@
 .vk .rv{opacity:1!important;transform:none!important;transition:none!important}
 .vk .pimg img{height:100%;transform:none!important}
 .vk .way:hover img{transform:none}
+/* Růžová jen jako fix (směr webu, fáze 1): tlačítka černá, ukazatele bílé */
+.vk .btn-signal,.vk .forkc .go,.vk .pick .go{background:#161314!important;color:#fff!important}
+.vk .btn-signal:hover,.vk .forkc .go:hover,.vk .pick .go:hover{background:#000!important}
+.vk .no b{color:#161314}
+.vk .sb u{background:#fff}
+.vk .hud.final{border-color:#fff}
+.vk input:focus,.vk select:focus,.vk textarea:focus{outline:2px solid #161314;outline-offset:2px}
+/* Kalkulačka na úzkém mobilu nesmí přetéct do strany */
+@media(max-width:480px){
+.vk .crow{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;margin:0;padding:10px 0}
+.vk .crow img{width:44px;height:44px;padding:3px}
+.vk .crow .nm b{font-size:.98rem}
+.vk .stp{gap:2px}
+.vk .stp button{width:34px;height:34px;font-size:1.1rem}
+.vk .stp input{width:44px}
+}
+.vk{overflow-x:clip}
+@media(max-width:860px){.vk .calc{grid-template-columns:minmax(0,1fr)}.vk .calc>*{min-width:0}.vk .crow .nm{min-width:0}}
+@media(max-width:480px){.vk .btn{white-space:normal;max-width:100%;text-align:center}}

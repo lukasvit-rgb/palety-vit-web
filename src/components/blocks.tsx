@@ -35,7 +35,7 @@ export function PageHero({
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
           {cta && (
-            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
+            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">
               {cta.label}
             </Link>
           )}
@@ -54,7 +54,7 @@ export function PageHero({
             </h1>
             <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
             {cta && (
-              <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
+              <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">
                 {cta.label}
               </Link>
             )}
@@ -78,7 +78,7 @@ export function PageHero({
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
           {cta && (
-            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
+            <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">
               {cta.label}
             </Link>
           )}
@@ -102,7 +102,7 @@ export function CtaBand({ title, text, label = "Poptat palety", href = "/kontakt
         </div>
         <div className="flex flex-wrap gap-3">
           <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
-          <Link href={href} className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">{label}</Link>
+          <Link href={href} className="rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">{label}</Link>
         </div>
       </div>
     </section>

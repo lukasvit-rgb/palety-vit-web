@@ -11,7 +11,9 @@ export function Signature() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = document.documentElement;
     root.classList.add("sig");
-    const els = document.querySelectorAll<HTMLElement>(".stamp, .mark, .draw");
+    const els = [...document.querySelectorAll<HTMLElement>(".stamp, .mark, .draw")]
+      // zvýraznění v hlavním nadpisu spouští nástup nadpisu, ne rolování
+      .filter((el) => !(el.classList.contains("mark") && el.closest('[data-motion="words"]')));
     const io = new IntersectionObserver(
       (es) =>
         es.forEach((e) => {

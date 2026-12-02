@@ -63,7 +63,8 @@ const tex = (f, wrap) => { const t = loader.load('/vykup/tex/' + f, () => (dirty
 // skutečné logo firmy (tvar palety) jako obrázek pro plachtu, dveře kabiny a halu
 const loadLogo = f => fetch('/vykup/img/' + f).then(r => r.text()).then(s => new Promise(res => { const im = new Image(); im.onload = () => res(im);
   im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace('<svg ', '<svg width="677" height="256" ')); }));
-const LOGO_B = loadLogo('palety_logo_black.svg'), LOGO_W = loadLogo('palety_logo_white.svg');
+// Logo na vozidlech a hale vypnuto: firma nemá vlastní kamiony (pravidlo pravdivosti)
+const LOGO_B = new Promise(() => {}), LOGO_W = new Promise(() => {});
 const woodMat = new THREE.MeshStandardMaterial({ map: tex('board_a.jpg'), roughness: 0.85, color: 0xf7ead2 });
 const chipMat = new THREE.MeshStandardMaterial({ map: tex('block_chip.jpg', true), roughness: 0.95, color: 0xf7ead2 });
 

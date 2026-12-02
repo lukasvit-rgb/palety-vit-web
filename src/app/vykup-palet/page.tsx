@@ -18,7 +18,7 @@ const SCRIPTS = [{ src: B + "/vykup/js/site.js" }, { src: B + "/vykup/js/obce.js
 export default function Vykup() {
   return (
     <>
-      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=6"} />
+      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=9"} />
       {/* ROZCESTNÍK – černý rám, palety v hlavní roli */}
       <section className="relative overflow-hidden bg-ink text-white" data-anchor="rozcestnik">
         <div className="absolute inset-y-0 right-0 w-full md:w-[56%]">
@@ -41,10 +41,10 @@ export default function Vykup() {
               <p className="mt-2 text-[16px] leading-relaxed text-grey">Přivezete je k nám, před vámi je přebereme a zaplatíme hotově.</p>
               <span className="mt-4 inline-block font-semibold underline underline-offset-4">Jak to chodí →</span>
             </Link>
-            <a href="#firma" className="rounded-[8px] bg-pink p-7 text-ink transition-colors hover:bg-pink-dark">
-              <span className="text-[16px]">Firma</span>
+            <a href="#firma" className="rounded-[8px] bg-white p-7 text-ink transition-colors hover:bg-sand">
+              <span className="text-[16px] text-grey">Firma</span>
               <b className="mt-1 block text-[28px] font-semibold">Máme jich stovky</b>
-              <p className="mt-2 text-[16px] leading-relaxed">Přijedeme si pro ně kamionem. Nabídka, třídicí protokol a faktura.</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-grey">Přijedeme si pro ně kamionem. Nabídka, třídicí protokol a faktura.</p>
               <span className="mt-4 inline-block font-semibold underline underline-offset-4">Chci nabídku pro firmu →</span>
             </a>
           </div>

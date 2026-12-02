@@ -100,13 +100,15 @@ export function heroWords(target: Target, o: Opts = {}) {
     onSplit(self) {
       guardMask(self);
       const parts = unit === "lines" ? self.lines : self.words;
-      const tl = gsap.timeline({ delay: o.delay ?? 0.1, onStart: () => gsap.set(parts, { willChange: "transform" }), onComplete: () => gsap.set(parts, { willChange: "auto", clearProps: "filter" }) });
+      const tl = gsap.timeline({ delay: o.delay ?? 0, onStart: () => gsap.set(parts, { willChange: "transform" }), onComplete: () => gsap.set(parts, { willChange: "auto", clearProps: "filter" }) });
       tl.from(parts, {
         ...verbFrom(SIG.verb, SIG.overshoot),
         duration: DUR.base,
         ease: brandEase,
         stagger: { each: 0.06, from: staggerFrom(SIG.origin) },
       });
+      // zvýrazňovač naskočí, až dosednou slova (jeden časovač s nadpisem)
+      tl.call(() => el.querySelectorAll(".mark").forEach((m) => m.classList.add("is-on")), [], ">-0.25");
       accentKick(o.accent, el);
       markReady(el); // engine běží — teprve teď smí brána vidět potvrzení
       return tl; // vrácená animace = autoSplit ji při resize správně přestaví

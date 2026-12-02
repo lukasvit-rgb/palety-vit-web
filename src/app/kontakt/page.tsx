@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Zavolejte nebo napište. Pondělí až pátek 7:00–15:00. Lomnička 187, 666 01 Tišnov.",
 };
 
-const field = "w-full rounded-[3px] border border-black/20 bg-white px-4 py-3 text-[16px] outline-none transition-colors focus:border-ink";
+const field = "w-full rounded-[3px] border border-black/20 bg-white px-4 py-3 text-[16px] transition-colors focus:border-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink";
 
 export default function Kontakt() {
   return (
@@ -72,7 +72,7 @@ export default function Kontakt() {
           <label className="grid gap-1.5 text-[16px]">Druh a počet palet<input className={field} name="palety" placeholder="např. EUR A, 561 ks na sobě" /></label>
           <label className="grid gap-1.5 text-[16px]">Místo<input className={field} name="misto" placeholder="obec nebo PSČ" /></label>
           <label className="grid gap-1.5 text-[16px]">Poznámka<textarea className={`${field} min-h-[110px]`} name="poznamka" /></label>
-          <button type="submit" className="mt-2 rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poslat poptávku</button>
+          <button type="submit" className="mt-2 rounded-[3px] bg-ink px-6 py-4 font-semibold text-white transition-colors hover:bg-black">Poslat poptávku</button>
         </form>
         <PrefillPaleta />
       </section>

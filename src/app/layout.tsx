@@ -20,10 +20,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="cs" className={`${archivo.variable} ${plex.variable}`}>
+    <html lang="cs" className={`${archivo.variable} ${plex.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Hlavní nadpis se před nástupem neukáže a pak nezmizí (žádné probliknutí).
+            Pojistka v CSS ho ukáže nejpozději po 1,2 s, i kdyby skript nedoběhl. */}
+        <script dangerouslySetInnerHTML={{ __html: `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.mp="1"` }} />
+      </head>
       <body>
+        <a href="#obsah" className="sr-only z-[100] rounded-[3px] bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Přeskočit na obsah</a>
         <Header />
-        <main>{children}</main>
+        <main id="obsah">{children}</main>
         <Footer />
         <TextMotion />
         <Signature />

@@ -31,17 +31,22 @@ export default function KdoJsme() {
             </p>
           </div>
           <div className="relative min-h-[340px] md:min-h-[520px]">
-            {/* asset: brand-assets — profi focení 2024, skutečná fotka bratrů */}
-            <img src={B + "/foto/lv-58.jpg"} alt="Ondřej a Lukáš Vítovi v hale mezi paletami" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
+            {/* asset: brand-assets — areál z dronu; bratři až níž (prodáváme palety, ne bratry) */}
+            <img src={B + "/foto/dji-0002.jpg"} alt="Areál Palety Vít v Lomničce z dronu" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       </section>
 
-      <section className={`${WRAP} grid gap-10 py-20 md:grid-cols-[1fr_1.4fr] md:py-28`} data-anchor="slovo">
-        <h2 className={`beat ${H2}`}>Co řekneme, platí</h2>
-        <p className="text-[clamp(1.3rem,2.2vw,1.7rem)] leading-[1.45]">
+      <section className={`${WRAP} grid items-center gap-10 py-20 md:grid-cols-[1fr_1.2fr] md:py-28`} data-anchor="slovo">
+        <div className="aspect-[4/3] overflow-hidden rounded-[8px]">
+          <img src={B + "/foto/lv-58.jpg"} alt="Lukáš a Ondřej Vítovi mezi paletami v hale" className="h-full w-full object-cover object-[50%_30%]" loading="lazy" />
+        </div>
+        <div className="beat">
+        <h2 className={H2}>Co řekneme, platí</h2>
+        <p className="mt-6 text-[clamp(1.3rem,2.2vw,1.7rem)] leading-[1.45]">
           V oboru se často slibuje hodně. My radši méně, a to pak platí. Nabídka nejpozději další pracovní den, palety skoro vždy skladem a kamion, který přijede, jak jsme se domluvili.
         </p>
+        </div>
       </section>
 
       <section className="bg-sand" data-anchor="casova-osa">
@@ -59,7 +64,7 @@ export default function KdoJsme() {
       </section>
 
       <section className="grid md:grid-cols-2" data-anchor="areal">
-        <div className="relative min-h-[320px]"><img src={B + "/foto/dji-0002.jpg"} alt="Areál Palety Vít v Lomničce z dronu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
+        <div className="relative min-h-[320px]"><img src={B + "/foto/dji-0004.jpg"} alt="Sklad palet v areálu Palety Vít z dronu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
           <h2 className={H2}>Vlastní areál se skladem a halou</h2>
           <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Díky němu máme skoro vždy dost palet skladem. Kolem 30 000 kusů.</p>

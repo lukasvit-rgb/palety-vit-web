@@ -102,7 +102,6 @@ export const PRODUKTY: Produkt[] = [
     kratce: "Rámová, CP1 nebo klasická, nosnost přes 1000 kg",
     rozmer: [1200, 1000],
     kind: "paleta",
-    foto: { src: B + "/foto/lv-58.jpg", alt: "Použité palety ve skladu" },
     parametry: [
       ["Rozměr", "1200 × 1000 mm"],
       ["Stav", "použitá, světlá i tmavá"],
@@ -115,7 +114,7 @@ export const PRODUKTY: Produkt[] = [
     ],
     popis: ["Větší plocha než EUR paleta. Používá se hlavně pro pytlované a sypké zboží, nápoje a chemii."],
     faq: [FAQ_CENA, FAQ_DOPRAVA],
-    overit: "Sedí fotka lv-58 k paletám 1200 × 1000?",
+    overit: "Fotka palety 1200 × 1000 chybí, zatím kresba.",
   },
   {
     slug: "paleta-cp3-1140x1140",
