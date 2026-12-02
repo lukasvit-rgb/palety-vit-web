@@ -18,32 +18,32 @@ const QP = new URLSearchParams(location.search).get('p');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: QP !== null });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
-renderer.shadowMap.enabled = true;
+// Styl značky: „živý výkres“ – matné bílé modely s černými obrysy na papíře, bez stínů a tónování
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = false;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.75;
 // skutečná obloha (Poly Haven, CC0) jako zdroj světla, odlesků a pozadí
-{ const pm0 = new THREE.PMREMGenerator(renderer);
+if (false) { const pm0 = new THREE.PMREMGenerator(renderer);
   new RGBELoader().load('/vykup/tex/ph/sky.hdr', hdr => { hdr.mapping = THREE.EquirectangularReflectionMapping;
     scene.environment = pm0.fromEquirectangular(hdr).texture; scene.environmentIntensity = 0.9;
     scene.background = hdr; scene.backgroundBlurriness = 0.06; scene.backgroundIntensity = 0.85;
     scene.fog.color.set(0xdfe6ea); dirty = true; }); }
-scene.fog = new THREE.Fog(0xe4dfd6, 330, 720);
+scene.fog = new THREE.Fog(0xefe9df, 330, 720);
 const camera = new THREE.PerspectiveCamera(28, 1, 1, 900);
 
-scene.add(new THREE.HemisphereLight(0xdcE8f4, 0x8f877a, 0.3));
-const key = new THREE.DirectionalLight(0xfff1dc, 3.1);
+scene.add(new THREE.AmbientLight(0xffffff, 2.0));
+const key = new THREE.DirectionalLight(0xffffff, 1.5);
 key.position.set(-70, 120, 90);
 key.castShadow = true;
 key.shadow.mapSize.set(innerWidth < 760 ? 2048 : 4096, innerWidth < 760 ? 2048 : 4096);
 Object.assign(key.shadow.camera, { left: -190, right: 150, top: 130, bottom: -130, near: 10, far: 460 });
 key.shadow.bias = -0.0006; key.shadow.normalBias = 0.25; key.shadow.radius = 3.5; key.shadow.blurSamples = 12;
 scene.add(key); scene.add(key.target);
-const rim = new THREE.DirectionalLight(0xffe9d0, 0.8);
+const rim = new THREE.DirectionalLight(0xffffff, 0.35);
 rim.position.set(90, 50, -110);
 scene.add(rim);
 
@@ -54,7 +54,10 @@ const floorTex = (() => { const cv = document.createElement('canvas'); cv.width 
   for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(40,36,33,${0.015 + r() * 0.03})`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 10 + r() * 34, 8 + r() * 22, r() * 3, 0, 7); g.fill(); }
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(27, 12); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
 const phTex = (f, rx, ry, srgb) => { const t = new THREE.TextureLoader().load('/vykup/tex/ph/' + f, () => (dirty = true)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(3200, 1400).translate(-450, 0, 0), new THREE.MeshStandardMaterial({ map: phTex('asphalt_diff.jpg', 80, 35, true), normalMap: phTex('asphalt_nor.jpg', 80, 35), roughnessMap: phTex('asphalt_rough.jpg', 80, 35), color: 0xffffff, roughness: 1, normalScale: new THREE.Vector2(0.7, 0.7) }));
+const paperTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+  g.fillStyle = '#efe9df'; g.fillRect(0, 0, 64, 64); g.fillStyle = 'rgba(22,19,20,0.10)'; g.fillRect(0, 0, 64, 1); g.fillRect(0, 0, 1, 64);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(200, 88); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(3200, 1400).translate(-450, 0, 0), new THREE.MeshBasicMaterial({ map: paperTex }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
 const loader = new THREE.TextureLoader();
@@ -103,6 +106,7 @@ const N = HGT.reduce((a, b) => a + b, 0);
 const unit = new THREE.BoxGeometry(1, 1, 1);
 const stampMat = f => new THREE.MeshStandardMaterial({ map: tex(f), roughness: 0.95, color: 0xf7ead2 });
 const epalM = stampMat('block_epal.jpg'), centM = stampMat('block_center.jpg'), eurM = stampMat('block_eur.jpg'), uicM = stampMat('block_uic.jpg');
+[woodMat, chipMat, epalM, centM, eurM, uicM].forEach(m => (m.userData.keep = true));   // dřevo a značky palet zůstávají (styl značky)
 // Značky na rohových špalících (při pohledu na delší stranu): EPAL nová = EPAL vlevo i vpravo,
 // EPAL starší = EPAL vlevo + EUR vpravo, UIC = UIC vlevo + EUR vpravo.
 // Kombinace [přední stěna +z, zadní stěna −z]: 0 EPAL/EPAL, 1 EPAL/EUR, 2 EUR/EPAL, 3 UIC/EUR, 4 EUR/UIC
@@ -210,7 +214,7 @@ function area(ox, sign) {
   const gateM = new THREE.MeshStandardMaterial({ color: own ? 0xc9ccd0 : 0x8f969d, roughness: 0.5, metalness: 0.6 });
   if (!own) {   // sklad zákazníka: modrý pruh a žluté čáry na ploše
     const band = new THREE.Mesh(new THREE.BoxGeometry(330.6, 5, 80.6), new THREE.MeshStandardMaterial({ color: 0x2d5f92, roughness: 0.6 })); band.position.set(ox - 10, 37, -104); HG.add(band);
-    const yl = new THREE.MeshBasicMaterial({ color: 0xe0b63a, transparent: true, opacity: 0.7 });
+    const yl = new THREE.MeshBasicMaterial({ color: 0x231f20, transparent: true, opacity: 0.55 });   // čáry na ploše tuší (styl značky)
     [[0, -8, 300, 0.9], [0, -40, 300, 0.9], [-47, 36.5, 0.9, 53], [47, 36.5, 0.9, 53], [0, 10, 95, 0.9], [0, 63, 95, 0.9]].forEach(([x, z, w, d]) => { const l = new THREE.Mesh(new THREE.PlaneGeometry(w, d), yl); l.rotation.x = -Math.PI / 2; l.position.set(ox + x, 0.035, z); scene.add(l); });
   }
   (own ? [[-70, 34], [40, 34]] : [[-110, 22], [-70, 22], [-30, 22], [10, 22], [50, 22], [90, 22]]).forEach(([x, w]) => { const g = new THREE.Mesh(new THREE.BoxGeometry(w, 32, 0.6), gateM); g.position.set(ox + x, 16, -63.8); HG.add(g);
@@ -420,7 +424,7 @@ renderer.localClippingEnabled = true;
 // načte model, zmenší, otočí, postaví na zem a vystředí v osách x a z
 function loadModel(file, scale, rotY, done) {
   gltfLoader.load('/vykup/mdl/' + file, g => { const o = g.scene, w = new THREE.Group(); o.scale.setScalar(scale); o.rotation.y = rotY; w.add(o);
-    o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; } });
+    o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; [].concat(m.material).forEach(x => x && (x.userData.glb = 1)); } });
     const b = new THREE.Box3().setFromObject(w), c = b.getCenter(new THREE.Vector3()); o.position.set(-c.x, -b.min.y, -c.z);
     done(w, b.getSize(new THREE.Vector3()), o); dirty = true; });
 }
@@ -456,7 +460,7 @@ add(new THREE.BoxGeometry(0.8, 5, 9.4), dark, -4.7, 2.6, 0, carriage);
 
 // model tahače nahradí moji kabinu, rám tahače a jeho kola
 const TRUCK_ROT = -Math.PI / 2;
-const brandPaint = new THREE.MeshPhysicalMaterial({ color: 0x2b2725, roughness: 0.32, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.12 });   // barva loga
+const brandPaint = new THREE.MeshPhysicalMaterial({ color: 0xf8f5f0, roughness: 0.32, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.12 });   // barva loga
 loadModel('tahac-man-tgx-devpoly3d.glb', 1.17, TRUCK_ROT, (w, size, o) => { cabParts.forEach(c => (c.visible = false)); cabGuards.forEach(c => (c.visible = false)); wheels.slice(0, 4).forEach(c => (c.visible = false));
   o.traverse(m => { if (m.isMesh && m.material && m.material.name === 'Grey') m.material = brandPaint; });      // modrý lak → barva loga
   // přední kola modelu jsou natočená: najdu otočení, při kterém stojí rovně
@@ -495,6 +499,38 @@ function realPerson(grp, file, scale, yoff, t) {
 const PERSON_ROT = -Math.PI / 2;
 realPerson(driver, 'postava-civil.glb', 0.094, 0.05, 0.9);
 sorters.forEach(s => realPerson(s, 'postava-delnik.glb', 9.2, 8.74));
+
+// ---------- styl značky: přebarvení všech modelů (i těch, které se dotáhnou později)
+const BR_WHITE = new THREE.MeshLambertMaterial({ color: 0xf8f5f0 }), BR_DARK = new THREE.MeshLambertMaterial({ color: 0x4a4542 });
+const BR_LINE = new THREE.LineBasicMaterial({ color: 0x231f20 });
+const BR_LINE_FINE = new THREE.LineBasicMaterial({ color: 0x231f20, transparent: true, opacity: 0.45 });   // hustě modelované díly (kabina, vozík): jemnější čára
+const brMat = m => {
+  if (!m || m.isLineBasicMaterial || (m.isMeshBasicMaterial && !m.userData.glb)) return m;
+  if (m.map && m.userData.keep) { const n = new THREE.MeshLambertMaterial({ map: m.map, color: m.color, transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest, side: m.side }); n.clippingPlanes = m.clippingPlanes; return n; }
+  const c = m.color || new THREE.Color(1, 1, 1), L = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  let n = BR_WHITE; void L;   // vše matně bílé, obrys dělá kresbu
+  if (m.transparent && m.opacity < 0.9) n = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 });
+  if (m.clippingPlanes) { n = n.clone(); n.clippingPlanes = m.clippingPlanes; }
+  return n;
+};
+function brandify() {
+  scene.traverse(o => {
+    if (!o.isMesh || o.userData.br || o === floor) return;
+    o.userData.br = 1; o.castShadow = o.receiveShadow = false;
+    const wasGlb = [].concat(o.material).some(m => m && m.userData && m.userData.glb);
+    const plain = !o.isInstancedMesh && !Array.isArray(o.material) && !(o.material && o.material.map && o.material.userData.keep) && !(o.material && o.material.isMeshBasicMaterial);   // (GLB materiály jsou už převedené na Lambert)
+    o.material = Array.isArray(o.material) ? o.material.map(brMat) : brMat(o.material);
+    if (plain && !o.isSkinnedMesh && o.geometry && o.geometry.attributes.position.count < 80000 && !(o.material && o.material.isMeshBasicMaterial)) {
+      const dense = wasGlb && o.geometry.attributes.position.count > 1500, base = dense ? BR_LINE_FINE : BR_LINE;
+      const lm = o.material.clippingPlanes ? Object.assign(base.clone(), { clippingPlanes: o.material.clippingPlanes }) : base;
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, dense ? 60 : 35), lm); e.userData.br = 1; o.add(e);
+    }
+  });
+}
+// Krátké rolování: 4 kroky, každý dostane čtvrtinu. Prvních 75 % čtvrtiny hraje děj kroku, zbytek drží hotový stav.
+const STEP_A = [0, 0.10, 0.19, 0.585], STEP_B = [0.085, 0.17, 0.58, 0.99];
+const mapScroll = sp => { const i = Math.min(3, Math.floor(sp * 4)), f = sp * 4 - i, k = Math.min(1, f / 0.75); return STEP_A[i] + (STEP_B[i] - STEP_A[i]) * k; };
+const HOLD = [0.22, 0.47, 0.72, 0.97];   // místa rolování, kde je krok celý vidět
 
 // ---------- animace
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -636,7 +672,7 @@ function overlay(p) {
   $('sfade').style.opacity = clamp(1 - Math.abs(p - P_SW) / 0.022);
 }
 
-let progress = QP !== null ? +QP : 0, shown = progress, last = 0, visible = true, lastW = 0, lastH = 0;
+let scrollP = 0, progress = QP !== null ? +QP : 0, shown = progress, last = 0, visible = true, lastW = 0, lastH = 0;
 function resize() {
   const w = stick.clientWidth, h = stick.clientHeight;
   if (w === lastW && h === lastH) return;
@@ -649,10 +685,10 @@ function resize() {
 function readScroll() {
   if (QP !== null) return;
   const r = section.getBoundingClientRect();
-  progress = clamp(-r.top / (r.height - innerHeight));
+  scrollP = clamp(-r.top / (r.height - innerHeight)); progress = mapScroll(scrollP);
   visible = r.bottom > -100 && r.top < innerHeight + 100;
 }
-function draw() { update(shown); overlay(shown); renderer.render(scene, camera); dirty = false; }
+function draw() { brandify(); update(shown); overlay(shown); renderer.render(scene, camera); dirty = false; }
 // nápověda ke scrollování: objeví se, když člověk v příběhu chvíli stojí, a zmizí při pohybu
 const cue = $('scue'); let lastMove = performance.now(), lastP = -1;
 function cueTick(now) {
@@ -669,8 +705,20 @@ function frame(now) {
   const next = shown + (progress - shown) * (1 - Math.exp(-dt / 120));
   if (Math.abs(next - shown) > 0.00005 || dirty) { shown = Math.abs(progress - next) < 0.0002 ? progress : next; draw(); }
 }
+// po zastavení rolování uvnitř příběhu dojede stránka na nejbližší hotový krok (nic nezůstane napůl)
+let settleT = 0, autoScroll = false;
+addEventListener('scroll', () => {
+  clearTimeout(settleT); if (autoScroll || QP !== null) return;
+  settleT = setTimeout(() => {
+    const r = section.getBoundingClientRect(); if (r.top > 0 || r.bottom < innerHeight || scrollP < 0.03 || scrollP > 0.985) return;
+    const target = HOLD.reduce((a, b) => Math.abs(b - scrollP) < Math.abs(a - scrollP) ? b : a);
+    if (Math.abs(target - scrollP) < 0.02) return;
+    autoScroll = true; scrollTo({ top: r.top + scrollY + target * (section.offsetHeight - innerHeight), behavior: 'smooth' });
+    setTimeout(() => (autoScroll = false), 700);
+  }, 160);
+}, { passive: true });
 // kliknutím na krok v liště se stránka posune na jeho místo v příběhu
-const JUMP = [0.075, 0.15, 0.40, 0.985];
+const JUMP = HOLD;
 sbs.forEach((el, i) => el.addEventListener('click', () => {
   const top = section.getBoundingClientRect().top + scrollY;
   scrollTo({ top: top + JUMP[i] * (section.offsetHeight - innerHeight), behavior: 'smooth' });

@@ -499,3 +499,29 @@
 .vk{overflow-x:clip}
 @media(max-width:860px){.vk .calc{grid-template-columns:minmax(0,1fr)}.vk .calc>*{min-width:0}.vk .crow .nm{min-width:0}}
 @media(max-width:480px){.vk .btn{white-space:normal;max-width:100%;text-align:center}}
+/* ===== Příběh výkupu ve stylu značky: „živý výkres“ na papíře (rozhodnutí 2. 12. 2026) ===== */
+.vk .story:not(.home){height:220vh;background:#efe9df}
+.vk .story:not(.home) .stick{background-color:#efe9df;background-image:none}
+.vk .story:not(.home) .stick::before{display:none}
+.vk .story:not(.home) .sfade{background:#efe9df}
+.vk .story:not(.home) .sb{color:#8f877c}
+.vk .story:not(.home) .sb i{background:#d8d0c3}
+.vk .story:not(.home) .sb u{background:#161314}
+.vk .story:not(.home) .sb.done{color:#5a5652}
+.vk .story:not(.home) .sb.on,.vk .story:not(.home) .sb.on .n,.vk .story:not(.home) .sb.on em{color:#161314}
+.vk .story:not(.home) button.sb:hover{color:#161314}
+.vk .story:not(.home) button.sb:hover i{background:#bdb3a3}
+.vk .story:not(.home) button.sb:focus-visible{outline-color:#161314}
+.vk .story:not(.home) .chap{background:#fff;border:1px solid rgba(22,19,20,.12);backdrop-filter:none;-webkit-backdrop-filter:none;color:#161314}
+.vk .story:not(.home) .chap .n{color:#161314;font-family:"IBM Plex Mono",monospace;font-weight:500}
+.vk .story:not(.home) .chap .when{color:#5a5652}
+.vk .story:not(.home) .chap h3{color:#161314}
+.vk .story:not(.home) .chap p{color:#5a5652}
+.vk .story:not(.home) .chap ul,.vk .story:not(.home) .chap .grp{border-top:1px solid #161314}
+.vk .story:not(.home) .chap li{color:#161314;border-bottom:1px solid rgba(22,19,20,.1);padding-left:24px}
+.vk .story:not(.home) .chap li::before{content:"—";background:none;border:0;color:#5a5652;width:auto;height:auto;top:11px;font-family:"IBM Plex Mono",monospace}
+.vk .story:not(.home) .chap .grp b{color:#161314}
+.vk .story:not(.home) .pay{background:#161314;color:#fff}
+.vk .story:not(.home) .pay i{background:#fff;color:#161314}
+.vk .story:not(.home) .pay span{color:#bdb3a3}
+@media(max-width:760px){.vk .story:not(.home){height:240vh}}

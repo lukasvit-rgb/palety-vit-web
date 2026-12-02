@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 const html = fs.readFileSync(path.join(process.cwd(), "src/content/vykup-firmy.html"), "utf8")
   .replace(/(["'(])\/(vykup\/|vykup-palet\/|dekujeme\/)/g, `$1${B}/$2`)
   .replace(/href="\/"/g, `href="${B}/"`);
-const SCRIPTS = [{ src: B + "/vykup/js/site.js" }, { src: B + "/vykup/js/obce.js" }, { src: B + "/vykup/js/story3d.js", module: true }];
+const SCRIPTS = [{ src: B + "/vykup/js/site.js" }, { src: B + "/vykup/js/obce.js" }, { src: B + "/vykup/js/story3d.js", module: true, when: "#pribeh" }];
 
 export default function Vykup() {
   return (
     <>
-      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=9"} />
+      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=10"} />
       {/* ROZCESTNÍK – černý rám, palety v hlavní roli */}
       <section className="relative overflow-hidden bg-ink text-white" data-anchor="rozcestnik">
         <div className="absolute inset-y-0 right-0 w-full md:w-[56%]">
