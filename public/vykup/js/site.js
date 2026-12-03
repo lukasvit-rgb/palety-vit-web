@@ -1,3 +1,4 @@
+{ // blok: skript se při přechodu mezi stránkami výkupu spouští znovu, proměnné nesmí kolidovat
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hdr = document.getElementById('hdr');
@@ -27,3 +28,5 @@ function onScroll(){
 }
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
 addEventListener('resize',onScroll);onScroll();
+
+}

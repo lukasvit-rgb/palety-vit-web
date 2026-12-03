@@ -1,3 +1,4 @@
+{ // blok: skript se při návratu na stránku spouští znovu
 
 // KALKULAČKA VÝKUPU. Číslo pro WhatsApp (mezinárodní formát bez plus a mezer):
 const WA_NUMBER='420777501656'; // Ondřej Vít
@@ -56,3 +57,5 @@ G.addEventListener('input',e=>{if(e.target.tagName!=='INPUT')return;const row=e.
   qty[row.dataset.id]=v;row.classList.toggle('has',v>0);calc()});
 G.addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
 G.addEventListener('focusout',e=>{if(e.target.tagName==='INPUT')e.target.value=qty[e.target.closest('.crow').dataset.id]||0});
+
+}

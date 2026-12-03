@@ -12,6 +12,8 @@ const near = (sel: string) =>
     io.observe(el);
   });
 
+const runs: Record<string, number> = {};
+
 export function LegacyScripts({ scripts }: { scripts: { src: string; module?: boolean; when?: string }[] }) {
   useEffect(() => {
     const added: HTMLScriptElement[] = [];
@@ -23,7 +25,10 @@ export function LegacyScripts({ scripts }: { scripts: { src: string; module?: bo
         if (cancelled) return;
         await new Promise<void>((res) => {
           const el = document.createElement("script");
-          el.src = s.src + "?v=18"; // pevná verze: prohlížeč si skripty uloží, při změně zvýšit
+          const k = (runs[s.src] = (runs[s.src] || 0) + 1);
+          // pevná verze: prohlížeč si skripty uloží, při změně zvýšit. Modul se podruhé nespustí,
+          // proto při návratu na stránku (bez obnovení) dostane jinou adresu.
+          el.src = s.src + "?v=23" + (s.module && k > 1 ? "&n=" + k : "");
           if (s.module) el.type = "module";
           el.onload = () => res();
           el.onerror = () => res();

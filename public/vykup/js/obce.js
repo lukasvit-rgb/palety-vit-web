@@ -1,3 +1,4 @@
+{ // blok: skript se při návratu na stránku spouští znovu
 // našeptávač obcí a PSČ pro pole "Kde palety jsou" (data: GeoNames, CC BY 4.0), načítá se až při prvním kliknutí do pole
 (function(){const inp=document.getElementById('f6');if(!inp)return;const list=document.getElementById('aclist'),hint=document.getElementById('achint'),fo=document.getElementById('f6o'),fd=document.getElementById('f6d');
 let D=null,loading=null,items=[],sel=-1;const HOME=[49.367,16.431];
@@ -19,3 +20,5 @@ inp.addEventListener('keydown',e=>{if(list.hidden)return;if(e.key==='ArrowDown'|
  else if(e.key==='Enter'&&sel>=0){e.preventDefault();pick(items[sel])}else if(e.key==='Escape')close()});
 list.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(items[+li.dataset.i])}});
 inp.addEventListener('blur',()=>setTimeout(close,150));})();
+
+}

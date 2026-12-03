@@ -572,6 +572,7 @@ function overlay(p) {
 setPallets();
 addEventListener('calcchange', () => { setPallets(); dirty = true; });
 
+const RATE = 0.06;
 let scrollP = 0, progress = QP !== null ? +QP : 0, shown = progress, last = 0, visible = true, lastW = 0, lastH = 0;
 function resize() {
   const w = stick.clientWidth, h = stick.clientHeight;
@@ -594,21 +595,25 @@ const cue = $('scue'); let lastMove = performance.now(), lastP = -1;
 function cueTick(now) {
   if (!cue || QP !== null) return;
   if (Math.abs(progress - lastP) > 0.0008) { lastP = progress; lastMove = now; cue.classList.remove('on'); return; }
+  if (Math.abs(progress - shown) > 0.002) { lastMove = now; cue.classList.remove('on'); return; }
   const r = section.getBoundingClientRect(), inside = r.top <= 4 && r.bottom >= innerHeight - 4;
   cue.classList.toggle('on', inside && progress < 0.975 && now - lastMove > (progress < 0.02 ? 1200 : 3500));
 }
 function frame(now) {
+  if (!section.isConnected) { renderer.dispose(); return; }   // stránka odešla: smyčku ukončit
   requestAnimationFrame(frame);
   resize(); readScroll(); cueTick(now);
   if (!visible) return;
   const dt = Math.min(64, now - last); last = now;
-  const next = shown + (progress - shown) * (1 - Math.exp(-dt / 120));
+  // děj nikdy nepoběží rychleji než RATE (podíl celého příběhu za sekundu), ať se dá sledovat i po rychlém rolování nebo dosednutí; zpět rychleji
+  const d = (progress - shown) * (1 - Math.exp(-dt / 120)), lim = dt / 1000 * (progress > shown ? Math.max(RATE, Math.abs(progress - shown) * 0.6) : RATE * 3);   // při skoku přes víc kroků převinout rychleji, poslední krok pomalu
+  const next = shown + Math.max(-lim, Math.min(lim, d));
   if (Math.abs(next - shown) > 0.00005 || dirty) { shown = Math.abs(progress - next) < 0.0002 ? progress : next; draw(); }
 }
 // po zastavení rolování uvnitř příběhu dojede stránka na nejbližší hotový krok (nic nezůstane napůl)
 let settleT = 0, autoScroll = false;
 addEventListener('scroll', () => {
-  clearTimeout(settleT); if (autoScroll || QP !== null) return;
+  clearTimeout(settleT); if (autoScroll || QP !== null || !section.isConnected) return;
   settleT = setTimeout(() => {
     const r = section.getBoundingClientRect(); if (r.top > 0 || r.bottom < innerHeight || scrollP < 0.03 || scrollP > 0.985) return;
     const target = HOLD.reduce((a, b) => Math.abs(b - scrollP) < Math.abs(a - scrollP) ? b : a);
