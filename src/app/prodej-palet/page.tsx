@@ -7,7 +7,7 @@ import { KATEGORIE } from "@/content/katalog";
 
 export const metadata: Metadata = {
   title: "Použité EUR palety na prodej, třídy A a B",
-  description: "Použité EUR palety 1200 × 800 ve třídách top, A a B, většinou skladem. Jednorázové palety, 1200 × 1000, atypy a ohrádky. Nabídka nejpozději další pracovní den.",
+  description: "Použité EUR palety 1200 × 800 ve třídách top, A a B, skladem. Jednorázové palety, 1200 × 1000, atypy a ohrádky. Nabídka nejpozději další pracovní den.",
 };
 
 const TRIDY = [
@@ -28,8 +28,8 @@ export default function Prodej() {
     <>
       <PageHero
         eyebrow="Prodej palet"
-        title="Použité palety,"
-        mark="většinou skladem"
+        title="Použité palety"
+        mark="skladem"
         text="EUR palety a další rozměry pro výrobu, sklady a expedici. Řekněte nám, kolik jich potřebujete a kam, nabídku pošleme nejpozději další pracovní den."
         cta={{ label: "Poptat palety", href: "/kontakt/" }}
         img={B + "/foto/lv-87.jpg"}

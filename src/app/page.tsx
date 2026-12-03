@@ -5,7 +5,7 @@ import { B } from "@/lib/base";
 import { HeroVideo } from "@/components/hero-video";
 
 const SERVICES = [
-  { title: "Prodej palet", text: "Použité EUR palety a další rozměry, většinou skladem.", link: "Více o prodeji", href: "/prodej-palet/", img: B + "/foto/lv-87.jpg", alt: "Stoh použitých EUR palet v areálu" },
+  { title: "Prodej palet", text: "Použité EUR palety a další rozměry skladem.", link: "Více o prodeji", href: "/prodej-palet/", img: B + "/foto/lv-87.jpg", alt: "Stoh použitých EUR palet v areálu" },
   { title: "Výkup palet", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", link: "Prodat palety", href: "/vykup-palet/", img: B + "/foto/lv-80.jpg", alt: "Vykoupené palety připravené k třídění" },
   { title: "Opravy", text: "Opravujeme EUR palety s licencí EPAL i UIC.", link: "Poptat opravu", href: "/opravene-palety/", img: B + "/foto/lv-27.jpg", alt: "Špalíky palet se značkou CZ-0753 HT" },
   { title: "Doprava", text: "Po celé ČR, ideálně plný kamion.", link: "Domluvit dopravu", href: "/kontakt/", img: B + "/foto/lv-38.jpg", alt: "Palety naložené v kamionu" },
@@ -18,7 +18,7 @@ const STEPS = [
 ];
 
 const FAQ = [
-  { q: "Máte palety skladem hned?", a: "Většinou ano. Ověříme to a ozveme se. Můžete si pro ně i přijet: po domluvě vás naložíme do 30 minut." },
+  { q: "Máte palety skladem hned?", a: "Ano. Můžete si pro ně i přijet: po domluvě vás naložíme do 30 minut." },
   { q: "Kolik palet se vejde do kamionu?", a: "EUR palet na sobě 561, v zámku až 756. Na sobě je chce většina firem kvůli automatickým zakladačům." },
   { q: "Odvezete mi 200 poškozených palet?", a: "Do zhruba 40 km od Lomničky si přijedeme už pro 100 kusů. Dál jezdíme pro plný kamion." },
   { q: "Proč na webu nejsou ceny?", a: "Cena záleží na druhu, stavu, množství a dopravě. Napište nám a nabídku pošleme nejpozději další pracovní den." },
