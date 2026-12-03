@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { B } from "@/lib/base";
 
-/* Úvodní video z profi natáčení (kratší verze, úsek bez nápisů): kamion, sklad, oprava, nakládka.
+/* Úvodní video z profi natáčení 2024, Full HD, jen záběry ze skladu (vozíky, stohy, nakládka) a řezání špalku.
    Na mobilu a při vypnutých animacích zůstává fotka, video se vůbec nestahuje.
    Tlačítko pauzy: smyčka delší než 5 s musí jít zastavit (přístupnost). */
 export function HeroVideo() {
@@ -27,20 +27,20 @@ export function HeroVideo() {
           <video
             ref={ref}
             className="absolute inset-0 h-full w-full object-cover"
-            src={B + "/video/palety-vit-praxe.mp4"}
-            poster={poster}
+            src={B + "/video/palety-vit-sklad.mp4"}
+            poster={B + "/foto/hero-sklad.jpg"}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
-            aria-label="Záběry z areálu Palety Vít: nakládka kamionu, sklad palet, oprava a vozík"
+            aria-label="Záběry ze skladu Palety Vít: vozíky, stohy palet a nakládka kamionu"
           />
           <button
             type="button"
             onClick={toggle}
             aria-label={paused ? "Spustit video" : "Zastavit video"}
-            className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-ink/70 text-white transition-colors hover:bg-ink"
+            className="absolute bottom-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-ink/70 text-white transition-colors hover:bg-ink"
           >
             {paused ? <Play size={16} strokeWidth={1.5} /> : <Pause size={16} strokeWidth={1.5} />}
           </button>

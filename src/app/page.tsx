@@ -30,8 +30,12 @@ export default function Home() {
     <>
       {/* ÚVOD – černý rám */}
       <section className="bg-ink text-white" data-anchor="uvod">
-        <div className="mx-auto grid max-w-[1280px] md:grid-cols-[1.1fr_1fr]">
-          <div className="beat px-6 pb-16 pt-14 md:px-12 md:pb-24 md:pt-24">
+        <div className="relative overflow-hidden">
+          {/* asset: brand-assets — profi video 2024, jen záběry ze skladu, přes celou šířku */}
+          <HeroVideo />
+          <div className="absolute inset-0 bg-[rgba(22,19,20,.72)] md:bg-transparent md:bg-[linear-gradient(90deg,rgba(22,19,20,.94)_0%,rgba(22,19,20,.78)_38%,rgba(22,19,20,.15)_78%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(0deg,rgba(22,19,20,1),rgba(22,19,20,0))]" />
+          <div className="beat relative mx-auto max-w-[1280px] px-6 pb-20 pt-16 md:px-12 md:pb-32 md:pt-28">
             <p className="text-[16px] text-grey-light">Použité dřevěné palety pro firmy · Lomnička u Tišnova</p>
             <h1 data-motion="words" className="mt-5 text-[clamp(3rem,7vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
               Co řekneme, <span className="mark">platí.</span>
@@ -43,10 +47,6 @@ export default function Home() {
               <Link href="/kontakt/" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</Link>
               <Link href="/vykup-palet/" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Chci prodat palety</Link>
             </div>
-          </div>
-          <div className="relative min-h-[360px] md:min-h-[600px]">
-            {/* asset: brand-assets — profi video 2024 (kratší verze), fotka jako záloha */}
-            <HeroVideo />
           </div>
         </div>
         <div className="mx-auto grid max-w-[1280px] border-t border-line-dark sm:grid-cols-3" data-anchor="cisla">
