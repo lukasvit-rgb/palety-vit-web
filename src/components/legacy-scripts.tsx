@@ -23,7 +23,7 @@ export function LegacyScripts({ scripts }: { scripts: { src: string; module?: bo
         if (cancelled) return;
         await new Promise<void>((res) => {
           const el = document.createElement("script");
-          el.src = s.src + "?v=17"; // pevná verze: prohlížeč si skripty uloží, při změně zvýšit
+          el.src = s.src + "?v=18"; // pevná verze: prohlížeč si skripty uloží, při změně zvýšit
           if (s.module) el.type = "module";
           el.onload = () => res();
           el.onerror = () => res();

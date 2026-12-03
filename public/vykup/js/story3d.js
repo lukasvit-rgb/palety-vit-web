@@ -559,7 +559,7 @@ function camAt(p) {
 }
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
 const sp = new THREE.Vector3();
-let narrow = false, loaded = 0;
+let narrow = false, loaded = 0, lastOff = null;
 
 // polohy vozíku: nabírání u stohu (čelem k −z), skládání u zádi kamionu (čelem k −x), parkování
 const PARK = { x: 46, z: 4, a: -Math.PI / 2 };
@@ -595,6 +595,8 @@ function update(p) {
   const kin = outC(seg(p, ...T_IN)), kout = inC(seg(p, ...T_OUT));
   const tx = 440 * (1 - kin) + 440 * kout;      // odjíždí couváním, kudy přijel
   const sorting = p >= P_SW;
+  // mobil: ve třídírně posunout scénu níž pod kartu kroku 04 (na nízkých telefonech víc)
+  if (narrow) { const off = -lastH * 0.2 - (sorting ? Math.max(0, 860 - lastH) * 0.25 : 0); if (off !== lastOff) { camera.setViewOffset(lastW, lastH, 0, off, lastW, lastH); camera.updateProjectionMatrix(); lastOff = off; } }
   truck.position.x = sorting ? SX + 34 : tx;
   driver.visible = !sorting && kin >= 1 && kout <= 0; driver.position.set(CABX - 36, 8.2, TZ + 21); driver.rotation.y = -Math.PI / 2 - 0.3;
   wheels.forEach(w => (w.rotation.z = -tx / 5));
@@ -678,6 +680,7 @@ function resize() {
   if (w === lastW && h === lastH) return;
   lastW = w; lastH = h; narrow = w < 760;
   renderer.setSize(w, h, false); camera.aspect = w / h;
+  lastOff = null;
   if (narrow) camera.setViewOffset(w, h, 0, -h * 0.2, w, h); else camera.setViewOffset(w, h, -w * 0.2, -h * 0.02, w, h);
   scene.fog.near = narrow ? 700 : 330; scene.fog.far = narrow ? 1400 : 720; camera.far = narrow ? 1800 : 1000; // scéna vpravo, text vlevo
   camera.updateProjectionMatrix(); dirty = true;

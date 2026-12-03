@@ -559,3 +559,20 @@
 .vk .story.home .hud.paid span,.vk .story.home .hud.paid small{color:#bdb3a3}
 .vk .story.home .hud.paid b{color:#fff}
 @media(max-width:760px){.vk .story.home{height:280vh}}
+/* 3. 12. 2026: mobil, krok 04 pro firmy: kompaktní karta, aby nezakrývala roztříděné stohy */
+@media(max-width:760px){.vk .story:not(.home) .chap.c4{padding:12px 14px}
+.vk .story:not(.home) .chap.c4 .top{margin-bottom:2px}
+.vk .story:not(.home) .chap.c4 .n{font-size:1.5rem}
+.vk .story:not(.home) .chap.c4 h3{font-size:1.2rem;margin-bottom:0}
+.vk .story:not(.home) .chap.c4 .doc{margin-top:8px;padding:8px 12px 6px}
+.vk .story:not(.home) .chap.c4 .doc .dh{padding-bottom:6px;gap:10px}
+.vk .story:not(.home) .chap.c4 .doc .dh img{display:none}
+.vk .story:not(.home) .chap.c4 .doc .dh b{font-size:.86rem}
+.vk .story:not(.home) .chap.c4 .doc .dh span{display:none}
+.vk .story:not(.home) .chap.c4 .doc table{margin-top:2px}
+.vk .story:not(.home) .chap.c4 .doc td{padding:3px 0;font-size:.82rem}
+.vk .story:not(.home) .chap.c4 .pay{margin-top:8px;padding:6px 12px}
+.vk .story:not(.home) .chap.c4 .pay i{flex-basis:24px;height:24px;font-size:.8rem}
+.vk .story:not(.home) .chap.c4 .pay b{font-size:.9rem}
+.vk .story:not(.home) .chap.c4 .cta{margin-top:8px}
+.vk .story:not(.home) .chap.c4 .cta .btn{width:100%;justify-content:center;padding:10px 14px}}
