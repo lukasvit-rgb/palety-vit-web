@@ -40,7 +40,7 @@ export const PRODUKTY: Produkt[] = [
     slug: "eur-paleta",
     kat: "eur",
     nazev: "EUR paleta 1200 × 800",
-    kratce: "Použitá ve třídách Top, A a B",
+    kratce: "Použitá ve třídách Top, A a B, i nová",
     rozmer: [1200, 800],
     vyska: 144,
     kind: "paleta",
@@ -53,6 +53,7 @@ export const PRODUKTY: Produkt[] = [
       ["Ošetření", "ISPM 15, tepelně"],
     ],
     varianty: [
+      { t: "Nová", d: "Nepoužitá, z čistého světlého dřeva, se značkou EPAL nebo EUR/UIC.", foto: { src: B + "/foto/eur-nova.jpg", alt: "Stoh nových EUR palet se značkou EUR a UIC" } },
       { t: "Top", d: "Jako nová. Nejvýš dva cykly, skladovaná v suchu. Bývá jich méně.", foto: { src: B + "/foto/lv-41.jpg", alt: "Světlé palety v top kvalitě" } },
       { t: "Třída A, světlá", d: "Převážně světlé dřevo, menší známky použití. Dřevo smí být lehce naštípnuté.", foto: { src: B + "/foto/lv-87.jpg", alt: "Stoh světlých EUR palet" } },
       { t: "Třída B, tmavá", d: "Tmavší dřevo, víc použitá. Plně funkční.", foto: { src: B + "/foto/lv-80.jpg", alt: "Tmavší použité EUR palety" } },
@@ -66,7 +67,6 @@ export const PRODUKTY: Produkt[] = [
       FAQ_CENA,
       FAQ_DOPRAVA,
     ],
-    overit: "Prodáváte i nové EUR palety? Na starém webu jsou.",
   },
   {
     slug: "paleta-1200x800-jednorazova",
