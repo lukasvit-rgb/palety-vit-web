@@ -7,7 +7,8 @@ import { B } from "@/lib/base";
 
 const LINKS = [
   { href: "/prodej-palet/", label: "Prodej palet" },
-  { href: "/katalog/", label: "Katalog" },
+  { href: "/paletove-ohradky/", label: "Ohrádky" },
+  { href: "/atypicke-palety/", label: "Atypické palety" },
   { href: "/vykup-palet/", label: "Výkup" },
   { href: "/opravene-palety/", label: "Opravy" },
   { href: "/kdo-jsme/", label: "Kdo jsme" },
@@ -24,7 +25,7 @@ export function Header() {
           {/* asset: brand-assets — originální logo */}
           <img src={B + "/brand/palety_logo_white.svg"} alt="Palety Vít" width={112} height={42} className="h-10 w-auto" />
         </Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Hlavní menu">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Hlavní menu">
           {LINKS.map((l) => (
             <Link
               key={l.href}
@@ -38,12 +39,12 @@ export function Header() {
             Poptat palety
           </Link>
         </nav>
-        <button className="p-2 md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Zavřít menu" : "Otevřít menu"} aria-expanded={open}>
+        <button className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Zavřít menu" : "Otevřít menu"} aria-expanded={open}>
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
       {open && (
-        <nav className="border-t border-line-dark px-6 pb-6 md:hidden" aria-label="Mobilní menu">
+        <nav className="border-t border-line-dark px-6 pb-6 lg:hidden" aria-label="Mobilní menu">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-line-dark py-4 text-lg">
               {l.label}

@@ -1,0 +1,131 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero, CtaBand, H2, WRAP } from "@/components/blocks";
+
+/* Paletové ohrádky 1200 × 800, nabídka „Bedna z palety“.
+   Fakta z Product DNA verze 2 (schválil Lukáš 7. 12. 2026). Texty se ladí v kroku 3. */
+
+export const metadata: Metadata = {
+  title: "Paletové ohrádky 1200 × 800 použité i nové",
+  description:
+    "Dřevěné paletové ohrádky (nástavce) 1200 × 800 pro kovovýrobu, slévárny a výrobu. Použité světlé i tmavé skladem, nové na objednávku. Až 2 500 ks na kamion. Lomnička u Tišnova, Brno, celá ČR.",
+};
+
+const VARIANTY = [
+  { t: "Použité světlé", d: "Světlé dřevo, menší známky použití. Skladem." },
+  { t: "Použité tmavé", d: "Tmavší dřevo, plně funkční. Skladem." },
+  { t: "Nové", d: "Na objednávku, termín potvrdíme v nabídce." },
+];
+
+const KROKY = [
+  ["01", "Řeknete variantu, počet a termín", "Použité světlé, tmavé, nebo nové. Kolik kusů, kam a kdy."],
+  ["02", "Nabídka nejpozději další pracovní den", "Cena, termín a doprava. Na přání pošleme fotky ohrádek předem."],
+  ["03", "Kontrola před expedicí", "Použité ohrádky třídíme na světlé a tmavé, kontrolujeme panty a prkna."],
+  ["04", "Jedna doprava", "Složené ohrádky přibalíme k dodávce palet, nebo přijedou samostatně."],
+];
+
+const FAQ: [string, string][] = [
+  ["Kde koupit paletové ohrádky u Brna?", "V Lomničce u Tišnova, severně od Brna. Použité ohrádky 1200 × 800 máme skladem, vozíme je po celé ČR, nebo si pro ně přijeďte."],
+  ["Jsou použité ohrádky v pořádku?", "Před expedicí kontrolujeme panty a prkna. Když přijde, co nesedí s domluvou, vyměníme nebo neúčtujeme. Na přání pošleme fotky předem."],
+  ["Kolik ohrádek se vejde do kamionu?", "Složených až 2 500 kusů. Proto doprava na kus vyjde levně, i když objednáte jen ohrádky."],
+  ["Prodáváte i menší množství?", "Ano. Přibalíme je k dodávce palet, nebo si pro ně přijeďte do Lomničky. Po domluvě vás naložíme do 30 minut."],
+  ["Máte ohrádky na půlpaletu 800 × 600?", "Jen podle aktuálních zásob. Napište nám počet, rovnou řekneme, co máme."],
+  ["Vykupujete i ohrádky?", "Ano. Ohrádky a palety, které vám přebývají, odvezeme a zaplatíme."],
+];
+
+export default function Ohradky() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Paletové ohrádky 1200 × 800"
+        title="Z palety bedna"
+        mark="na díly"
+        text="Skládací dřevěné ohrádky na europaletu. Použité světlé i tmavé máme skladem, nové dovezeme na objednávku. Přivezeme je i spolu s paletami, jedním kamionem."
+        cta={{ label: "Poptat ohrádky", href: "/kontakt/?co=ohradky" }}
+        img=""
+        alt="Kresba paletové ohrádky 1200 × 800"
+        variant="drawing"
+        sketch={{ rozmer: [1200, 800], kind: "nastavec", popisek: "Ohrádka 1200 × 800 × 200 mm · kovové panty" }}
+      />
+
+      <section className={`${WRAP} grid gap-12 py-20 md:grid-cols-[1fr_1.2fr] md:py-28`} data-anchor="co-to-je">
+        <div className="beat">
+          <h2 className={H2}>Co to je</h2>
+          <p className="mt-4 text-[18px] leading-relaxed text-grey">
+            Ohrádky nasadíte na europaletu a poskládáte na výšku dílů. Díly, výlisky a odlitky mají pevný obal pro převoz mezi pracovišti i expedici. Plné se stohují, prázdné se složí do malého místa.
+          </p>
+        </div>
+        <dl className="border-t border-ink">
+          {[
+            ["Rozměr", "1200 × 800 × 200 mm"],
+            ["Materiál", "dřevo přes 20 mm, kovové panty"],
+            ["Provedení", "skládací, stohovatelné"],
+            ["Na kamion", "až 2 500 ks složených"],
+          ].map(([a, b]) => (
+            <div key={a} className="grid grid-cols-[160px_1fr] border-b border-black/10 py-4 text-[18px]">
+              <dt className="text-grey">{a}</dt>
+              <dd className="font-semibold">{b}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="bg-sand" data-anchor="varianty">
+        <div className={`${WRAP} py-20 md:py-24`}>
+          <h2 className={`beat ${H2}`}>Tři varianty</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {VARIANTY.map((v) => (
+              <div key={v.t} className="rounded-[8px] border border-black/10 bg-white p-7">
+                <h3 className="text-[22px] font-semibold">{v.t}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-grey">{v.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${WRAP} py-20 md:py-28`} data-anchor="pro-koho">
+        <div className="beat max-w-3xl">
+          <h2 className={H2}>Pro koho</h2>
+          <p className="mt-4 text-[18px] leading-relaxed text-grey">
+            Pro kovovýrobu a strojírenství, slévárny, dodavatele pro automotive, výrobu plastů a obchodníky s obaly. Všude tam, kde se díly skladují a expedují na europaletách.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-black/10" data-anchor="jak-to-probiha">
+        <div className={`${WRAP} py-20 md:py-28`}>
+          <h2 className={`beat ${H2}`}>Jak to probíhá</h2>
+          <div className="mt-10 grid gap-8 md:grid-cols-4">
+            {KROKY.map(([n, t, d]) => (
+              <div key={n} className="border-t border-ink pt-4">
+                <p className="font-mono text-[14px] text-grey">{n}</p>
+                <h3 className="mt-2 text-[20px] font-semibold">{t}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-grey">{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-sand" data-anchor="otazky">
+        <div className={`${WRAP} py-20 md:py-24`}>
+          <h2 className={`beat ${H2}`}>Na co se ptáte</h2>
+          <div className="mt-8 border-t border-ink">
+            {FAQ.map(([q, a]) => (
+              <details key={q} className="group border-b border-black/10 py-5">
+                <summary className="cursor-pointer list-none text-[20px] font-semibold">{q}</summary>
+                <p className="mt-3 max-w-3xl text-[18px] leading-relaxed text-grey">{a}</p>
+              </details>
+            ))}
+          </div>
+          <p className="mt-8 text-[16px] text-grey">
+            Ohrádky najdete i v <Link href="/katalog/paletovy-nastavec-1200x800/" className="underline underline-offset-4">katalogu</Link>.
+          </p>
+        </div>
+      </section>
+
+      <CtaBand title="Kolik ohrádek potřebujete?" text="Napište variantu, počet a místo. Nabídku pošleme nejpozději další pracovní den." label="Poptat ohrádky" href="/kontakt/?co=ohradky" />
+    </>
+  );
+}

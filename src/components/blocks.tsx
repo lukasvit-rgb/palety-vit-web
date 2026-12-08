@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { PalletDrawing } from "./pallet-drawing";
+import { PalletSketch } from "./pallet-sketch";
+import type { Kind } from "@/content/katalog";
 
 /* Sdílené bloky podstránek ve stylu úvodu: černý úvod, výzva na konci. */
 
@@ -12,6 +14,7 @@ export function PageHero({
   img,
   alt,
   variant = "split",
+  sketch,
 }: {
   eyebrow: string;
   title: string;
@@ -21,6 +24,8 @@ export function PageHero({
   img: string;
   alt: string;
   variant?: "split" | "photo" | "drawing";
+  /* Vlastní kresba místo výkresu EUR palety (ohrádky, atypy). */
+  sketch?: { rozmer: [number, number]; kind: Kind; popisek: string };
 }) {
   if (variant === "photo") {
     return (
@@ -60,9 +65,13 @@ export function PageHero({
             )}
           </div>
           <div className="rounded-[8px] bg-[#f6f3ee] bg-[linear-gradient(rgba(22,19,20,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.07)_1px,transparent_1px)] bg-[length:16px_16px] p-6 text-ink">
-            <p className="font-mono text-[13px] text-grey">Paleta EUR 1 · 1200 × 800 × 144 mm</p>
-            {/* asset: brand-assets — výkres palety z brand kitu, dokreslí se čarou */}
-            <PalletDrawing label={alt} />
+            <p className="font-mono text-[13px] text-grey">{sketch ? sketch.popisek : "Paleta EUR 1 · 1200 × 800 × 144 mm"}</p>
+            {/* asset: brand-assets — výkres z brand kitu, dokreslí se čarou */}
+            {sketch ? (
+              <PalletSketch rozmer={sketch.rozmer} kind={sketch.kind} label={alt} className="mx-auto h-auto w-full max-w-[460px]" />
+            ) : (
+              <PalletDrawing label={alt} />
+            )}
           </div>
         </div>
       </section>
