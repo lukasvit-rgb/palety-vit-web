@@ -91,7 +91,7 @@ export const PRODUKTY: Produkt[] = [
     podText: "Každou paletu projdeme ručně a zařadíme do třídy. Dostanete tu, kterou jste objednali, a platíte jen za kvalitu, kterou potřebujete.",
     popis: [
       "EUR paleta je vratná paleta, kterou si firmy po Evropě vyměňují kus za kus. Každá má na špalících značku EPAL nebo EUR/UIC.",
-      "Třídíme je u nás v areálu. Kvalitu třídění každý měsíc kontroluje nezávislý inspektor.",
+      "Každou paletu třídíme ručně u nás v areálu.",
     ],
     faq: [FAQ_AB, FAQ_CENA, FAQ_DOPRAVA],
   },
@@ -143,7 +143,7 @@ export const PRODUKTY: Produkt[] = [
     popis: [
       "Použitá EUR paleta s menším opotřebením. Dřevo je převážně světlé a smí být lehce naštípnuté.",
       "Na každé straně má aspoň jedno čitelné označení EPAL nebo EUR/UIC, takže ji dál měníte kus za kus.",
-      "Každou paletu třídíme ručně u nás v areálu. Kvalitu třídění každý měsíc kontroluje nezávislý inspektor. Ve třídě A jsou i palety, které jsme opravili s licencí EPAL a UIC.",
+      "Každou paletu třídíme ručně u nás v areálu. Ve třídě A jsou i palety, které jsme opravili s licencí EPAL a UIC.",
       "Naložíme je na sobě do automatického zakladače, nebo v zámku, když zakladač nemáte.",
     ],
     faq: [FAQ_AB, FAQ_CENA, FAQ_DOPRAVA],

@@ -51,7 +51,7 @@ export default function Opravy() {
               </div>
             ))}
           </div>
-          <p className="mt-8 max-w-2xl text-[18px] leading-relaxed text-grey">Každý měsíc k nám přijíždí nezávislý inspektor a kontroluje materiál na opravy: prkna, špalíky i hřebíky.</p>
+          <p className="mt-8 max-w-2xl text-[18px] leading-relaxed text-grey">Každý měsíc k nám přijíždí nezávislý inspektor. Kontroluje samotné opravené palety i materiál na opravy: prkna, špalíky a hřebíky.</p>
         </div>
       </section>
 
