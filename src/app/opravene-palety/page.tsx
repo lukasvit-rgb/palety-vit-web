@@ -89,7 +89,7 @@ export default function Opravy() {
           </div>
           <div className="rounded-[8px] border border-black/10 p-7">
             <h3 className="text-[22px] font-semibold">Vykoupíme poškozené a dodáme roztříděné</h3>
-            <p className="mt-2 text-[16px] leading-relaxed text-grey">Často to vyjde výhodněji. Spočítáme vám obě varianty.</p>
+            <p className="mt-2 text-[16px] leading-relaxed text-grey">Spočítáme vám obě varianty a vyberete si.</p>
           </div>
         </div>
         </div>
@@ -102,7 +102,7 @@ export default function Opravy() {
         </div>
       </section>
 
-      <PoptavkaSekce co="opravy" title="Kolik palet potřebujete opravit?" text="Napište počet, poškození a místo. Nabídku pošleme nejpozději další pracovní den." />
+      <PoptavkaSekce co="opravy" title="Kolik palet potřebujete opravit?" text="Vyberte počet, napište jméno a e-mail. S fotkou poškození řekneme cenu přesněji. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

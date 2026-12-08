@@ -11,6 +11,7 @@
   --color-sand: #f6f3ee;
   --color-grey: #5a5652;
   --color-grey-light: #bdb3a3;
+  --color-grey-soft: #d8d1c6; /* delší text na černé a přes fotku (perex v úvodu) */
   --color-pink: #ff4fa3;
   --color-pink-dark: #e0388b;
 }
@@ -55,16 +56,16 @@
 .scrub canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .scrub .head { position: absolute; top: 12vh; left: 0; right: 0; text-align: center; z-index: 3; pointer-events: none; padding: 0 20px; }
 .lbl { position: absolute; left: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 14px; opacity: 0; pointer-events: none; will-change: transform, opacity; }
-.lbl i { display: block; width: 64px; height: 1px; background: var(--color-pink); position: relative; }
-.lbl i::before { content: ""; position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-pink); }
+.lbl i { display: block; width: 64px; height: 1px; background: var(--color-grey-light); position: relative; }
+.lbl i::before { content: ""; position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
 .lbl b { display: block; font-weight: 600; font-size: 1.05rem; color: #fff; line-height: 1.15; }
 .lbl span { display: block; font-size: 0.86rem; color: var(--color-grey-light); max-width: 230px; line-height: 1.4; margin-top: 3px; }
 .scrub .legend { display: none; }
 .scrub .bar { position: absolute; bottom: 5vh; left: 50%; transform: translateX(-50%); width: 160px; height: 2px; background: var(--color-line-dark); z-index: 3; }
-.scrub .bar i { display: block; height: 100%; width: 0; background: var(--color-pink); }
+.scrub .bar i { display: block; height: 100%; width: 0; background: #fff; }
 @media (max-width: 860px) {
   .scrub { height: 210vh; }
-  .scrub .legend { display: block; position: absolute; left: 20px; right: 20px; bottom: 9vh; z-index: 3; font-size: 0.95rem; color: #d8d1c6; text-align: center; line-height: 1.5; }
+  .scrub .legend { display: block; position: absolute; left: 20px; right: 20px; bottom: 9vh; z-index: 3; font-size: 0.95rem; color: var(--color-grey-soft); text-align: center; line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -146,7 +147,7 @@
 @media (prefers-reduced-motion:reduce){.rk *{animation:none!important}}
 
 /* kóty přes 3D předmět */
-.k3 line{stroke:#d8d1c6;vector-effect:non-scaling-stroke}
+.k3 line{stroke:var(--color-grey-soft);vector-effect:non-scaling-stroke}
 .k3 .k3-pom{stroke-opacity:.35;stroke-width:.75}
 .k3 .k3-cara{stroke-opacity:.7;stroke-width:1}
-.k3 .k3-text{fill:#d8d1c6;font-family:var(--font-mono);font-size:12px;dominant-baseline:middle}
+.k3 .k3-text{fill:var(--color-grey-soft);font-family:var(--font-mono);font-size:12px;dominant-baseline:middle}

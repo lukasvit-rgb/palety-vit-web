@@ -82,7 +82,7 @@ export default function Prodej() {
         <div className="flex flex-col justify-between rounded-[8px] bg-ink p-8 text-white">
           <div>
             <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.01em]">Nevíte, který typ nebo kvalitu vybrat?</h3>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#d8d1c6]">Napište nám, co na paletách vozíte a kam. Poradíme a nabídku pošleme nejpozději další pracovní den.</p>
+            <p className="mt-3 text-[16px] leading-relaxed text-grey-soft">Napište nám, co na paletách vozíte a kam. Poradíme a nabídku pošleme nejpozději další pracovní den.</p>
           </div>
           <a href="#poptavka" className="mt-8 inline-block self-start rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</a>
         </div>
@@ -120,7 +120,7 @@ export default function Prodej() {
         </div>
       </section>
 
-      <PoptavkaSekce co="palety" title="Napište, co potřebujete" text="Druh palet, počet, kam je vezeme a jestli na sobě, nebo v zámku. Nabídku pošleme nejpozději další pracovní den." />
+      <PoptavkaSekce co="palety" title="Co potřebujete?" text="Vyberte druh a počet, napište jméno a e-mail. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

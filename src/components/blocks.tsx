@@ -42,7 +42,7 @@ export function PageHero({
           <h1 data-motion="words" className="mt-5 max-w-[40rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
             {title} {mark && <span className="mark">{mark}</span>}
           </h1>
-          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
+          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
           {cta && (
             <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
               {cta.label}
@@ -61,7 +61,7 @@ export function PageHero({
             <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
               {title} {mark && <span className="mark">{mark}</span>}
             </h1>
-            <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
+            <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
             {cta && (
               <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
                 {cta.label}
@@ -98,7 +98,7 @@ export function PageHero({
           <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
             {title} {mark && <span className="mark">{mark}</span>}
           </h1>
-          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{text}</p>
+          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
           {cta && (
             <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
               {cta.label}

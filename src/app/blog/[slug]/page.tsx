@@ -24,7 +24,7 @@ export default async function Clanek({ params }: { params: Promise<{ slug: strin
           <div className="beat mx-auto max-w-[860px] px-6 pb-14 pt-12 md:pb-20 md:pt-16">
             <Link href="/blog/" className="text-[14px] text-grey-light hover:text-white">← Blog</Link>
             <h1 data-motion="words" className="mt-5 text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.02em]">{c.nazev}</h1>
-            <p className="mt-5 text-[19px] leading-[1.6] text-[#d8d1c6]">{c.perex}</p>
+            <p className="mt-5 text-[19px] leading-[1.6] text-grey-soft">{c.perex}</p>
             <p className="mt-6 font-mono text-[13px] text-grey-light">{datumCZ(c.datum)} · {c.tema}</p>
           </div>
         </header>

@@ -55,7 +55,7 @@ const FAQ: [string, string][] = [
   ["Kdy dostaneme peníze?", "První obchod platíme hned. U dalších se domluvíme na splatnosti."],
   ["Jinde nám nabízí víc.", "Cena je jedna věc. Druhá je, jestli si pro palety opravdu přijedou, kdy je roztřídí a kdy zaplatí. U nás máte třídění do 5 pracovních dnů, protokol a první obchod placený hned."],
   ["Kdo palety naloží?", "Přijede kamion, naložení je na vás. Potřebujete k tomu vozík a obsluhu. Když je nemáte, řekněte to předem, zkusíme najít řešení."],
-  ["Co když přijede něco jiného, než jsme popsali?", "Ozveme se vám ještě týž den, dřív, než pošleme protokol. Rozdíl pak vidíte v protokolu po kusech."],
+  ["Co když přijede něco jiného, než jsme popsali?", "Ozveme se vám dřív, než pošleme protokol. Rozdíl pak vidíte v protokolu po kusech."],
   ["Už palety vozíme někomu jinému.", "V pořádku. Zkusme jeden kamion, nebo palety, které váš výkupce nebere: poškozené, jednorázové, atypy, gitterboxy."],
   ["Máme jich jen pár desítek.", "V okolí Lomničky přijedeme i pro menší množství, domluvíme se. Nebo je přivezte k nám, pondělí až pátek 7:00–15:30."],
 ];
@@ -171,7 +171,7 @@ export default function Vykup() {
         </div>
       </section>
 
-      <PoptavkaSekce co="vykup" osoba title="Kolik palet máte na dvoře?" text="Napište druh, počet a místo, ideálně s fotkou. Nabídku s cenou máte nejpozději další pracovní den." />
+      <PoptavkaSekce co="vykup" osoba title="Kolik palet máte na dvoře?" text="Vyberte druh a počet, napište jméno a e-mail. S fotkou řekneme cenu přesněji. Nabídku s cenou máte nejpozději další pracovní den." />
     </>
   );
 }

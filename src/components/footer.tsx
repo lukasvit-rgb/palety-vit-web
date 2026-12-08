@@ -24,7 +24,7 @@ export function Footer() {
             <img src={B + "/brand/palety_logo_white.svg"} alt="Palety Vít" width={96} height={36} className="h-9 w-auto" />
             <a href="tel:+420730154501" className={`tabular mt-8 block text-[28px] font-semibold leading-tight tracking-[-0.01em] ${ODKAZ}`}>+420 730 154 501</a>
             <a href="mailto:info@paletyvit.cz" className={`mt-2 block text-[18px] ${ODKAZ}`}>info@paletyvit.cz</a>
-            <p className="mt-4 text-[16px] leading-relaxed text-[#d8d1c6]">
+            <p className="mt-4 text-[16px] leading-relaxed text-grey-soft">
               Pondělí až pátek 7:00–15:30<br />
               Lomnička 187, 666 01 Tišnov
             </p>

@@ -55,7 +55,7 @@ export default function Home() {
             <h1 data-motion="words" className="mt-5 text-[clamp(3rem,7vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
               Co řekneme, <span className="mark">platí.</span>
             </h1>
-            <p className="mt-7 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">
+            <p className="mt-7 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">
               Palety vám přivezeme, vykoupíme i opravíme. Nabídku pošleme nejpozději další pracovní den a dovezeme je tak, jak jsme se domluvili.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">

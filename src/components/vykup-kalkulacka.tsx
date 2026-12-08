@@ -124,7 +124,7 @@ export function VykupKalkulacka() {
         )}
         <div className="mt-6 flex items-center gap-4">
           <div className="h-[116px] w-[116px] shrink-0 rounded-[6px] bg-white p-2 [&_svg]:h-full [&_svg]:w-full" role="img" aria-label="QR kód: zpráva pro WhatsApp" dangerouslySetInnerHTML={{ __html: qr }} />
-          <p className="text-[15px] leading-relaxed text-[#d8d1c6]"><b className="block text-[17px] font-semibold text-white">Pošlete nám seznam</b>Namiřte na kód foťák v mobilu. Otevře se WhatsApp se zprávou, kterou jen odešlete. Můžete přidat fotku.</p>
+          <p className="text-[15px] leading-relaxed text-grey-soft"><b className="block text-[17px] font-semibold text-white">Pošlete nám seznam</b>Namiřte na kód foťák v mobilu. Otevře se WhatsApp se zprávou, kterou jen odešlete. Můžete přidat fotku.</p>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <a href={odkaz} target="_blank" rel="noopener" className="rounded-[3px] bg-pink px-5 py-3.5 text-center font-semibold text-ink transition-colors hover:bg-pink-dark">Napsat na WhatsApp</a>

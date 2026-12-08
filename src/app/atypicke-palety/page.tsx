@@ -79,7 +79,7 @@ export default function Atypy() {
         </div>
       </section>
 
-      <PoptavkaSekce co="atypy" title="Jaký rozměr potřebujete?" text="Napište rozměr, počet a místo. Nabídku pošleme nejpozději další pracovní den." />
+      <PoptavkaSekce co="atypy" title="Jaký rozměr potřebujete?" text="Vyberte rozměr a počet, napište jméno a e-mail. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

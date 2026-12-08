@@ -18,7 +18,7 @@ export default function Blog() {
           <h1 data-motion="words" className="mt-5 max-w-[46rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
             O paletách bez vaty
           </h1>
-          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">Co se hodí vědět, když palety kupujete, prodáváte nebo posíláte za hranice.</p>
+          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">Co se hodí vědět, když palety kupujete, prodáváte nebo posíláte za hranice.</p>
         </div>
       </section>
 

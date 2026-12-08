@@ -94,7 +94,7 @@ function TypStranka({ p }: { p: Produkt }) {
           <div className="beat">
             <Drobecky cesta={[["Prodej palet", "/prodej-palet/"]]} tady={kat.nazev} />
             <h1 data-motion="words" className="mt-4 text-[clamp(2.2rem,4.4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.022em]">{p.nazev}</h1>
-            <p className="mt-4 max-w-[38rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{p.kratce}. {DOSTUPNOST[p.dostupnost ?? "sklad"]}</p>
+            <p className="mt-4 max-w-[38rem] text-[18px] leading-[1.6] text-grey-soft">{p.kratce}. {DOSTUPNOST[p.dostupnost ?? "sklad"]}</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <a href="#poptavka" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</a>
@@ -146,7 +146,7 @@ function TypStranka({ p }: { p: Produkt }) {
         </div>
       </section>
 
-      <PoptavkaSekce co="palety" paleta={p.nazev} title="Kolik jich potřebujete?" text="Napište druh, počet a místo. Nabídku pošleme nejpozději další pracovní den." />
+      <PoptavkaSekce co="palety" paleta={p.nazev} title="Kolik jich potřebujete?" text="Vyberte počet a napište jméno a e-mail. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }
@@ -176,7 +176,7 @@ function KartaStranka({ p }: { p: Produkt }) {
             <h1 data-motion="words" className={`${p.stav ? "mt-2" : "mt-5"} text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[1.04] tracking-[-0.022em]`}>
               {p.nazev}
             </h1>
-            <p className="mt-5 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{p.kratce}. {DOSTUPNOST[p.dostupnost ?? "sklad"]}</p>
+            <p className="mt-5 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{p.kratce}. {DOSTUPNOST[p.dostupnost ?? "sklad"]}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#poptavka" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">{p.kind === "paleta" ? "Poptat tuto paletu" : "Poptat"}</a>
               <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
@@ -273,7 +273,7 @@ function KartaStranka({ p }: { p: Produkt }) {
         </section>
       )}
 
-      <PoptavkaSekce co={co} paleta={p.nazev} title="Kolik jich potřebujete?" text="Napište počet a místo. Nabídku pošleme nejpozději další pracovní den." />
+      <PoptavkaSekce co={co} paleta={p.nazev} title="Kolik jich potřebujete?" text="Vyberte počet a napište jméno a e-mail. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

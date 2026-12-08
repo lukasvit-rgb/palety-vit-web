@@ -137,7 +137,7 @@ export default function Ohradky() {
         </div>
       </section>
 
-      <PoptavkaSekce co="ohradky" title="Kolik ohrádek potřebujete?" text="Napište variantu, počet a místo. Nabídku pošleme nejpozději další pracovní den." />
+      <PoptavkaSekce co="ohradky" title="Kolik ohrádek potřebujete?" text="Vyberte variantu a počet, napište jméno a e-mail. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

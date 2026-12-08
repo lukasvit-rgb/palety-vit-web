@@ -21,7 +21,7 @@ export default function Aktuality() {
           <h1 data-motion="words" className="mt-5 max-w-[46rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
             Co je u nás nového
           </h1>
-          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">Krátké zprávy ze skladu, z výkupu a z dílny v Lomničce.</p>
+          <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">Krátké zprávy ze skladu, z výkupu a z dílny v Lomničce.</p>
         </div>
       </section>
 
