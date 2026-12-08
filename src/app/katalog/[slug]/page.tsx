@@ -5,7 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { CtaBand, H2, WRAP } from "@/components/blocks";
 import { Pallet3D } from "@/components/pallet-3d";
 import { ProduktObraz } from "@/components/produkt-obraz";
-import { PRODUKTY, KATEGORIE, produkt } from "@/content/katalog";
+import { Predmet3D } from "@/components/predmet-3d";
+import { PRODUKTY, KATEGORIE, DOSTUPNOST, produkt } from "@/content/katalog";
 import { fotoTrida } from "@/lib/base";
 
 export function generateStaticParams() {
@@ -39,13 +40,20 @@ export default async function ProduktStranka({ params }: { params: Promise<{ slu
             <h1 data-motion="words" className="mt-5 text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
               {p.nazev}
             </h1>
-            <p className="mt-5 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{p.kratce}. Skladem v Lomničce u Tišnova.</p>
+            <p className="mt-5 max-w-[34rem] text-[18px] leading-[1.6] text-[#d8d1c6]">{p.kratce}. {DOSTUPNOST[p.dostupnost ?? "sklad"]}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={poptat} className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat tuto paletu</Link>
               <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
             </div>
           </div>
-          <ProduktObraz p={p} className="aspect-[4/3] rounded-[8px]" />
+          {p.model ? (
+            <figure className="m-0">
+              <Predmet3D predmet={p.model} label={`${p.nazev}, 3D model`} />
+              <figcaption className="mt-2 text-center font-mono text-[13px] text-grey-light">{p.nazev} · rozměry v mm</figcaption>
+            </figure>
+          ) : (
+            <ProduktObraz p={p} className="aspect-[4/3] rounded-[8px]" />
+          )}
         </div>
       </section>
 
@@ -63,6 +71,14 @@ export default async function ProduktStranka({ params }: { params: Promise<{ slu
         </div>
         <div className="space-y-5 text-[18px] leading-relaxed text-grey md:pt-16">
           {p.popis.map((t) => <p key={t}>{t}</p>)}
+          {p.model && p.foto && (
+            <figure className="m-0 overflow-hidden rounded-[8px] border border-black/10 bg-white">
+              <div className="aspect-[4/3]">
+                <img src={p.foto.src} alt={p.foto.alt} className={fotoTrida(p.foto.src)} loading="lazy" />
+              </div>
+              <figcaption className="border-t border-black/10 px-5 py-3 text-[15px] text-grey">Takhle vypadá ve skutečnosti</figcaption>
+            </figure>
+          )}
         </div>
       </section>
 

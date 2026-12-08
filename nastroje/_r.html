@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f6f3ee;overflow:hidden}#h{position:relative;width:100vw;height:100vh}canvas,svg{position:absolute;inset:0;width:100%;height:100%}.p{position:absolute;width:2px;height:2px;opacity:.01}</style></head>
+<body><div id="h"><canvas id="c"></canvas><svg id="s"></svg></div>
+<!-- textury předem v dokumentu: událost load počká, až budou načtené -->
+<img class="p" src="./tex/board_a.jpg"><img class="p" src="./tex/board_b.jpg"><img class="p" src="./tex/board_end.jpg"><img class="p" src="./tex/block_chip.jpg"><img class="p" src="./tex/block_center.jpg"><img class="p" src="./tex/stamp_epal.png">
+<script type="module">
+import { mount } from './3d/predmet3d.js';
+const start = () => mount(document.getElementById('c'), document.getElementById('s'), JSON.parse(decodeURIComponent(location.hash.slice(1))));
+if (document.readyState === 'complete') start(); else addEventListener('load', start);
+</script></body></html>

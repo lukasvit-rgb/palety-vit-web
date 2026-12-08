@@ -1,6 +1,7 @@
 /* Katalog palet. Fakta převzatá z paletyvit.cz, texty jsou pracovní a doladí se v kurzu.
    Položky s `overit` mají otevřenou otázku pro Lukáše (neukazuje se na webu). */
 import { B } from "@/lib/base";
+import type { Predmet } from "@/components/predmet-3d";
 
 export type Kind = "paleta" | "nastavec" | "viko";
 export type Produkt = {
@@ -12,6 +13,10 @@ export type Produkt = {
   vyska?: number;
   kind: Kind;
   foto?: { src: string; alt: string };
+  /* 3D předmět: živě v úvodu detailu, jako obrázek (foto/3d/<slug>.jpg) na kartách */
+  model?: Predmet;
+  /* sklad (výchozí) | objednavka = atypy podle zásob z výkupu, nikdy nepsat „skladem“ | zasoby = podle aktuálních zásob */
+  dostupnost?: "sklad" | "objednavka" | "zasoby";
   parametry: [string, string][];
   varianty?: { t: string; d: string; foto?: { src: string; alt: string } }[];
   popis: string[];
@@ -38,6 +43,7 @@ const FAQ_DOPRAVA: [string, string] = [
 export const PRODUKTY: Produkt[] = [
   {
     slug: "eur-paleta",
+    model: { typ: "paleta", rozmer: [1200, 800], ton: "svetla" },
     kat: "eur",
     nazev: "EUR paleta 1200 × 800",
     kratce: "Použitá ve třídách Top, A a B, i nová",
@@ -70,6 +76,7 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paleta-1200x800-jednorazova",
+    model: { typ: "paleta", rozmer: [1200, 800], jednorazova: true, ton: "mix", vyskaKota: false },
     kat: "1200x800",
     nazev: "Paleta 1200 × 800 jednorázová",
     kratce: "Ve třech nosnostech, do 400, 800 a 1300 kg",
@@ -98,6 +105,7 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paleta-1200x1000",
+    model: { typ: "paleta", rozmer: [1200, 1000], jednorazova: true, horni: 7, ton: "pouzita", vyskaKota: false },
     kat: "rozmery",
     nazev: "Paleta 1200 × 1000",
     kratce: "Rámová, CP1 nebo klasická, nosnost přes 1000 kg",
@@ -120,6 +128,8 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paleta-cp3-1140x1140",
+    dostupnost: "objednavka",
+    model: { typ: "paleta", rozmer: [1140, 1140], ram: true, jednorazova: true, horni: 9, ton: "svetla", vyskaKota: false },
     kat: "rozmery",
     nazev: "Paleta CP3 1140 × 1140",
     kratce: "Čtvercová paleta pro chemický průmysl",
@@ -132,6 +142,8 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paleta-1000x1000",
+    dostupnost: "objednavka",
+    model: { typ: "paleta", rozmer: [1000, 1000], jednorazova: true, horni: 5, ton: "svetla", vyskaKota: false },
     kat: "rozmery",
     nazev: "Paleta 1000 × 1000",
     kratce: "Čtvercová paleta",
@@ -144,6 +156,8 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paleta-1100x1100",
+    dostupnost: "objednavka",
+    model: { typ: "paleta", rozmer: [1100, 1100], jednorazova: true, horni: 5, ton: "top", vyskaKota: false },
     kat: "rozmery",
     nazev: "Paleta 1100 × 1100",
     kratce: "Čtvercová paleta",
@@ -156,6 +170,8 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "pulpaleta-800x600",
+    dostupnost: "objednavka",
+    model: { typ: "paleta", rozmer: [800, 600], pul: true, ton: "pouzita", vyskaKota: false },
     kat: "rozmery",
     nazev: "Půlpaleta 800 × 600",
     kratce: "Poloviční paleta, bez značky EPAL",
@@ -168,6 +184,7 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paletovy-nastavec-1200x800",
+    model: { typ: "ohradka", rozmer: [1200, 800], ton: "svetla", tonOhradky: "svetla" },
     kat: "prislusenstvi",
     nazev: "Paletový nástavec 1200 × 800",
     kratce: "Nový, použitý světlý nebo tmavý",
@@ -192,6 +209,8 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paletovy-nastavec-800x600",
+    dostupnost: "zasoby",
+    model: { typ: "ohradka", rozmer: [800, 600], pul: true, ton: "tmava", tonOhradky: "svetla", vyskaKota: false },
     kat: "prislusenstvi",
     nazev: "Paletový nástavec 800 × 600",
     kratce: "Použitý, na půlpaletu",
@@ -204,6 +223,8 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paletove-viko",
+    dostupnost: "zasoby",
+    model: { typ: "viko", rozmer: [1200, 800], ton: "top", vyskaKota: false },
     kat: "prislusenstvi",
     nazev: "Paletové víko 1200 × 800",
     kratce: "Víko na paletu s nástavci",
@@ -216,5 +237,7 @@ export const PRODUKTY: Produkt[] = [
     overit: "Víka: jaké rozměry a stav?",
   },
 ];
+
+export const DOSTUPNOST = { sklad: "Skladem v Lomničce u Tišnova.", objednavka: "Na objednávku podle zásob z výkupu.", zasoby: "Podle aktuálních zásob." } as const;
 
 export const produkt = (slug: string) => PRODUKTY.find((p) => p.slug === slug);

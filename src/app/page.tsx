@@ -8,7 +8,7 @@ import { ObehPalety } from "@/components/obeh-palety";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
-  { title: "Koupit palety", text: "Použité EUR palety ve třídách Top, A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0 } as Predmet, label: "Stoh tří EUR palet", sub: { t: "Katalog palet", href: "/katalog/" } },
+  { title: "Koupit palety", text: "Použité EUR palety ve třídách Top, A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/katalog/" } },
   { title: "Prodat palety", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
   { title: "Opravit palety", text: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", href: "/opravene-palety/", predmet: { typ: "oprava", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 300 } as Predmet, label: "Do použité palety dosedá nové prkno", sub: null },
 ];
