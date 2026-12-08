@@ -37,9 +37,9 @@ export default function Atypy() {
         text="Big bagy, sudy a jiné balení potřebují paletu svého rozměru. Dodáme použité atypické palety levněji než nové. Nabídku s počtem a termínem pošleme nejpozději další pracovní den."
         cta={{ label: "Poptat atypické palety", href: "#poptavka" }}
         img=""
-        alt="Kresba čtvercové palety 1140 × 1140"
+        alt="Výkres chemické palety CP3 1140 × 1140"
         variant="drawing"
-        sketch={{ rozmer: [1140, 1140], kind: "paleta", popisek: "Paleta CP3 · 1140 × 1140 mm" }}
+        sketch={{ rozmer: [1140, 1140], kind: "paleta", popisek: "Paleta CP3 · 1140 × 1140 mm", model: { typ: "paleta", rozmer: [1140, 1140], ram: true } }}
       />
 
       <section className={`${WRAP} py-20 md:py-28`} data-anchor="rozmery">
