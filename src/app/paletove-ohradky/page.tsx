@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
+import { B } from "@/lib/base";
 
 /* Paletové ohrádky 1200 × 800, nabídka „Bedna z palety“.
    Fakta z Product DNA verze 2 (schválil Lukáš 7. 12. 2026). Texty se ladí v kroku 3. */
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const VARIANTY = [
-  { t: "Použité světlé", d: "Světlé dřevo, menší známky použití. Skladem." },
-  { t: "Použité tmavé", d: "Tmavší dřevo, plně funkční. Skladem." },
-  { t: "Nové", d: "Na objednávku, termín potvrdíme v nabídce." },
+  { t: "Použité světlé", d: "Světlé dřevo, menší známky použití. Skladem.", img: "ohradka-svetla", alt: "Použitá světlá paletová ohrádka na europaletě" },
+  { t: "Použité tmavé", d: "Tmavší dřevo, plně funkční. Skladem.", img: "ohradka-tmava", alt: "Použitá tmavá paletová ohrádka na europaletě" },
+  { t: "Nové", d: "Na objednávku, termín potvrdíme v nabídce.", img: "ohradka-nova", alt: "Nová paletová ohrádka na europaletě" },
 ];
 
 const KROKY = [
@@ -55,6 +56,7 @@ export default function Ohradky() {
             Ohrádky nasadíte na europaletu a poskládáte na výšku dílů. Díly, výlisky a odlitky mají pevný obal pro převoz mezi pracovišti i expedici. Plné se stohují, prázdné se složí do malého místa.
           </p>
         </div>
+        <div>
         <dl className="border-t border-ink">
           {[
             ["Rozměr", "1200 × 800 × 200 mm"],
@@ -68,6 +70,11 @@ export default function Ohradky() {
             </div>
           ))}
         </dl>
+        <figure className="mt-8 flex items-center gap-5 rounded-[8px] border border-black/10 bg-white p-4">
+          <img src={`${B}/foto/produkty/ohradky-balik.jpg`} alt="Balík složených paletových ohrádek" className="h-32 w-32 shrink-0 object-contain" loading="lazy" />
+          <figcaption className="text-[16px] leading-relaxed text-grey">Složené ohrádky vozíme v balících. Do kamionu jich naložíme až 2 500.</figcaption>
+        </figure>
+        </div>
       </section>
 
       <section className="bg-sand" data-anchor="varianty">
@@ -75,9 +82,14 @@ export default function Ohradky() {
           <h2 className={`beat ${H2}`}>Tři varianty</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {VARIANTY.map((v) => (
-              <div key={v.t} className="rounded-[8px] border border-black/10 bg-white p-7">
-                <h3 className="text-[22px] font-semibold">{v.t}</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-grey">{v.d}</p>
+              <div key={v.t} className="overflow-hidden rounded-[8px] border border-black/10 bg-white">
+                <div className="aspect-[4/3] border-b border-black/10">
+                  <img src={`${B}/foto/produkty/${v.img}.jpg`} alt={v.alt} className="h-full w-full object-contain p-3" loading="lazy" />
+                </div>
+                <div className="p-7">
+                  <h3 className="text-[22px] font-semibold">{v.t}</h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-grey">{v.d}</p>
+                </div>
               </div>
             ))}
           </div>

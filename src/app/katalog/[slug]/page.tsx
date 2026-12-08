@@ -6,6 +6,7 @@ import { CtaBand, H2, WRAP } from "@/components/blocks";
 import { Pallet3D } from "@/components/pallet-3d";
 import { ProduktObraz } from "@/components/produkt-obraz";
 import { PRODUKTY, KATEGORIE, produkt } from "@/content/katalog";
+import { fotoTrida } from "@/lib/base";
 
 export function generateStaticParams() {
   return PRODUKTY.map((p) => ({ slug: p.slug }));
@@ -74,7 +75,7 @@ export default async function ProduktStranka({ params }: { params: Promise<{ slu
                 <div key={v.t} className={`grid items-center gap-6 border-b border-black/10 py-6 ${v.foto ? "md:grid-cols-[220px_1fr]" : ""}`}>
                   {v.foto && (
                     <div className="aspect-[4/3] overflow-hidden rounded-[8px]">
-                      <img src={v.foto.src} alt={v.foto.alt} className="h-full w-full object-cover" loading="lazy" />
+                      <img src={v.foto.src} alt={v.foto.alt} className={fotoTrida(v.foto.src)} loading="lazy" />
                     </div>
                   )}
                   <div>

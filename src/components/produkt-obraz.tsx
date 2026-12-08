@@ -1,12 +1,13 @@
 import type { Produkt } from "@/content/katalog";
 import { PalletSketch } from "./pallet-sketch";
+import { fotoTrida } from "@/lib/base";
 
 /* Fotka palety, a když ji nemáme ověřenou, technická kresba s rozměry. */
 export function ProduktObraz({ p, className = "" }: { p: Produkt; className?: string }) {
   if (p.foto) {
     return (
       <div className={`overflow-hidden ${className}`}>
-        <img src={p.foto.src} alt={p.foto.alt} className="h-full w-full object-cover" loading="lazy" />
+        <img src={p.foto.src} alt={p.foto.alt} className={fotoTrida(p.foto.src)} loading="lazy" />
       </div>
     );
   }
