@@ -12,9 +12,9 @@ const NAMES = ["Výkup", "Třídění", "Oprava", "Sklad", "Doprava"];
 
 const STOPS = [
   { n: "01", t: "Vykoupíme i rozbité", d: "Palety, které vám zabírají dvůr, vykoupíme. Do 40 km si pro ně přijedeme už od 100 kusů.", link: "Prodat palety", href: "/vykup-palet/" },
-  { n: "02", t: "Roztřídíme u sebe", d: "Každou paletu projdeme ručně a zařadíme do třídy Top, A nebo B. Kvalitu každý měsíc kontroluje nezávislý inspektor.", link: "Jaké jsou třídy", href: "/prodej-palet/" },
+  { n: "02", t: "Roztřídíme u sebe", d: "Každou paletu projdeme ručně a zařadíme do třídy A nebo B. Kvalitu každý měsíc kontroluje nezávislý inspektor.", link: "Jaké jsou třídy", href: "/katalog/eur-paleta/" },
   { n: "03", t: "Opravíme s licencí", d: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", link: "Opravy palet", href: "/opravene-palety/" },
-  { n: "04", t: "30 000 palet skladem", d: "Roztříděné a opravené palety čekají v Lomničce u Tišnova. Můžete si pro ně i přijet.", link: "Katalog palet", href: "/katalog/" },
+  { n: "04", t: "30 000 palet skladem", d: "Roztříděné a opravené palety čekají v Lomničce u Tišnova. Můžete si pro ně i přijet.", link: "Vybrat typ palety", href: "/prodej-palet/" },
   { n: "05", t: "Přivezeme, jak jsme se domluvili", d: "Nabídku pošleme nejpozději další pracovní den. Do kamionu naložíme 561 palet na sobě, nebo 756 v zámku.", link: "Poptat palety", href: "/kontakt/" },
 ];
 

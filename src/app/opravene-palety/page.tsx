@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { B } from "@/lib/base";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Opravené EUR palety s licencí EPAL a UIC",
-  description: "Licencovaný opravce EUR palet v systémech EPAL i UIC. Kvalitu oprav každý měsíc kontroluje inspektor. Prodej opravených palet, opravy vašich palet a výkup poškozených.",
+  title: "Opravy EUR palet s licencí EPAL a UIC",
+  description: "Licencovaný opravce EUR palet v systémech EPAL i UIC. Opravíme vaše palety, nebo poškozené vykoupíme a dodáme roztříděné. Kvalitu oprav každý měsíc kontroluje inspektor.",
 };
 
 const LIC = [
@@ -18,10 +20,10 @@ export default function Opravy() {
     <>
       <PageHero
         eyebrow="Opravy palet"
-        title="Opravené EUR palety s licencí"
+        title="Opravy EUR palet s licencí"
         mark="EPAL i UIC"
         text="Jsme licencovaný opravce EUR palet v obou systémech. V seznamu opravců EPAL nás najdete pod číslem CZ-326. Kvalitu oprav každý měsíc kontroluje nezávislý inspektor."
-        cta={{ label: "Poptat opravené palety", href: "#poptavka" }}
+        cta={{ label: "Poptat opravu palet", href: "#poptavka" }}
         img={B + "/brand/paleta-vykres.svg"}
         alt="Technický výkres palety EUR s rozměry 1200 × 800 × 144 mm"
         variant="drawing"
@@ -67,13 +69,20 @@ export default function Opravy() {
             <p className="mt-2 text-[16px] leading-relaxed text-grey">Svezeme je, opravíme pod licencí a vrátíme. Cenu připravíme podle počtu, poškození a dopravy.</p>
           </div>
           <div className="rounded-[8px] border border-black/10 p-7">
-            <h3 className="text-[22px] font-semibold">Vykoupíme poškozené a dodáme opravené</h3>
+            <h3 className="text-[22px] font-semibold">Vykoupíme poškozené a dodáme roztříděné</h3>
             <p className="mt-2 text-[16px] leading-relaxed text-grey">Často to vyjde výhodněji. Spočítáme vám obě varianty.</p>
           </div>
         </div>
       </section>
 
-      <PoptavkaSekce co="opravy" title="Opravit, nebo dodat opravené?" text="Napište počet, poškození a místo. Nabídku pošleme nejpozději další pracovní den." />
+      <section className="border-t border-black/10" data-anchor="kam-jdou">
+        <div className={`${WRAP} beat py-16 md:py-20`}>
+          <p className="max-w-3xl text-[20px] leading-relaxed">Opravené palety neprodáváme zvlášť. Po opravě každou zařadíme podle stavu do třídy A nebo B, stejně jako ostatní použité EUR palety.</p>
+          <Link href="/katalog/eur-paleta/" className="mt-5 inline-flex items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">EUR palety a jejich třídy <ArrowRight size={16} strokeWidth={1.5} /></Link>
+        </div>
+      </section>
+
+      <PoptavkaSekce co="opravy" title="Kolik palet potřebujete opravit?" text="Napište počet, poškození a místo. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

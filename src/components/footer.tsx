@@ -19,11 +19,11 @@ export function Footer() {
           </div>
           <div className="text-[16px] leading-8 text-[#e3ddd3]">
             <Link href="/prodej-palet/" className="block hover:text-white">Prodej palet</Link>
-            <Link href="/katalog/" className="block hover:text-white">Katalog palet</Link>
+            <Link href="/katalog/eur-paleta/" className="block hover:text-white">EUR palety</Link>
             <Link href="/paletove-ohradky/" className="block hover:text-white">Paletové ohrádky</Link>
             <Link href="/atypicke-palety/" className="block hover:text-white">Atypické palety</Link>
             <Link href="/vykup-palet/" className="block hover:text-white">Výkup palet</Link>
-            <Link href="/opravene-palety/" className="block hover:text-white">Opravené palety</Link>
+            <Link href="/opravene-palety/" className="block hover:text-white">Opravy palet</Link>
             <Link href="/vykup-palet/soukromnici/" className="block hover:text-white">Výkup od soukromníků</Link>
             <Link href="/kdo-jsme/" className="block hover:text-white">Kdo jsme</Link>
             <Link href="/kontakt/" className="block hover:text-white">Kontakt</Link>

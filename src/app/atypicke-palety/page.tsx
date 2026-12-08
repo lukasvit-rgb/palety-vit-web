@@ -54,7 +54,7 @@ export default function Atypy() {
               <h3 className="font-mono text-[22px]">{r.t}</h3>
               <p className="text-[18px] leading-relaxed text-grey">{r.d}</p>
               {r.href && (
-                <Link href={r.href} className="text-[16px] underline underline-offset-4">V katalogu</Link>
+                <Link href={r.href} className="text-[16px] underline underline-offset-4">Parametry a poptávka</Link>
               )}
             </div>
           ))}

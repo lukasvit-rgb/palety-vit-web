@@ -134,7 +134,7 @@ export const H2 = "text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-tight
 export const WRAP = "mx-auto max-w-[1280px] px-6 md:px-12";
 
 /* Sekce s poptávkovým formulářem na konci stránky (kotva #poptavka). */
-export function PoptavkaSekce({ co, title = "Co potřebujete?", text = "Vyplňte, co víte. Na zbytek se doptáme. Nebo rovnou zavolejte." }: { co?: Co; title?: string; text?: string }) {
+export function PoptavkaSekce({ co, paleta, title = "Co potřebujete?", text = "Vyplňte, co víte. Na zbytek se doptáme. Nebo rovnou zavolejte." }: { co?: Co; paleta?: string; title?: string; text?: string }) {
   return (
     <section className="border-t border-black/10 bg-sand" data-anchor="poptavka" id="poptavka">
       <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-20 md:grid-cols-[1fr_1.3fr] md:px-12 md:py-28">
@@ -147,7 +147,7 @@ export function PoptavkaSekce({ co, title = "Co potřebujete?", text = "Vyplňte
             <span className="text-grey">Po–Pá 7:00–15:00</span>
           </div>
         </div>
-        <PoptavkaForm co={co} />
+        <PoptavkaForm co={co} paleta={paleta} />
       </div>
     </section>
   );

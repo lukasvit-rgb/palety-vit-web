@@ -260,8 +260,8 @@ export function mount(canvas, svg, opts = {}) {
     cur = obj;
     anim = { dur: 1100, apply: (t) => { const e = 1 - Math.pow(1 - t, 4); nove.position.y = (1 - e) * 1.5; nove.rotation.z = (1 - e) * 0.05; } };
   } else if (typ === 'tridy') {
-    // tři EUR palety vedle sebe: Top, A světlá, B tmavá (šikmo, ať je vidět horní plocha každé)
-    const tony = opts.tony ?? ['top', 'svetla', 'tmava'], krok = [L * 0.98, W * 1.06];
+    // tři EUR palety vedle sebe: nová, světlá (A), tmavá (B), šikmo, ať je vidět horní plocha každé
+    const tony = opts.tony ?? [null, 'svetla', 'tmava'], krok = [L * 0.98, W * 1.06];
     tony.forEach((ton, i) => {
       const k = i - (tony.length - 1) / 2, p = paleta({ ...opts, ton, jine: ton === 'tmava' ? [1, 'pouzita'] : undefined });
       p.position.set(k * krok[0], 0, k * krok[1]); p.rotation.y = [0.02, -0.03, 0.025][i % 3]; obj.add(p);

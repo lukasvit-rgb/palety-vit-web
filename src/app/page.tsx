@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { KATEGORIE, PRODUKTY } from "@/content/katalog";
+import { TYPY } from "@/content/typy";
 import { B } from "@/lib/base";
 import { HeroVideo } from "@/components/hero-video";
 import { Predmet3D, type Predmet } from "@/components/predmet-3d";
@@ -8,7 +8,7 @@ import { ObehPalety } from "@/components/obeh-palety";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
-  { title: "Koupit palety", text: "Použité EUR palety ve třídách Top, A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/katalog/" } },
+  { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/katalog/" } },
   { title: "Prodat palety", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
   { title: "Opravit palety", text: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", href: "/opravene-palety/", predmet: { typ: "oprava", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 300 } as Predmet, label: "Do použité palety dosedá nové prkno", sub: null },
 ];
@@ -102,23 +102,20 @@ export default function Home() {
       <section className="bg-ink text-white" data-anchor="katalog">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-20 md:grid-cols-[1fr_1.4fr] md:px-12 md:py-28">
           <div className="beat">
-            <h2 className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-tight tracking-[-0.015em]">Katalog palet</h2>
-            <p className="mt-4 max-w-md text-[18px] leading-relaxed text-grey-light">EUR palety ve třech třídách, jednorázové palety, další rozměry, nástavce a víka. U každé najdete parametry a poptáte ji jedním klikem.</p>
-            <Link href="/katalog/" className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">Projít katalog</Link>
+            <h2 className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-tight tracking-[-0.015em]">Jaké palety prodáváme</h2>
+            <p className="mt-4 max-w-md text-[18px] leading-relaxed text-grey-light">Čtyři typy palet a k nim ohrádky. Na stránce každého typu najdete varianty, parametry a poptávku.</p>
+            <Link href="/prodej-palet/" className="mt-8 inline-block rounded-[3px] bg-white px-6 py-4 font-semibold text-ink transition-colors hover:bg-sand">Vybrat typ palety</Link>
           </div>
           <div className="border-t border-line-dark">
-            {KATEGORIE.map((k) => {
-              const n = PRODUKTY.filter((p) => p.kat === k.id);
-              return (
-                <Link key={k.id} href={n.length === 1 ? `/katalog/${n[0].slug}/` : `/katalog/#${k.id}`} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line-dark py-5">
-                  <div>
-                    <div className="text-[22px] font-semibold">{k.nazev}</div>
-                    <div className="mt-1 text-[16px] text-grey-light">{k.text}</div>
-                  </div>
-                  <ArrowRight size={20} strokeWidth={1.5} className="text-grey-light transition-colors group-hover:text-white" />
-                </Link>
-              );
-            })}
+            {[...TYPY.map((t) => ({ href: t.href, nazev: t.t, text: `${t.kvalita}. ${t.dostupnost}.` })), { href: "/paletove-ohradky/", nazev: "Paletové ohrádky", text: "Použité světlé i tmavé skladem, nové na objednávku." }].map((k) => (
+              <Link key={k.href} href={k.href} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line-dark py-5">
+                <div>
+                  <div className="text-[22px] font-semibold">{k.nazev}</div>
+                  <div className="mt-1 text-[16px] text-grey-light">{k.text}</div>
+                </div>
+                <ArrowRight size={20} strokeWidth={1.5} className="text-grey-light transition-colors group-hover:text-white" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

@@ -5,11 +5,12 @@ import { B } from "@/lib/base";
 
 /* Jeden poptávkový formulář pro celý web (prodej, ohrádky, atypy, opravy, kontakt).
    Pole jsou všude stejná, aby je Netlify Forms poznal jako jeden formulář „poptavka“.
-   Výchozí volba podle stránky, nebo z adresy ?co=… a ?paleta=… (katalog). Odeslání řeší OdeslaniFormulare. */
+   Výchozí volba podle stránky, nebo z adresy ?co=… a ?paleta=…. Na stránce produktu se předvyplní jeho název,
+   klik na odkaz s data-paleta="…" (varianta) přepíše pole Druh a počet. Odeslání řeší OdeslaniFormulare. */
 
 export type Co = "palety" | "ohradky" | "atypy" | "opravy" | "vykup";
 const VOLBY: { id: Co; label: string }[] = [
-  { id: "palety", label: "EUR palety" },
+  { id: "palety", label: "Palety" },
   { id: "ohradky", label: "Ohrádky" },
   { id: "atypy", label: "Atypické palety" },
   { id: "opravy", label: "Opravu palet" },
@@ -26,15 +27,22 @@ const NAPOVEDA: Record<Co, string> = {
 const field =
   "w-full rounded-[3px] border border-black/25 bg-white px-4 py-3 text-[16px] transition-colors focus:border-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink";
 
-export function PoptavkaForm({ co: vychozi = "palety" }: { co?: Co }) {
+export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; paleta?: string }) {
   const [co, setCo] = useState<Co>(vychozi);
-  const [palety, setPalety] = useState("");
+  const [palety, setPalety] = useState(paleta ? paleta + ", počet ks: " : "");
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     const z = q.get("co") as Co | null;
     if (z && VOLBY.some((v) => v.id === z)) setCo(z);
     const p = q.get("paleta");
     if (p) setPalety(p + ", počet ks: ");
+    // varianta vybraná na stránce produktu
+    const klik = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-paleta]");
+      if (a?.dataset.paleta) setPalety(a.dataset.paleta + ", počet ks: ");
+    };
+    document.addEventListener("click", klik);
+    return () => document.removeEventListener("click", klik);
   }, []);
 
   return (

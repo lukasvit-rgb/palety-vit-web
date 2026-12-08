@@ -23,6 +23,9 @@ J[eur-top]='{"typ":"paleta","rozmer":[1200,800],"ton":"top","seed":3,'$K'}'
 J[eur-a]='{"typ":"paleta","rozmer":[1200,800],"ton":"svetla","seed":5,'$K'}'
 J[eur-b]='{"typ":"paleta","rozmer":[1200,800],"ton":"tmava","jine":[1,"pouzita"],"seed":8,'$K'}'
 J[opravena]='{"typ":"oprava","rozmer":[1200,800],"koty":false,"fit":true,"zoom":0.85}'
+# dlaždice rozcestníku Prodej palet (16 : 9)
+J[dlazdice-1200x1000]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"horni":7,"ton":"pouzita","koty":false,"fit":true,"zoom":0.7}'; S[dlazdice-1200x1000]="1600 900"
+J[dlazdice-atypy]='{"typ":"paleta","rozmer":[1140,1140],"ram":true,"jednorazova":true,"horni":9,"ton":"svetla","koty":false,"fit":true,"zoom":0.7}'; S[dlazdice-atypy]="1600 900"
 J[jednorazova-karta]='{"typ":"paleta","rozmer":[1200,800],"jednorazova":true,"ton":"mix","koty":false,"fit":true,"zoom":0.85}'
 for s in ${@:-${(k)J}}; do
   # vykreslit dvakrát a porovnat: hotový obrázek vyjde pokaždé stejně, nedokreslený ne
