@@ -5,7 +5,7 @@ import { B } from "@/lib/base";
 /* 3D předmět v úvodu stránky (paleta, ohrádka) se stejnými texturami jako 3D paleta v katalogu.
    Kód v public/3d/predmet3d.js, kóty kreslí do SVG přes plátno. Bez WebGL zůstane prázdné místo pevné velikosti. */
 export type Ton = "top" | "svetla" | "pouzita" | "tmava" | "mix";
-export type Predmet = { typ: "ohradka" | "paleta" | "stoh" | "vykup" | "oprava" | "viko" | "tridy"; rozmer: [number, number]; epal?: boolean; ram?: boolean; vyskaKota?: boolean; koty?: boolean; kusu?: number; zoom?: number; zpozdeni?: number; jednorazova?: boolean; horni?: number; fit?: boolean; pul?: boolean; jine?: [number, Ton]; ton?: Ton; tony?: Ton[]; tonOhradky?: Ton; seed?: number };
+export type Predmet = { typ: "ohradka" | "paleta" | "stoh" | "vykup" | "oprava" | "viko" | "tridy"; rozmer: [number, number]; epal?: boolean; ram?: boolean; vyskaKota?: boolean; koty?: boolean; kusu?: number; zoom?: number; zpozdeni?: number; jednorazova?: boolean; horni?: number; fit?: boolean; pul?: boolean; jine?: [number, Ton]; ton?: Ton; tony?: Ton[]; tonOhradky?: Ton; seed?: number; tl?: number; sirka?: number; sirky?: number[]; cp?: boolean; presah?: number; spaliky?: "drevo" };
 
 export function Predmet3D({ predmet, label, className = "", rozmer = "aspect-[4/3]" }: { predmet: Predmet; label: string; className?: string; rozmer?: string }) {
   const cv = useRef<HTMLCanvasElement>(null);

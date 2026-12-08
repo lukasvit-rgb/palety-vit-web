@@ -27,6 +27,16 @@ export type Produkt = {
   popis: string[];
   faq?: [string, string][];
   overit?: string;
+  /* Stránka typu (EUR, jednorázové, 1200 × 1000) je lehký rozcestník: pod = slugy karet produktů, které pod ni patří. */
+  pod?: string[];
+  podNadpis?: string;
+  podText?: string;
+  /* Karta produktu: typ = slug stránky typu, k = krátký název na dlaždici, stav = štítek nad názvem,
+     galerie = skutečné fotky (rozhodnutí Lukáše 8. 12. 2026: fotky patří až na kartu produktu). */
+  typ?: string;
+  k?: string;
+  stav?: string;
+  galerie?: { src: string; alt: string }[];
 };
 
 export const KATEGORIE: { id: Produkt["kat"]; nazev: string; text: string }[] = [
@@ -46,95 +56,311 @@ const FAQ_DOPRAVA: [string, string] = [
   "Vozíme kamionem po celé ČR, nejvýhodněji plný kamion. Menší množství si můžete vyzvednout v Lomničce u Tišnova, Po–Pá 7:00–15:00.",
 ];
 
+const FAQ_AB: [string, string] = ["Jaký je rozdíl mezi třídou A a B?", "Áčko je světlejší a méně použité, béčko tmavší. Obě unesou stejně a obě se dají dál měnit."];
+const FAQ_JEDNORAZOVA: [string, string] = ["Kdy se vyplatí jednorázová paleta místo EUR?", "Když zboží odjíždí a paleta se vám nevrátí. Ušetříte rozdíl v ceně."];
+const FAQ_ISPM_DOHODA: [string, string] = ["Máte je s ošetřením ISPM 15?", "Po dohodě. Řekněte nám počet a nosnost, ověříme sklad a potvrdíme."];
+const FAQ_ISPM_OBJEDNAVKA: [string, string] = ["Máte je s ošetřením ISPM 15?", "Ano, připravíme je na objednávku. Řekněte nám počet a termín."];
+const FAQ_PROVEDENI: [string, string] = ["Dostanu jedno provedení, nebo směs?", "Jedno. Klasické, CP1 i rámové palety třídíme každé zvlášť."];
+
+const PAR_EUR: [string, string][] = [
+  ["Rozměr", "1200 × 800 × 144 mm"],
+  ["Nosnost", "až 1500 kg při rovnoměrném zatížení"],
+  ["Značení", "EPAL nebo EUR/UIC, čitelné"],
+  ["Norma", "UIC 435-2"],
+  ["Ošetření", "ISPM 15, tepelně"],
+];
+const KAMION_EUR: [string, string] = ["Na kamion", "561 až 594 ks na sobě, 700 až 756 ks v zámku"];
+const PAR_JEDNORAZOVA: [string, string][] = [["Značení", "bez značky EUR"], ["Stav", "použitá, může být opravená"], ["Barva", "mix světlé a tmavé"]];
+const PAR_1200X1000: [string, string][] = [["Nosnost", "1000 kg a víc"], ["Stav", "použitá, světlá i tmavá"], ["Ošetření", "ISPM 15 na objednávku"], ["Na kamion", "594 ks v zámku"]];
+
 export const PRODUKTY: Produkt[] = [
+  /* ---------- EUR palety: typ a tři karty podle kvality ---------- */
   {
     slug: "eur-paleta",
     model: { typ: "paleta", rozmer: [1200, 800], ton: "svetla" },
     kat: "eur",
-    nazev: "EUR paleta 1200 × 800",
+    nazev: "EUR palety 1200 × 800",
     titulek: "EUR palety 1200 × 800 nové a použité, třída A a B",
     kratce: "Nová, světlá (třída A) a tmavá (třída B)",
     rozmer: [1200, 800],
     vyska: 144,
     kind: "paleta",
-    foto: { src: B + "/foto/lv-87.jpg", alt: "Stoh světlých EUR palet v areálu Palety Vít" },
-    parametry: [
-      ["Rozměr", "1200 × 800 × 144 mm"],
-      ["Nosnost", "až 1500 kg při rovnoměrném zatížení"],
-      ["Značení", "EPAL nebo EUR/UIC, čitelné"],
-      ["Norma", "UIC 435-2"],
-      ["Ošetření", "ISPM 15, tepelně"],
-    ],
-    variantyNadpis: "Vyberte kvalitu",
-    variantyText: "Každou paletu projdeme ručně a zařadíme do třídy. Dostanete tu, kterou jste objednali, a platíte jen za kvalitu, kterou potřebujete.",
-    varianty: [
-      { t: "Nová", stav: "Nepoužitá", d: "Z čistého světlého dřeva, se značkou EPAL nebo EUR/UIC.", m: "eur-nova", foto: { src: B + "/foto/produkty/eur-nova.jpg", alt: "Nová EUR paleta" } },
-      { t: "Světlá (třída A)", stav: "Menší známky použití", d: "Převážně světlé dřevo. Dřevo smí být lehce naštípnuté.", m: "eur-a", foto: { src: B + "/foto/produkty/eur-a-svetla.jpg", alt: "Použitá EUR paleta třídy A, světlá" } },
-      { t: "Tmavá (třída B)", stav: "Víc cyklů", d: "Tmavší dřevo, plně funkční. Unese stejně jako áčko a dá se dál měnit.", m: "eur-b", foto: { src: B + "/foto/produkty/eur-b-tmava.jpg", alt: "Použitá EUR paleta třídy B, tmavší" } },
-    ],
+    parametry: PAR_EUR,
+    pod: ["eur-paleta-nova", "eur-paleta-trida-a", "eur-paleta-trida-b"],
+    podNadpis: "Vyberte kvalitu",
+    podText: "Každou paletu projdeme ručně a zařadíme do třídy. Dostanete tu, kterou jste objednali, a platíte jen za kvalitu, kterou potřebujete.",
     popis: [
       "EUR paleta je vratná paleta, kterou si firmy po Evropě vyměňují kus za kus. Každá má na špalících značku EPAL nebo EUR/UIC.",
-      "Třídíme je u nás v areálu. Do třídy A a B jde jen paleta, která má aspoň jedno čitelné označení na každé straně. Kvalitu třídění každý měsíc kontroluje nezávislý inspektor.",
-      "Ve třídách A a B jsou i palety, které jsme opravili s licencí EPAL a UIC.",
+      "Třídíme je u nás v areálu. Kvalitu třídění každý měsíc kontroluje nezávislý inspektor.",
+    ],
+    faq: [FAQ_AB, FAQ_CENA, FAQ_DOPRAVA],
+  },
+  {
+    slug: "eur-paleta-nova",
+    typ: "eur-paleta",
+    k: "Nová",
+    stav: "Nepoužitá",
+    model: { typ: "paleta", rozmer: [1200, 800] },
+    kat: "eur",
+    nazev: "Nová EUR paleta 1200 × 800",
+    titulek: "Nové EUR palety 1200 × 800 se značkou EPAL nebo EUR/UIC",
+    kratce: "Z čistého světlého dřeva, se značkou EPAL nebo EUR/UIC",
+    rozmer: [1200, 800],
+    vyska: 144,
+    kind: "paleta",
+    foto: { src: B + "/foto/produkty/eur-nova.jpg", alt: "Nová EUR paleta" },
+    parametry: [["Stav", "nová, nepoužitá"], ...PAR_EUR, KAMION_EUR],
+    popis: [
+      "Nová EUR paleta ještě nevezla žádné zboží. Je z čistého světlého dřeva a na špalících má značku EPAL nebo EUR/UIC.",
+      "Unese až 1500 kg při rovnoměrném zatížení a měníte ji kus za kus jako každou jinou EUR paletu.",
+      "Když paleta nemusí být nová, ušetříte na světlé paletě třídy A. Unese stejně.",
     ],
     faq: [
-      ["Jaký je rozdíl mezi třídou A a B?", "Áčko je světlejší a méně použité, béčko tmavší. Obě unesou stejně a obě se dají dál měnit."],
+      ["Kdy se vyplatí nová paleta?", "Když potřebujete paletu čistou a bez známek použití. Pro běžnou expedici stačí použitá paleta třídy A nebo B, unese stejně."],
       FAQ_CENA,
       FAQ_DOPRAVA,
     ],
   },
   {
+    slug: "eur-paleta-trida-a",
+    typ: "eur-paleta",
+    k: "Světlá (třída A)",
+    stav: "Menší známky použití",
+    model: { typ: "paleta", rozmer: [1200, 800], ton: "svetla", seed: 5 },
+    kat: "eur",
+    nazev: "EUR paleta světlá, třída A",
+    titulek: "Použité EUR palety třída A (světlé) 1200 × 800",
+    kratce: "Použitá paleta, převážně světlé dřevo",
+    rozmer: [1200, 800],
+    vyska: 144,
+    kind: "paleta",
+    foto: { src: B + "/foto/produkty/eur-a-1.jpg", alt: "Použitá EUR paleta třídy A, světlá" },
+    galerie: [
+      { src: B + "/foto/produkty/eur-a-1.jpg", alt: "Použitá EUR paleta třídy A, světlá" },
+      { src: B + "/foto/produkty/eur-a-2.jpg", alt: "Světlá EUR paleta třídy A, pohled na horní plochu" },
+    ],
+    parametry: [["Stav", "použitá, menší opotřebení"], ...PAR_EUR, KAMION_EUR],
+    popis: [
+      "Použitá EUR paleta s menším opotřebením. Dřevo je převážně světlé a smí být lehce naštípnuté.",
+      "Na každé straně má aspoň jedno čitelné označení EPAL nebo EUR/UIC, takže ji dál měníte kus za kus.",
+      "Každou paletu třídíme ručně u nás v areálu. Kvalitu třídění každý měsíc kontroluje nezávislý inspektor. Ve třídě A jsou i palety, které jsme opravili s licencí EPAL a UIC.",
+      "Naložíme je na sobě do automatického zakladače, nebo v zámku, když zakladač nemáte.",
+    ],
+    faq: [FAQ_AB, FAQ_CENA, FAQ_DOPRAVA],
+  },
+  {
+    slug: "eur-paleta-trida-b",
+    typ: "eur-paleta",
+    k: "Tmavá (třída B)",
+    stav: "Víc cyklů",
+    model: { typ: "paleta", rozmer: [1200, 800], ton: "tmava", jine: [1, "pouzita"], seed: 8 },
+    kat: "eur",
+    nazev: "EUR paleta tmavá, třída B",
+    titulek: "Použité EUR palety třída B (tmavé) 1200 × 800",
+    kratce: "Použitá paleta, tmavší dřevo, plně funkční",
+    rozmer: [1200, 800],
+    vyska: 144,
+    kind: "paleta",
+    foto: { src: B + "/foto/produkty/eur-b-1.jpg", alt: "Použitá EUR paleta třídy B, tmavá" },
+    galerie: [
+      { src: B + "/foto/produkty/eur-b-1.jpg", alt: "Použitá EUR paleta třídy B, tmavá" },
+      { src: B + "/foto/produkty/eur-b-2.jpg", alt: "Tmavá EUR paleta třídy B s vyměněným prknem" },
+      { src: B + "/foto/produkty/eur-b-3.jpg", alt: "Tmavá EUR paleta třídy B, pohled na horní plochu" },
+    ],
+    parametry: [["Stav", "použitá, víc cyklů, plně funkční"], ...PAR_EUR, KAMION_EUR],
+    popis: [
+      "Použitá EUR paleta, která má za sebou víc cyklů. Dřevo je tmavší, paleta je plně funkční.",
+      "Unese stejně jako áčko a dá se dál měnit kus za kus. Na každé straně má aspoň jedno čitelné označení EPAL nebo EUR/UIC.",
+      "Hodí se tam, kde na barvě dřeva nezáleží. Platíte jen za kvalitu, kterou potřebujete.",
+      "Ve třídě B jsou i palety, které jsme opravili s licencí EPAL a UIC. Světlejší prkno na tmavé paletě je prkno vyměněné při opravě.",
+    ],
+    faq: [FAQ_AB, FAQ_CENA, FAQ_DOPRAVA],
+  },
+
+  /* ---------- Jednorázové palety 1200 × 800: typ a tři karty podle nosnosti ---------- */
+  {
     slug: "paleta-1200x800-jednorazova",
     model: { typ: "paleta", rozmer: [1200, 800], jednorazova: true, ton: "mix", vyskaKota: false },
     kat: "1200x800",
-    nazev: "Paleta 1200 × 800 jednorázová",
-    kratce: "Ve třech nosnostech, do 500, 1000 a 1300 kg",
+    nazev: "Jednorázové palety 1200 × 800",
+    titulek: "Jednorázové palety 1200 × 800: laťová, tunovka a silná",
+    kratce: "Laťová, tunovka a silná, nosnost do 500, 1 000 a 1 300 kg",
     rozmer: [1200, 800],
     kind: "paleta",
-    foto: { src: B + "/foto/produkty/1200x800.jpg", alt: "Jednorázová paleta 1200 × 800 bez značky" },
     parametry: [
       ["Rozměr", "1200 × 800 mm"],
       ["Stav", "použitá, může být opravená"],
       ["Barva", "mix světlé a tmavé"],
     ],
-    varianty: [
-      { t: "Nosnost do 1300 kg", d: "Pro těžké zboží. Prkna silná 20 až 23 mm." },
-      { t: "Nosnost do 1000 kg", d: "Pro středně těžké zboží. Prkna silná 17 až 20 mm." },
-      { t: "Nosnost do 500 kg", d: "Laťová paleta pro lehké zboží. Prkna silná do 15 mm.", foto: { src: B + "/foto/produkty/1200x800-slaba.jpg", alt: "Lehká jednorázová paleta 1200 × 800" } },
-    ],
+    pod: ["paleta-1200x800-latova", "paleta-1200x800-tunovka", "paleta-1200x800-silna"],
+    podNadpis: "Vyberte nosnost",
+    podText: "Tři druhy podle toho, co vezete. Neplatíte za silnější paletu, než potřebujete.",
     popis: [
       "Paleta bez značky EUR. Hodí se tam, kde vám odběratel paletu nevrací a nechcete platit za vratnou.",
       "Rozměrem sedí na EUR, takže projde stejnými regály i vozíky.",
     ],
-    faq: [
-      ["Kdy se vyplatí jednorázová paleta místo EUR?", "Když zboží odjíždí a paleta se vám nevrátí. Ušetříte rozdíl v ceně."],
-      FAQ_CENA,
-      FAQ_DOPRAVA,
-    ],
+    faq: [FAQ_JEDNORAZOVA, FAQ_CENA, FAQ_DOPRAVA],
   },
+  {
+    slug: "paleta-1200x800-latova",
+    typ: "paleta-1200x800-jednorazova",
+    k: "Laťová",
+    stav: "Nosnost do 500 kg",
+    model: { typ: "paleta", rozmer: [1200, 800], jednorazova: true, tl: 0.15, sirka: 0.9, spaliky: "drevo", ton: "svetla", seed: 21, vyskaKota: false },
+    kat: "1200x800",
+    nazev: "Laťová paleta 1200 × 800",
+    titulek: "Laťové palety 1200 × 800 jednorázové, nosnost do 500 kg",
+    kratce: "Lehká jednorázová paleta pro zboží do 500 kg",
+    rozmer: [1200, 800],
+    kind: "paleta",
+    foto: { src: B + "/foto/produkty/1200x800-latova.jpg", alt: "Laťová jednorázová paleta 1200 × 800" },
+    galerie: [
+      { src: B + "/foto/produkty/1200x800-latova.jpg", alt: "Laťová jednorázová paleta 1200 × 800" },
+      { src: B + "/foto/produkty/1200x800-slaba.jpg", alt: "Lehká jednorázová paleta 1200 × 800 se sedmi prkny" },
+    ],
+    parametry: [["Rozměr", "1200 × 800 mm"], ["Nosnost", "do 500 kg"], ["Prkna", "silná do 15 mm"], ...PAR_JEDNORAZOVA, ["Na kamion", "812 ks v zámku"]],
+    popis: [
+      "Nejlehčí z našich jednorázových palet. Prkna má silná do 15 mm a unese do 500 kg.",
+      "Hodí se pod lehké zboží, které odjede k odběrateli a paleta se vám už nevrátí. Neplatíte za silnější paletu, než potřebujete.",
+      "Rozměrem sedí na EUR paletu, takže projde stejnými regály i vozíky. Do kamionu se jich v zámku vejde 812.",
+    ],
+    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_DOHODA, FAQ_CENA, FAQ_DOPRAVA],
+  },
+  {
+    slug: "paleta-1200x800-tunovka",
+    typ: "paleta-1200x800-jednorazova",
+    k: "Tunovka",
+    stav: "Nosnost do 1 000 kg",
+    model: { typ: "paleta", rozmer: [1200, 800], jednorazova: true, tl: 0.18, sirka: 1.15, ton: "mix", seed: 4, vyskaKota: false },
+    kat: "1200x800",
+    nazev: "Tunovka 1200 × 800",
+    titulek: "Jednorázové palety 1200 × 800 tunovky, nosnost do 1000 kg",
+    kratce: "Jednorázová paleta pro zboží do 1 000 kg",
+    rozmer: [1200, 800],
+    kind: "paleta",
+    foto: { src: B + "/foto/produkty/1200x800.jpg", alt: "Jednorázová paleta 1200 × 800 bez značky" },
+    parametry: [["Rozměr", "1200 × 800 mm"], ["Nosnost", "do 1 000 kg"], ["Prkna", "silná 17 až 20 mm"], ...PAR_JEDNORAZOVA, ["Na kamion", "756 ks v zámku"]],
+    popis: [
+      "Jednorázová paleta pro středně těžké zboží. Prkna má silná 17 až 20 mm a unese do 1 000 kg.",
+      "Je bez značky EUR. Volí ji firmy, kterým odběratel paletu nevrací a dovolí jednorázovou místo europalety.",
+      "Dodáváme je použité, namíchané světlé i tmavé. Kdo bere pravidelně, s tím se domluvíme i na kvalitě.",
+      "Rozměrem sedí na EUR paletu, takže projde stejnými regály i vozíky.",
+    ],
+    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_DOHODA, FAQ_CENA, FAQ_DOPRAVA],
+    overit: "Fotka 1200x800.jpg: je to tunovka, nebo silná? Zatím u tunovky.",
+  },
+  {
+    slug: "paleta-1200x800-silna",
+    typ: "paleta-1200x800-jednorazova",
+    k: "Silná",
+    stav: "Nosnost do 1 300 kg",
+    model: { typ: "paleta", rozmer: [1200, 800], jednorazova: true, tl: 0.22, sirky: [1.45, 1.0, 1.45, 1.0, 1.45], ton: "pouzita", seed: 9, vyskaKota: false },
+    kat: "1200x800",
+    nazev: "Silná paleta 1200 × 800",
+    titulek: "Silné jednorázové palety 1200 × 800, nosnost do 1300 kg",
+    kratce: "Jednorázová paleta pro těžké zboží do 1 300 kg",
+    rozmer: [1200, 800],
+    kind: "paleta",
+    parametry: [["Rozměr", "1200 × 800 mm"], ["Nosnost", "do 1 300 kg"], ["Prkna", "silná 20 až 23 mm"], ...PAR_JEDNORAZOVA, ["Na kamion", "756 ks v zámku"]],
+    popis: [
+      "Nejsilnější z našich jednorázových palet. Prkna má silná 20 až 23 mm a unese do 1 300 kg.",
+      "Pro těžké zboží, pod kterým by slabší paleta praskla. Je bez značky EUR a nevrací se.",
+      "Dodáváme je použité, namíchané světlé i tmavé. Kdo bere pravidelně, s tím se domluvíme i na kvalitě.",
+      "Rozměrem sedí na EUR paletu, takže projde stejnými regály i vozíky.",
+    ],
+    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_DOHODA, FAQ_CENA, FAQ_DOPRAVA],
+    overit: "Silná paleta: chybí skutečná fotka, 3D model je bez předlohy.",
+  },
+
+  /* ---------- Palety 1200 × 1000: typ a tři karty podle provedení ---------- */
   {
     slug: "paleta-1200x1000",
     model: { typ: "paleta", rozmer: [1200, 1000], jednorazova: true, horni: 7, ton: "pouzita", vyskaKota: false },
     kat: "1200x1000",
-    nazev: "Paleta 1200 × 1000",
-    kratce: "Rámová, CP1 nebo klasická, nosnost přes 1000 kg",
+    nazev: "Palety 1200 × 1000",
+    titulek: "Použité palety 1200 × 1000: CP1, rámové a klasické",
+    kratce: "CP1, rámová nebo klasická, nosnost přes 1000 kg",
     rozmer: [1200, 1000],
     kind: "paleta",
-    foto: { src: B + "/foto/produkty/1200x1000.jpg", alt: "Použitá paleta 1200 × 1000" },
     parametry: [
       ["Rozměr", "1200 × 1000 mm"],
       ["Stav", "použitá, světlá i tmavá"],
       ["Nosnost", "1000 kg a víc"],
     ],
-    varianty: [
-      { t: "Rámová", d: "Spodní prkna tvoří rám kolem celé palety." },
-      { t: "CP1", d: "S přesahy, chemický průmysl." },
-      { t: "Klasická", d: "Devět prken na horní ploše." },
-    ],
+    pod: ["paleta-1200x1000-cp1", "paleta-1200x1000-ramova", "paleta-1200x1000-klasicka"],
+    podNadpis: "Vyberte provedení",
+    podText: "Každé provedení třídíme zvlášť. Dostanete to, na které je zvyklý váš provoz.",
     popis: ["Větší plocha než EUR paleta. Používá se hlavně pro pytlované a sypké zboží, nápoje a chemii."],
-    faq: [FAQ_CENA, FAQ_DOPRAVA],
-    overit: "Fotka palety 1200 × 1000 chybí, zatím kresba.",
+    faq: [FAQ_PROVEDENI, FAQ_CENA, FAQ_DOPRAVA],
   },
+  {
+    slug: "paleta-1200x1000-cp1",
+    typ: "paleta-1200x1000",
+    k: "CP1",
+    stav: "S přesahy",
+    model: { typ: "paleta", rozmer: [1200, 1000], jednorazova: true, cp: true, ton: "svetla", seed: 14 },
+    kat: "1200x1000",
+    nazev: "Paleta CP1 1200 × 1000",
+    titulek: "Použité palety CP1 1200 × 1000",
+    kratce: "Chemická paleta s přesahy na kratších stranách",
+    rozmer: [1200, 1000],
+    vyska: 138,
+    kind: "paleta",
+    parametry: [["Rozměr", "1200 × 1000 × 138 mm"], ["Typ", "CP1"], ["Horní plocha", "9 prken"], ["Spodek", "3 ližiny po délce, 9 špalíků"], ...PAR_1200X1000],
+    popis: [
+      "Paleta CP1 je chemická paleta s pevně danou skladbou, podobně jako EUR paleta. Na horní ploše má devět prken, pod nimi devět špalíků a tři ližiny po délce.",
+      "Horní prkna a ližiny na kratších stranách přesahují přes špalíky. Podle těchto přesahů ji poznáte.",
+      "Používá se hlavně pro pytlované zboží, krabice a kartony. Unese 1000 kg a víc.",
+      "Palety CP1 třídíme zvlášť od ostatních provedení, takže nedostanete směs.",
+    ],
+    faq: [FAQ_PROVEDENI, FAQ_ISPM_OBJEDNAVKA, FAQ_CENA, FAQ_DOPRAVA],
+    overit: "CP1: chybí skutečná fotka, 3D model je podle listu EPAL.",
+  },
+  {
+    slug: "paleta-1200x1000-ramova",
+    typ: "paleta-1200x1000",
+    k: "Rámová",
+    stav: "Spodní prkna do rámu",
+    model: { typ: "paleta", rozmer: [1200, 1000], jednorazova: true, ram: true, horni: 7, ton: "pouzita", seed: 6, vyskaKota: false },
+    kat: "1200x1000",
+    nazev: "Rámová paleta 1200 × 1000",
+    titulek: "Použité rámové palety 1200 × 1000",
+    kratce: "Spodní prkna tvoří rám kolem celé palety",
+    rozmer: [1200, 1000],
+    kind: "paleta",
+    parametry: [["Rozměr", "1200 × 1000 mm"], ["Provedení", "rámová"], ["Spodek", "prkna po celém obvodu"], ...PAR_1200X1000],
+    popis: [
+      "Rámová paleta má spodní prkna po celém obvodu. Tvoří rám, na kterém paleta stojí.",
+      "Unese 1000 kg a víc. Používá se pro pytle s peletami, hnojivem, stavebními směsmi a surovinami.",
+      "Rámové palety třídíme zvlášť od ostatních provedení, takže nedostanete směs.",
+    ],
+    faq: [FAQ_PROVEDENI, FAQ_ISPM_OBJEDNAVKA, FAQ_CENA, FAQ_DOPRAVA],
+    overit: "Rámová 1200 × 1000: chybí skutečná fotka.",
+  },
+  {
+    slug: "paleta-1200x1000-klasicka",
+    typ: "paleta-1200x1000",
+    k: "Klasická",
+    stav: "Tři ližiny po délce",
+    model: { typ: "paleta", rozmer: [1200, 1000], jednorazova: true, horni: 7, ton: "pouzita", vyskaKota: false },
+    kat: "1200x1000",
+    nazev: "Klasická paleta 1200 × 1000",
+    titulek: "Použité klasické palety 1200 × 1000",
+    kratce: "Provedení se třemi ližinami po délce",
+    rozmer: [1200, 1000],
+    kind: "paleta",
+    foto: { src: B + "/foto/produkty/1200x1000.jpg", alt: "Použitá klasická paleta 1200 × 1000" },
+    parametry: [["Rozměr", "1200 × 1000 mm"], ["Provedení", "klasická"], ["Spodek", "3 ližiny po délce"], ...PAR_1200X1000],
+    popis: [
+      "Klasická paleta 1200 × 1000 stojí na třech ližinách po délce, stejně jako EUR paleta. Je o 200 mm širší.",
+      "Unese 1000 kg a víc. Používá se pro pytle s peletami, hnojivem, stavebními směsmi a surovinami.",
+      "Klasické palety třídíme zvlášť od ostatních provedení, takže nedostanete směs.",
+    ],
+    faq: [FAQ_PROVEDENI, FAQ_ISPM_OBJEDNAVKA, FAQ_CENA, FAQ_DOPRAVA],
+    overit: "Klasická 1200 × 1000: Product DNA říká 9 horních prken, fotka má 7. Které platí?",
+  },
+
+  /* ---------- Atypické palety: karty pod stránkou Atypické palety ---------- */
   {
     slug: "paleta-cp3-1140x1140",
     dostupnost: "objednavka",
@@ -155,7 +381,7 @@ export const PRODUKTY: Produkt[] = [
     model: { typ: "paleta", rozmer: [1000, 1000], jednorazova: true, horni: 5, ton: "svetla", vyskaKota: false },
     kat: "rozmery",
     nazev: "Paleta 1000 × 1000",
-    kratce: "Čtvercová paleta",
+    kratce: "Čtvercová paleta pro zboží, které z EUR palety přesahuje",
     rozmer: [1000, 1000],
     kind: "paleta",
     foto: { src: B + "/foto/produkty/1000x1000.jpg", alt: "Čtvercová paleta 1000 × 1000" },
@@ -169,7 +395,7 @@ export const PRODUKTY: Produkt[] = [
     model: { typ: "paleta", rozmer: [1100, 1100], jednorazova: true, horni: 5, ton: "top", vyskaKota: false },
     kat: "rozmery",
     nazev: "Paleta 1100 × 1100",
-    kratce: "Čtvercová paleta",
+    kratce: "Čtvercová paleta pro zboží, které potřebuje víc místa",
     rozmer: [1100, 1100],
     kind: "paleta",
     foto: { src: B + "/foto/produkty/1100x1100.jpg", alt: "Čtvercová paleta 1100 × 1100" },
@@ -250,3 +476,7 @@ export const PRODUKTY: Produkt[] = [
 export const DOSTUPNOST = { sklad: "Skladem v Lomničce u Tišnova.", objednavka: "Na objednávku podle zásob z výkupu.", zasoby: "Podle aktuálních zásob." } as const;
 
 export const produkt = (slug: string) => PRODUKTY.find((p) => p.slug === slug);
+/* karty produktů pod stránkou typu, v pořadí z `pod` */
+export const podprodukty = (p: Produkt) => (p.pod ?? []).map((s) => produkt(s)!).filter(Boolean);
+/* skutečné fotky karty: galerie, jinak jediná fotka */
+export const fotky = (p: Produkt) => p.galerie ?? (p.foto ? [p.foto] : []);

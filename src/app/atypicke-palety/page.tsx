@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
-import { B } from "@/lib/base";
+import { ProduktKarta } from "@/components/produkt-karta";
+import { produkt } from "@/content/katalog";
 
 /* Použité atypické palety. Fakta z Product DNA verze 1 (schválil Lukáš 7. 12. 2026).
    Atypy jsou na objednávku podle zásob z výkupu: nikdy nepsat „skladem“. Texty se ladí v kroku 3. */
@@ -12,12 +13,8 @@ export const metadata: Metadata = {
     "Použité atypické palety pro big bagy a zboží, které se nevejde na europaletu: 1200 × 1000, chemické CP1–CP9, čtvercové 1000–1150 mm, půlpalety. Na objednávku, nabídka nejpozději další pracovní den. Lomnička u Tišnova, Brno, celá ČR.",
 };
 
-const ROZMERY: { t: string; d: string; href?: string; img: string; alt: string }[] = [
-  { t: "1200 × 1000", d: "Rámová, CP1 nebo klasická. Pytlované a sypké zboží, nápoje, chemie.", href: "/katalog/paleta-1200x1000/", img: "1200x1000", alt: "Použitá paleta 1200 × 1000" },
-  { t: "Chemické palety CP", d: "Hlavně CP1, CP2, CP3 1140 × 1140 a CP9. Sudy, IBC kontejnery, big bagy.", href: "/katalog/paleta-cp3-1140x1140/", img: "cp3-1140x1140", alt: "Chemická paleta CP3 1140 × 1140" },
-  { t: "Čtvercové palety", d: "1000 × 1000, 1050 × 1050, 1100 × 1100 a 1150 × 1150 mm.", href: "/katalog/paleta-1000x1000/", img: "1100x1100", alt: "Čtvercová paleta 1100 × 1100" },
-  { t: "Půlpalety 800 × 600", d: "Bez značky EPAL. Menší zásilky a prodejní plochy.", href: "/katalog/pulpaleta-800x600/", img: "pulpaleta-800x600", alt: "Půlpaleta 800 × 600" },
-];
+/* karty produktů: skutečné fotky jsou až na kartě, tady jen lehký rozcestník */
+const KARTY = ["paleta-cp3-1140x1140", "paleta-1100x1100", "paleta-1000x1000", "pulpaleta-800x600"].map((x) => produkt(x)!);
 
 const FAQ: [string, string][] = [
   ["Kdo na Moravě prodává použité atypické palety?", "Palety Vít v Lomničce u Tišnova, severně od Brna. Atypické palety vykupujeme a dál prodáváme, vozíme po celé ČR."],
@@ -47,18 +44,12 @@ export default function Atypy() {
           <h2 className={H2}>Jaké rozměry dodáváme</h2>
           <p className="mt-3 text-[18px] text-grey">Všechny palety jsou použité, z našeho výkupu. Dodáváme je na objednávku podle aktuálních zásob.</p>
         </div>
-        <div className="mt-10 border-t border-ink">
-          {ROZMERY.map((r) => (
-            <div key={r.t} className="grid gap-4 border-b border-black/10 py-6 md:grid-cols-[140px_240px_1fr_auto] md:items-center">
-              <img src={`${B}/foto/produkty/${r.img}.jpg`} alt={r.alt} className="h-28 w-36 rounded-[6px] border border-black/10 bg-white object-contain p-2" loading="lazy" />
-              <h3 className="font-mono text-[22px]">{r.t}</h3>
-              <p className="text-[18px] leading-relaxed text-grey">{r.d}</p>
-              {r.href && (
-                <Link href={r.href} className="text-[16px] underline underline-offset-4">Parametry a poptávka</Link>
-              )}
-            </div>
-          ))}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {KARTY.map((x) => <ProduktKarta key={x.slug} p={x} />)}
         </div>
+        <p className="mt-8 max-w-3xl text-[18px] leading-relaxed text-grey">
+          Dodáváme i další chemické palety CP (CP1, CP2 a CP9) a čtvercové palety 1050 × 1050 a 1150 × 1150 mm. Napište rozměr a řekneme, co máme. Palety 1200 × 1000 mají <Link href="/katalog/paleta-1200x1000/" className="underline underline-offset-4">vlastní stránku</Link>.
+        </p>
       </section>
 
       <section className="bg-sand" data-anchor="proc-pouzite">

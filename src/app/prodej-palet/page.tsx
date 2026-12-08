@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "EUR palety 1200 × 800 nové i použité ve třídě A a B, jednorázové palety, palety 1200 × 1000 a atypické palety. Vyberte typ, nabídku pošleme nejpozději další pracovní den. Lomnička u Tišnova, celá ČR.",
 };
 
-/* Rozcestník: zákazník vybírá nejdřív typ palety, kvalitu až na stránce typu (rozhodnutí Lukáše 8. 12. 2026).
+/* Rozcestník: čtyři typy palet, u každého tři podprodukty s vlastní kartou (rozhodnutí Lukáše 8. 12. 2026).
    Třída Top se veřejně neukazuje. Opravené palety nejsou samostatný produkt, patří do tříd A a B. */
 
 const KAMION = [
@@ -38,33 +38,36 @@ export default function Prodej() {
         <div className={`${WRAP} py-20 md:py-28`}>
           <div className="beat max-w-2xl">
             <h2 className={H2}>Vyberte typ palety</h2>
-            <p className="mt-3 text-[18px] leading-relaxed text-grey">U každého typu vidíte, v jaké kvalitě ho máme a jestli je skladem. Varianty, parametry a poptávku najdete na jeho stránce.</p>
+            <p className="mt-3 text-[18px] leading-relaxed text-grey">Každý typ máme ve třech druzích. Klikněte rovnou na ten, který potřebujete. Najdete u něj fotky, parametry a poptávku.</p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {TYPY.map((x) => (
-              <Link key={x.id} href={x.href} className="group flex flex-col overflow-hidden rounded-[8px] border border-black/10 bg-white transition-colors hover:border-black/40">
-                <div className="aspect-[16/9] overflow-hidden bg-sand">
-                  <img src={`${B}/foto/3d/${x.m}.jpg`} alt={`${x.t}: 3D model`} className="h-full w-full object-cover" loading="lazy" />
-                </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
+              <article key={x.id} className="flex flex-col rounded-[8px] border border-black/10 bg-white p-6 md:p-8">
+                <div className="flex items-baseline justify-between gap-4">
                   <p className="font-mono text-[13px] text-grey">{x.rozmer}</p>
-                  <h3 className="mt-1 text-[26px] font-semibold tracking-[-0.01em]">{x.t}</h3>
-                  <p className="mt-2 text-[17px] leading-relaxed text-grey">{x.d}</p>
-                  <dl className="mt-6 border-t border-black/10 text-[16px]">
-                    <div className="grid grid-cols-[112px_1fr] gap-3 border-b border-black/10 py-3">
-                      <dt className="text-grey">Kvalita</dt>
-                      <dd className="font-medium">{x.kvalita}</dd>
-                    </div>
-                    <div className="grid grid-cols-[112px_1fr] gap-3 border-b border-black/10 py-3">
-                      <dt className="text-grey">Dostupnost</dt>
-                      <dd className="font-medium">{x.dostupnost}</dd>
-                    </div>
-                  </dl>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[16px] font-medium underline-offset-4 group-hover:underline">
-                    Varianty a poptávka <ArrowRight size={16} strokeWidth={1.5} />
-                  </span>
+                  <p className="shrink-0 font-mono text-[13px] text-grey">{x.dostupnost}</p>
                 </div>
-              </Link>
+                <h3 className="mt-1 text-[26px] font-semibold tracking-[-0.01em]">
+                  <Link href={x.href} className="underline-offset-4 hover:underline">{x.t}</Link>
+                </h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-grey md:min-h-[56px]">{x.d}</p>
+                <ul className="mt-6 grid grid-cols-3 gap-3 md:gap-4">
+                  {x.pod.map((s) => (
+                    <li key={s.href}>
+                      <Link href={s.href} className="group block rounded-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+                        <div className="aspect-[4/3] overflow-hidden rounded-[6px] border border-black/10 bg-sand transition-colors group-hover:border-black/50">
+                          <img src={`${B}/foto/3d/${s.m}.jpg`} alt={`${x.t}, ${s.t}: 3D model`} className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100" loading="lazy" />
+                        </div>
+                        <span className="mt-2.5 block text-[15px] font-semibold leading-snug underline-offset-4 group-hover:underline md:text-[16px]">{s.t}</span>
+                        <span className="mt-0.5 block font-mono text-[12px] leading-snug text-grey">{s.s}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={x.href} className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-[16px] font-medium underline-offset-4 hover:underline">
+                  {x.vse} <ArrowRight size={16} strokeWidth={1.5} />
+                </Link>
+              </article>
             ))}
           </div>
         </div>

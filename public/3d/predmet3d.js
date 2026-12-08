@@ -168,20 +168,31 @@ export function mount(canvas, svg, opts = {}) {
   const M_STAMP = new THREE.MeshStandardMaterial({ map: stampTex, transparent: true, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2 });
   // o: ram, epal, jednorazova, horni (počet horních prken), vynechat (index horního prkna, které chybí),
   //    ton (top | svetla | pouzita | tmava | mix), L a W (vlastní rozměr), sloupce: 2 (bez prostřední řady špalíků po délce).
+  //    tl (tloušťka všech prken, 1 = 100 mm), sirka (šířka horních prken), sirky (šířky po jednom), cp (CP1), presah, spaliky: 'drevo'.
   // Vrací skupinu, userData.horni = [{z, w}].
   function paleta(o = {}) {
-    const PL = o.L ?? L, PW = o.W ?? W;
-    const g = new THREE.Group(), prev = cur; cur = g; g.userData.horni = []; bezSrazu = !!o.jednorazova; tonPrken = o.ton || null;
-    const xs = o.sloupce === 2 ? [-(PL / 2 - 0.725), PL / 2 - 0.725] : [-(PL / 2 - 0.725), 0, PL / 2 - 0.725];
-    const ROWS = [[-(PW / 2 - 0.5), 1.0], [0, 1.45], [PW / 2 - 0.5, 1.0]];
-    ROWS.forEach(([z, w], i) => board(PL, w, H_B, true, i === 1 ? T.a : T.b, new THREE.Vector3(0, H_B / 2, z), z ? [[-1, sg(z)], [1, sg(z)]] : []));
+    const PL = o.L ?? L, PW = o.W ?? W, cp = !!o.cp;
+    // tloušťky prken: ližiny, příčná prkna, horní prkna. tl = jedna tloušťka pro všechna (jednorázové palety podle nosnosti).
+    // cp = chemická paleta CP1 podle EPAL: 9 horních prken 18 mm (3 × 100 a 6 × 80 mm), 3 příčná prkna 100 × 22 mm,
+    //      špalíky 100 × 145 × 78 mm, 3 ližiny 18 mm; horní prkna a ližiny přesahují špalíky na koncích (40 mm).
+    const hS = o.tl ?? (cp ? 0.18 : H_B), hP = o.tl ?? H_B, hT = o.tl ?? (cp ? 0.18 : H_B);
+    const hK = cp ? 0.8 : H_K; // špalík CP1 je vysoký 80 mm, celá paleta 138 mm
+    const bx = cp ? 1.0 : 1.45, wP = cp ? 1.0 : 1.45, pres = o.presah ?? (cp ? 0.4 : 0);
+    const g = new THREE.Group(), prev = cur; cur = g; g.userData.horni = []; bezSrazu = !!o.jednorazova && !cp; tonPrken = o.ton || null;
+    g.userData.vyska = hS + hK + hP + hT;
+    const xk = PL / 2 - bx / 2 - pres;
+    const xs = o.sloupce === 2 ? [-xk, xk] : [-xk, 0, xk];
+    const ROWS = cp ? [[-(PW / 2 - 0.725), 1.45], [0, 1.45], [PW / 2 - 0.725, 1.45]] : [[-(PW / 2 - 0.5), 1.0], [0, 1.45], [PW / 2 - 0.5, 1.0]];
+    ROWS.forEach(([z, w], i) => board(PL, w, hS, true, i === 1 ? T.a : T.b, new THREE.Vector3(0, hS / 2, z), z ? [[-1, sg(z)], [1, sg(z)]] : []));
     // rámová paleta (CP): spodní prkna i napříč pod sloupci špalíků
-    if (o.ram) xs.forEach((x, i) => board(PW, 1.45, H_B, false, i % 2 ? T.a : T.b, new THREE.Vector3(x, H_B / 2, 0), x ? [[sg(x), -1], [sg(x), 1]] : []));
+    if (o.ram) xs.forEach((x, i) => board(PW, wP, hS, false, i % 2 ? T.a : T.b, new THREE.Vector3(x, hS / 2, 0), x ? [[sg(x), -1], [sg(x), 1]] : []));
     const tonB = vyberTon(o.ton);
-    const mChip = tonB ? std(opotreb(T.chip, tonB, true), 0.95) : M.chip;
+    // spaliky: 'drevo' = špalíky z masivu (laťová paleta), jinak lisované
+    const zakladSpaliku = o.spaliky === 'drevo' ? T.end : T.chip;
+    const mChip = tonB ? std(opotreb(zakladSpaliku, tonB, true), 0.95) : o.spaliky === 'drevo' ? std(T.end, 0.9) : M.chip;
     let mCenter = M.center;
     if (tonB) { mCenter = M.center.clone(); mCenter.userData.drevo = true; mCenter.color.multiply(new THREE.Color(tonB.barvy[0])); }
-    const yK = H_B + H_K / 2;
+    const yK = hS + hK / 2;
     ROWS.forEach(([z, depth]) => xs.forEach((x) => {
       const corner = z !== 0 && x !== 0; let m;
       if (corner && !o.jednorazova) {
@@ -192,16 +203,17 @@ export function mount(canvas, svg, opts = {}) {
         }
       } else {
         const mark = z === 0 || o.epal === false ? mChip : mCenter;
-        m = new THREE.Mesh(new RoundedBoxGeometry(1.45, H_K, depth, 2, 0.022), [mChip, mChip, mChip, mChip, z > 0 ? mark : mChip, z < 0 ? mark : mChip]);
+        m = new THREE.Mesh(new RoundedBoxGeometry(bx, hK, depth, 2, 0.022), [mChip, mChip, mChip, mChip, z > 0 ? mark : mChip, z < 0 ? mark : mChip]);
       }
       m.position.set(x, yK, z); add(m);
     }));
-    const yS = H_B + H_K + H_B / 2;
-    xs.forEach((x, i) => board(PW, 1.45, H_B, false, i % 2 ? T.a : T.b, new THREE.Vector3(x, yS, 0), x ? [[sg(x), -1], [sg(x), 1]] : []));
-    const yT = H_B * 2 + H_K + H_B / 2;
-    const nTop = o.horni ?? Math.max(5, Math.round(PW / 1.6) | 1);
-    // jednorázová paleta: všechna horní prkna stejně úzká (100 mm), bez značky
-    const sirky = Array.from({ length: nTop }, (_, i) => (!o.jednorazova && (i === 0 || i === nTop - 1 || i === (nTop - 1) / 2) ? 1.45 : 1.0));
+    const yS = hS + hK + hP / 2;
+    xs.forEach((x, i) => board(PW, wP, hP, false, i % 2 ? T.a : T.b, new THREE.Vector3(x, yS, 0), x ? [[sg(x), -1], [sg(x), 1]] : []));
+    const yT = hS + hK + hP + hT / 2;
+    const nTop = o.sirky?.length ?? (cp ? 9 : o.horni ?? Math.max(5, Math.round(PW / 1.6) | 1));
+    // jednorázová paleta: všechna horní prkna stejně úzká (100 mm, nebo sirka), bez značky; sirky = šířky prken po jednom
+    const sirky = o.sirky ?? (cp ? [1.0, 0.8, 0.8, 0.8, 1.0, 0.8, 0.8, 0.8, 1.0]
+      : Array.from({ length: nTop }, (_, i) => (!o.jednorazova && (i === 0 || i === nTop - 1 || i === (nTop - 1) / 2) ? 1.45 : o.sirka ?? 1.0)));
     const mezera = (PW - sirky.reduce((a, b) => a + b, 0)) / (nTop - 1);
     const headGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.012, 16);
     let zc = -PW / 2;
@@ -212,10 +224,10 @@ export function mount(canvas, svg, opts = {}) {
       if (i === o.vynechat) return;
       // jine: [index, ton] = jedno vyměněné prkno v jiném odstínu (u třídy B bývá světlejší)
       if (o.jine && o.jine[0] === i) tonPrken = o.jine[1];
-      board(PL, w, H_B, true, i % 2 ? T.b : T.a, new THREE.Vector3(0, yT, z), okraj ? [[-1, sg(z)], [1, sg(z)]] : []);
+      board(PL, w, hT, true, i % 2 ? T.b : T.a, new THREE.Vector3(0, yT, z), okraj ? [[-1, sg(z)], [1, sg(z)]] : []);
       tonPrken = o.ton || null;
       xs.forEach((x) => [[-0.38, -0.25], [0.3, 0.25], [0, 0]].forEach(([dx, dz]) => {
-        const h = new THREE.Mesh(headGeo, headMat); h.position.set(x + dx, yT + H_B / 2 + 0.006, z + dz * w * 0.7); cur.add(h);
+        const h = new THREE.Mesh(headGeo, headMat); h.position.set(x + dx * (bx / 1.45), yT + hT / 2 + 0.006, z + dz * w * 0.7); cur.add(h);
       }));
     });
     cur = prev; bezSrazu = false; tonPrken = null; return g;
@@ -286,7 +298,7 @@ export function mount(canvas, svg, opts = {}) {
     }
     vyska = n * VV; tonPrken = null;
   } else {
-    obj.add(paletaZVoleb(opts));
+    const p = paletaZVoleb(opts); obj.add(p); vyska = p.userData.vyska ?? vyska;
   }
   if (anim) anim.apply(RM ? 1 : 0);
   if (typ === 'ohradka') {
