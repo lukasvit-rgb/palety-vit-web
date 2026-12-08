@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PalletDrawing } from "./pallet-drawing";
 import { PalletSketch } from "./pallet-sketch";
 import { Vykres, type Model } from "./vykres";
+import { Predmet3D, type Predmet } from "./predmet-3d";
 import type { Kind } from "@/content/katalog";
 import { PoptavkaForm, type Co } from "./poptavka-form";
 
@@ -27,7 +28,7 @@ export function PageHero({
   alt: string;
   variant?: "split" | "photo" | "drawing";
   /* Vlastní kresba místo výkresu EUR palety (ohrádky, atypy). */
-  sketch?: { rozmer: [number, number]; kind: Kind; popisek: string; model?: Model };
+  sketch?: { rozmer: [number, number]; kind: Kind; popisek: string; model?: Model; predmet?: Predmet };
 }) {
   if (variant === "photo") {
     return (
@@ -66,6 +67,12 @@ export function PageHero({
               </Link>
             )}
           </div>
+          {sketch?.predmet ? (
+            <figure className="m-0">
+              <Predmet3D predmet={sketch.predmet} label={alt} />
+              <figcaption className="mt-2 text-center font-mono text-[13px] text-grey-light">{sketch.popisek}</figcaption>
+            </figure>
+          ) : (
           <div className="rounded-[8px] bg-[#f6f3ee] bg-[linear-gradient(rgba(22,19,20,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.07)_1px,transparent_1px)] bg-[length:16px_16px] p-6 text-ink">
             <p className="font-mono text-[13px] text-grey">{sketch ? sketch.popisek : "Paleta EUR 1 · 1200 × 800 × 144 mm"}</p>
             {/* asset: brand-assets — výkres z brand kitu, dokreslí se čarou */}
@@ -77,6 +84,7 @@ export function PageHero({
               <PalletDrawing label={alt} />
             )}
           </div>
+          )}
         </div>
       </section>
     );

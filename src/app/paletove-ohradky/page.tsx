@@ -46,7 +46,7 @@ export default function Ohradky() {
         img=""
         alt="Výkres paletové ohrádky 1200 × 800 nasazené na europaletě"
         variant="drawing"
-        sketch={{ rozmer: [1200, 800], kind: "nastavec", popisek: "Ohrádka 1200 × 800 × 200 mm · kovové panty", model: { typ: "ohradka", rozmer: [1200, 800] } }}
+        sketch={{ rozmer: [1200, 800], kind: "nastavec", popisek: "Ohrádka 1200 × 800 × 200 mm · kovové panty", predmet: { typ: "ohradka", rozmer: [1200, 800] } }}
       />
 
       <section className={`${WRAP} grid gap-12 py-20 md:grid-cols-[1fr_1.2fr] md:py-28`} data-anchor="co-to-je">

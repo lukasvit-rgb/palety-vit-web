@@ -144,3 +144,9 @@
 .rk.play .rk-hint{animation:rk-hint .9s .15s both}
 @media (hover:hover){.group:hover .rk .rk-drop{animation:rk-drop2 .7s cubic-bezier(.2,.8,.2,1) both}.group:hover .rk .rk-stamp{animation:rk-stamp2 1.1s cubic-bezier(.2,.8,.2,1) both}.group:hover .rk .rk-slide{animation:rk-slide2 .9s cubic-bezier(.2,.8,.2,1) both}.group:hover .rk .rk-board{animation:rk-board2 .9s cubic-bezier(.2,.8,.2,1) both}}
 @media (prefers-reduced-motion:reduce){.rk *{animation:none!important}}
+
+/* kóty přes 3D předmět */
+.k3 line{stroke:#d8d1c6;vector-effect:non-scaling-stroke}
+.k3 .k3-pom{stroke-opacity:.35;stroke-width:.75}
+.k3 .k3-cara{stroke-opacity:.7;stroke-width:1}
+.k3 .k3-text{fill:#d8d1c6;font-family:var(--font-mono);font-size:12px;dominant-baseline:middle}
