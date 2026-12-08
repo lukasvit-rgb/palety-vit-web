@@ -61,8 +61,8 @@ export function mount(canvas, svg, opts = {}) {
   const TONY = {
     top: { barvy: ['#fff7ea', '#fdf1dc', '#fbecd2'], sed: 0.0, skvrny: 0.06, suky: 2, konce: 0.0 },
     svetla: { barvy: ['#f6e6c8', '#eedbb8', '#f9ecd4', '#e6d0aa', '#f1dfc0'], sed: 0.08, skvrny: 0.2, suky: 4, konce: 0.12 },
-    pouzita: { barvy: ['#dcc6a2', '#cfb690', '#e4d2b0', '#c4a985', '#d5be9a'], sed: 0.28, skvrny: 0.34, suky: 5, konce: 0.22 },
-    tmava: { barvy: ['#b29c84', '#9f8973', '#baa58c', '#8f7b67', '#aa957e', '#978270'], sed: 0.5, skvrny: 0.38, suky: 5, konce: 0.3 },
+    pouzita: { barvy: ['#dcc6a2', '#cfb690', '#e4d2b0', '#c4a985', '#d5be9a'], sed: 0.26, skvrny: 0.36, suky: 5, konce: 0.14 },
+    tmava: { barvy: ['#b89a7e', '#a88a6e', '#c2a588', '#9c7f66', '#b09276', '#a4866c'], sed: 0.46, skvrny: 0.6, suky: 5, konce: 0.2 },
   };
   TONY.mix = { mix: [TONY.svetla, TONY.pouzita, TONY.tmava, TONY.pouzita] };
   const vyberTon = (ton) => { const t = typeof ton === 'string' ? TONY[ton] : ton; return t && t.mix ? t.mix[Math.floor(rnd() * t.mix.length)] : t; };
@@ -89,21 +89,41 @@ export function mount(canvas, svg, opts = {}) {
         const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, barva2.replace('A', a)); g.addColorStop(1, barva2.replace('A', 0));
         c.save(); c.translate(x, y); c.scale(rx, ry); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore();
       };
+      // žádné měkké tmavé fleky ani černé suky (vypadají jako ohořelé): stáří dělají léta, zešednutí a drobná špína
+      const s = ton.skvrny;
+      const pruh = (x, y, len, tl, barva2, a) => {
+        const g = c.createLinearGradient(x, 0, x + len, 0); g.addColorStop(0, barva2.replace('A', 0)); g.addColorStop(0.2, barva2.replace('A', a)); g.addColorStop(0.8, barva2.replace('A', a)); g.addColorStop(1, barva2.replace('A', 0));
+        c.fillStyle = g; c.fillRect(x, y, len, tl);
+      };
+      // velké, sotva znatelné změny odstínu po délce
       c.globalCompositeOperation = 'multiply';
-      const n = Math.round((blok ? 5 : 14) * ton.skvrny * 2);
-      for (let i = 0; i < n; i++) skvrna(r() * w, r() * h, w * (blok ? 0.1 + r() * 0.25 : 0.02 + r() * 0.1), h * (0.25 + r() * 0.8), 'rgba(72,52,38,A)', (0.25 + r() * 0.5) * ton.skvrny);
+      for (let i = 0; i < 3; i++) skvrna(r() * w, r() * h, w * (0.2 + r() * 0.25), h * (blok ? 0.7 : 2), 'rgba(150,128,106,A)', 0.08 + 0.3 * s);
       if (!blok) {
-        // špinavé, sešlapané konce prken
-        if (ton.konce) [0, w].forEach((x) => skvrna(x, h / 2, w * (0.04 + r() * 0.05), h * 1.2, 'rgba(60,45,34,A)', ton.konce + r() * 0.2));
-        // tmavé pruhy po délce vláken
-        for (let i = 0; i < 6 * ton.skvrny; i++) { c.globalAlpha = 0.1 + r() * 0.2; c.fillStyle = '#5a4433'; c.fillRect(r() * w * 0.7, r() * h, w * (0.1 + r() * 0.3), 1 + r() * 2); }
-        c.globalAlpha = 1;
-        // suky
-        for (let i = 0; i < ton.suky; i++) { if (r() < 0.45) continue; const x = r() * w, y = h * (0.2 + r() * 0.6), rr = h * (0.05 + r() * 0.07); skvrna(x, y, rr * 2.2, rr * 1.5, 'rgba(96,62,36,A)', 0.55); skvrna(x, y, rr, rr * 0.8, 'rgba(58,36,22,A)', 0.8); }
-        // světlé odřeniny
+        // léta: tenké tmavší a světlejší proužky po délce vláken
+        const pocet = Math.round(16 + 130 * s);
+        for (let i = 0; i < pocet; i++) {
+          const svetly = r() < 0.42, len = w * (0.06 + r() * 0.4);
+          c.globalCompositeOperation = svetly ? 'screen' : 'multiply';
+          pruh(r() * (w + len) - len, r() * h, len, 1 + r() * h * 0.022, svetly ? 'rgba(206,198,186,A)' : 'rgba(132,112,94,A)', (svetly ? 0.08 : 0.1) + r() * 0.36 * s);
+        }
+        c.globalCompositeOperation = 'multiply';
+        // zašlé konce prken, jen lehce
+        if (ton.konce) [0, w].forEach((x) => skvrna(x, h / 2, w * (0.012 + r() * 0.02), h * 1.2, 'rgba(128,108,90,A)', ton.konce + r() * 0.1));
+        // suky: malé, hnědé, s jasným okrajem
+        for (let i = 0; i < ton.suky; i++) {
+          if (r() < 0.5) continue;
+          const x = r() * w, y = h * (0.2 + r() * 0.6), rr = h * (0.035 + r() * 0.04);
+          const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(150,104,68,0.75)'); g.addColorStop(0.7, 'rgba(164,120,82,0.6)'); g.addColorStop(1, 'rgba(164,120,82,0)');
+          c.save(); c.translate(x, y); c.scale(rr * 1.5, rr); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore();
+        }
+        // světlé odřeniny po délce
         c.globalCompositeOperation = 'screen';
-        for (let i = 0; i < 4 * ton.skvrny; i++) skvrna(r() * w, r() * h, w * (0.02 + r() * 0.06), h * (0.1 + r() * 0.25), 'rgba(255,244,225,A)', 0.12 + r() * 0.15);
+        for (let i = 0; i < 5 * s; i++) skvrna(r() * w, r() * h, w * (0.03 + r() * 0.08), h * (0.05 + r() * 0.12), 'rgba(236,226,208,A)', 0.12 + r() * 0.12);
       }
+      // drobná špína
+      c.globalCompositeOperation = 'multiply'; c.fillStyle = '#6a5848';
+      for (let i = 0; i < (blok ? 160 : 260) * s; i++) { c.globalAlpha = 0.08 + r() * 0.2; const d = 1 + r() * 1.6; c.fillRect(r() * w, r() * h, d * (blok ? 1 : 2), d); }
+      c.globalAlpha = 1;
       c.globalCompositeOperation = 'source-over';
       [t, ...kopie.get(t)].forEach((x) => (x.needsUpdate = true)); dirty = true;
     };
