@@ -3,12 +3,14 @@ import { ArrowRight } from "lucide-react";
 import { KATEGORIE, PRODUKTY } from "@/content/katalog";
 import { B } from "@/lib/base";
 import { HeroVideo } from "@/components/hero-video";
+import { RozcestnikKresba } from "@/components/rozcestnik-kresba";
+import { ObehPalety } from "@/components/obeh-palety";
 
-const SERVICES = [
-  { title: "Prodej palet", text: "Použité EUR palety a další rozměry skladem.", link: "Více o prodeji", href: "/prodej-palet/", img: B + "/foto/lv-87.jpg", alt: "Stoh použitých EUR palet v areálu" },
-  { title: "Výkup palet", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", link: "Prodat palety", href: "/vykup-palet/", img: B + "/foto/lv-80.jpg", alt: "Vykoupené palety připravené k třídění" },
-  { title: "Opravy", text: "Opravujeme EUR palety s licencí EPAL i UIC.", link: "Poptat opravu", href: "/opravene-palety/", img: B + "/foto/lv-27.jpg", alt: "Špalíky palet se značkou CZ-0753 HT" },
-  { title: "Doprava", text: "Po celé ČR, ideálně plný kamion.", link: "Domluvit dopravu", href: "/kontakt/", img: B + "/foto/lv-38.jpg", alt: "Palety naložené v kamionu" },
+/* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
+const CESTY = [
+  { title: "Koupit palety", text: "Použité EUR palety ve třídách Top, A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", typ: "koupit" as const, label: "Výkres: stoh tří EUR palet třídy A", sub: { t: "Katalog palet", href: "/katalog/" } },
+  { title: "Prodat palety", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", href: "/vykup-palet/", typ: "prodat" as const, label: "Výkres: poškozená paleta, šipka k výkupu", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
+  { title: "Opravit palety", text: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", href: "/opravene-palety/", typ: "opravit" as const, label: "Výkres: do palety dosedá nové prkno", sub: null },
 ];
 
 const STEPS = [
@@ -52,7 +54,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1280px] border-t border-line-dark sm:grid-cols-3" data-anchor="cisla">
           {[
             ["300 000", "palet ročně projde naším areálem"],
-            ["561 / 756", "palet v kamionu na sobě / v zámku"],
+            ["30 000", "palet držíme skladem"],
             ["od 2019", "na Moravě, vozíme po celé ČR"],
           ].map(([n, t], i) => (
             <div key={n} className={`px-6 py-7 md:px-12 ${i < 2 ? "sm:border-r sm:border-line-dark" : ""}`}>
@@ -63,31 +65,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SLUŽBY */}
-      <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28" data-anchor="sluzby">
-        <div>
-          <div className="beat">
-            <h2 data-motion="lines" className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-tight tracking-[-0.015em]">Co pro vás uděláme</h2>
-            <p className="mt-3 max-w-xl text-[18px] text-grey">Použité dřevěné palety pro firmy, které vyrábějí a expedují.</p>
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
-            {SERVICES.map((s, i) => (
-              <Link key={s.title} href={s.href} className={`group flex flex-col overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/30 ${i === 0 ? "lg:col-span-2 lg:row-span-2" : i === 1 ? "lg:col-span-2" : ""}`}>
-                <div className={`overflow-hidden ${i === 0 ? "aspect-[4/3] lg:aspect-auto lg:flex-1" : i === 1 ? "aspect-[4/3] lg:aspect-[16/6]" : "aspect-[4/3]"}`}>
-                  <img src={s.img} alt={s.alt} className="h-full w-full object-cover" loading="lazy" />
+      {/* ROZCESTNÍK */}
+      <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-24" data-anchor="rozcestnik">
+        <h2 className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-tight tracking-[-0.015em]">Co potřebujete?</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-[1.4fr_1fr_1fr]">
+          {CESTY.map((c) => (
+            <div key={c.title} className="group relative flex flex-col overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/40">
+              <div className="border-b border-black/10 bg-sand bg-[linear-gradient(rgba(22,19,20,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.06)_1px,transparent_1px)] bg-[length:16px_16px] px-6 py-5">
+                <RozcestnikKresba typ={c.typ} label={c.label} />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-tight tracking-[-0.01em]">
+                  <Link href={c.href} className="decoration-1 underline-offset-[6px] after:absolute after:inset-0 after:content-[''] group-hover:underline">{c.title}</Link>
+                </h3>
+                <p className="mt-3 text-[17px] leading-relaxed text-grey">{c.text}</p>
+                <div className="mt-auto flex items-center gap-6 pt-6">
+                  <ArrowRight size={24} strokeWidth={1.5} className="transition-transform group-hover:translate-x-1" />
+                  {c.sub && (
+                    <Link href={c.sub.href} className="relative z-10 text-[16px] text-grey underline underline-offset-4 hover:text-ink">{c.sub.t}</Link>
+                  )}
                 </div>
-                <div className="p-5">
-                  <h3 className="text-[22px] font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-[16px] leading-relaxed text-grey">{s.text}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">
-                    {s.link} <ArrowRight size={16} strokeWidth={1.5} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+              </div>
+            </div>
+          ))}
         </div>
+        <p className="mt-8 text-[16px] text-grey">
+          Dovezeme po celé ČR, ideálně plný kamion.{" "}
+          <Link href="/kontakt/" className="font-medium text-ink underline underline-offset-4">Domluvit dopravu</Link>
+        </p>
       </section>
+
+      {/* OBĚH PALETY – 3D cyklus */}
+      <ObehPalety />
 
       {/* 3D PALETA */}
       <section className="bg-ink text-white" data-anchor="katalog">
