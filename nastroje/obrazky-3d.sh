@@ -43,6 +43,7 @@ J[krok-protokol]='{"typ":"stohy","rozmer":[1200,800],"seed":18,"zoom":0.85,"stoh
 J[krok-za-garazi]='{"typ":"stohy","rozmer":[1200,800],"seed":41,"zoom":0.8,"stohy":[{"x":-3.5,"z":-1.5,"n":3,"ton":"mix","rot":0.1,"vynechat":1},{"x":8,"z":4.5,"n":1,"ton":"tmava","rot":-0.5,"vynechat":[0,3]}],'$Z'}'
 J[krok-nalozeno]='{"typ":"stohy","rozmer":[1200,800],"seed":23,"zoom":1.0,"stohy":[{"x":0,"z":0,"n":6,"ton":"mix","rot":0.02}],'$Z'}'
 J[krok-prebrano]='{"typ":"stohy","rozmer":[1200,800],"seed":27,"zoom":0.85,"stohy":[{"x":-13,"z":0,"n":3,"ton":"svetla","rovne":true},{"x":0,"z":0,"n":2,"ton":"tmava","rovne":true},{"x":13,"z":0,"n":1,"ton":"tmava","vynechat":[1,3]}],'$Z'}'
+J[krok-sklad]='{"typ":"stohy","rozmer":[1200,800],"seed":52,"zoom":0.85,"stohy":[{"x":-6.4,"z":-4.6,"n":9,"ton":"svetla","rovne":true},{"x":6.4,"z":-4.6,"n":9,"ton":"tmava","rovne":true},{"x":-6.4,"z":4.6,"n":6,"ton":"svetla","rovne":true},{"x":6.4,"z":4.6,"n":7,"ton":"tmava","rovne":true}],'$Z'}'
 J[oprava-poskozene]='{"typ":"stohy","rozmer":[1200,800],"seed":33,"zoom":0.86,"stohy":[{"x":-6.5,"z":-1,"n":3,"ton":"tmava","poskozene":[2,[1,4],3]},{"x":7,"z":2.5,"n":2,"ton":"pouzita","rot":-0.15,"poskozene":[0,[3]]}],'$Z'}'
 J[oprava-hotove]='{"typ":"stohy","rozmer":[1200,800],"seed":36,"zoom":1.0,"stohy":[{"x":0,"z":0,"n":5,"ton":"tmava","rovne":true,"jine":[[1,"svetla"],[3,"svetla"],[0,"svetla"],[4,"svetla"],[2,"svetla"]]}],'$Z'}'
 J[vykup-eur-poskozena]='{"typ":"paleta","rozmer":[1200,800],"ton":"tmava","vynechat":[3],"seed":8,'$K'}'

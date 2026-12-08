@@ -4,13 +4,23 @@ import { TYPY } from "@/content/typy";
 import { B } from "@/lib/base";
 import { HeroVideo } from "@/components/hero-video";
 import { Predmet3D, type Predmet } from "@/components/predmet-3d";
-import { ObehPalety } from "@/components/obeh-palety";
+import { Kroky, type Krok } from "@/components/kroky";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
   { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/katalog/" } },
   { title: "Prodat palety", text: "Vykoupíme i rozbité. V okolí Lomničky přijedeme i pro menší množství.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
   { title: "Opravit palety", text: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", href: "/opravene-palety/", predmet: { typ: "oprava", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 300 } as Predmet, label: "Do použité palety dosedá nové prkno", sub: null },
+];
+
+/* Paletový cyklus: pět zastávek s 3D obrázky ve stylu zbytku webu. Nahrazuje animaci řízenou rolováním
+   (komponenta obeh-palety.tsx zůstává v projektu, na webu se nepoužívá). */
+const CYKLUS: Krok[] = [
+  { kdy: "Výkup", t: "Vykoupíme i rozbité", d: "Palety, které vám zabírají dvůr, vykoupíme. V okolí Lomničky přijedeme i pro menší množství.", img: "krok-dvur", alt: "Stohy vykoupených palet různých druhů, 3D model", odkaz: { t: "Prodat palety", href: "/vykup-palet/" } },
+  { kdy: "Třídění", t: "Roztřídíme u sebe", d: "Každou paletu projdeme ručně a zařadíme do třídy A nebo B.", img: "krok-protokol", alt: "Palety roztříděné do tří stohů: světlé, tmavé a k opravě, 3D model", odkaz: { t: "Jaké jsou třídy", href: "/katalog/eur-paleta/" } },
+  { kdy: "Oprava", t: "Opravíme s licencí", d: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", img: "opravena", alt: "Použitá EUR paleta s novým světlým prknem, 3D model", odkaz: { t: "Opravy palet", href: "/opravene-palety/" } },
+  { kdy: "Sklad", t: "30 000 skladem", d: "Roztříděné a opravené palety čekají v Lomničce u Tišnova. Můžete si pro ně i přijet.", img: "krok-sklad", alt: "Vysoké stohy roztříděných palet ve skladu, 3D model", odkaz: { t: "Vybrat typ palety", href: "/prodej-palet/" } },
+  { kdy: "Doprava", t: "Přivezeme je k vám", d: "Do kamionu naložíme 561 palet na sobě, nebo 756 v zámku. Nabídku pošleme nejpozději další pracovní den.", img: "krok-odvoz", alt: "Sloupce palet připravené k nakládce, 3D model", odkaz: { t: "Poptat palety", href: "/kontakt/" } },
 ];
 
 const STEPS = [
@@ -96,7 +106,17 @@ export default function Home() {
       </section>
 
       {/* OBĚH PALETY – 3D cyklus */}
-      <ObehPalety />
+      <section className="bg-sand" data-anchor="obeh">
+        <div className="mx-auto max-w-[1280px] px-6 py-20 md:px-12 md:py-28">
+          <div className="beat max-w-2xl">
+            <h2 className="text-[clamp(2rem,3.6vw,2.8rem)] font-semibold leading-[1.08] tracking-[-0.015em]">Celý paletový cyklus u nás</h2>
+            <p className="mt-3 text-[18px] leading-relaxed text-grey">Paleta u nás projde pět zastávek. Až u vás doslouží, vykoupíme ji zpátky a začne další cyklus.</p>
+          </div>
+          <div className="mt-10">
+            <Kroky kroky={CYKLUS} />
+          </div>
+        </div>
+      </section>
 
       {/* 3D PALETA */}
       <section className="bg-ink text-white" data-anchor="katalog">
