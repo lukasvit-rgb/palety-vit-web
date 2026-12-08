@@ -3,14 +3,14 @@ import { ArrowRight } from "lucide-react";
 import { KATEGORIE, PRODUKTY } from "@/content/katalog";
 import { B } from "@/lib/base";
 import { HeroVideo } from "@/components/hero-video";
-import { RozcestnikKresba } from "@/components/rozcestnik-kresba";
+import { Predmet3D, type Predmet } from "@/components/predmet-3d";
 import { ObehPalety } from "@/components/obeh-palety";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
-  { title: "Koupit palety", text: "Použité EUR palety ve třídách Top, A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", typ: "koupit" as const, label: "Výkres: stoh tří EUR palet třídy A", sub: { t: "Katalog palet", href: "/katalog/" } },
-  { title: "Prodat palety", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", href: "/vykup-palet/", typ: "prodat" as const, label: "Výkres: poškozená paleta, šipka k výkupu", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
-  { title: "Opravit palety", text: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", href: "/opravene-palety/", typ: "opravit" as const, label: "Výkres: do palety dosedá nové prkno", sub: null },
+  { title: "Koupit palety", text: "Použité EUR palety ve třídách Top, A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0 } as Predmet, label: "Stoh tří EUR palet", sub: { t: "Katalog palet", href: "/katalog/" } },
+  { title: "Prodat palety", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
+  { title: "Opravit palety", text: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", href: "/opravene-palety/", predmet: { typ: "oprava", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 300 } as Predmet, label: "Do použité palety dosedá nové prkno", sub: null },
 ];
 
 const STEPS = [
@@ -71,8 +71,8 @@ export default function Home() {
         <div className="mt-10 grid gap-5 md:grid-cols-[1.4fr_1fr_1fr]">
           {CESTY.map((c) => (
             <div key={c.title} className="group relative flex flex-col overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/40">
-              <div className="border-b border-black/10 bg-sand bg-[linear-gradient(rgba(22,19,20,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(22,19,20,.06)_1px,transparent_1px)] bg-[length:16px_16px] px-6 py-5">
-                <RozcestnikKresba typ={c.typ} label={c.label} />
+              <div className="border-b border-black/10 bg-sand">
+                <Predmet3D predmet={c.predmet} label={c.label} rozmer="h-[220px]" />
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-[clamp(1.5rem,2.2vw,1.875rem)] font-semibold leading-tight tracking-[-0.01em]">
