@@ -171,18 +171,21 @@ export function mount(canvas, svg, opts = {}) {
   //    tl (tloušťka všech prken, 1 = 100 mm), sirka (šířka horních prken), sirky (šířky po jednom), cp (CP1), presah, spaliky: 'drevo'.
   // Vrací skupinu, userData.horni = [{z, w}].
   function paleta(o = {}) {
-    const PL = o.L ?? L, PW = o.W ?? W, cp = !!o.cp;
+    const PL = o.L ?? L, PW = o.W ?? W, cp3 = !!o.cp3, cp = !!o.cp || cp3;
+    // cp3 = chemická paleta CP3 1140 × 1140 × 138 podle listu EPAL: 9 horních prken 18 mm (3 × 120 a 6 × 80 mm),
+    //       3 příčná prkna 100 × 22 mm, 9 špalíků 80 × 135 × 80 mm, 3 ližiny 135 × 18 mm ve směru horních prken;
+    //       horní prkna a ližiny přesahují špalíky na koncích (špalík 50 mm od kraje, příčné prkno 40 mm).
     // tloušťky prken: ližiny, příčná prkna, horní prkna. tl = jedna tloušťka pro všechna (jednorázové palety podle nosnosti).
     // cp = chemická paleta CP1 podle EPAL: 9 horních prken 18 mm (3 × 100 a 6 × 80 mm), 3 příčná prkna 100 × 22 mm,
     //      špalíky 100 × 145 × 78 mm, 3 ližiny 18 mm; horní prkna a ližiny přesahují špalíky na koncích (40 mm).
     const hS = o.tl ?? (cp ? 0.18 : H_B), hP = o.tl ?? H_B, hT = o.tl ?? (cp ? 0.18 : H_B);
     const hK = cp ? 0.8 : H_K; // špalík CP1 je vysoký 80 mm, celá paleta 138 mm
-    const bx = cp ? 1.0 : 1.45, wP = cp ? 1.0 : 1.45, pres = o.presah ?? (cp ? 0.4 : 0);
+    const bx = cp3 ? 0.8 : cp ? 1.0 : 1.45, wP = cp ? 1.0 : 1.45, pres = o.presah ?? (cp3 ? 0.5 : cp ? 0.4 : 0);
     const g = new THREE.Group(), prev = cur; cur = g; g.userData.horni = []; bezSrazu = !!o.jednorazova && !cp; tonPrken = o.ton || null;
     g.userData.vyska = hS + hK + hP + hT;
     const xk = PL / 2 - bx / 2 - pres;
     const xs = o.sloupce === 2 ? [-xk, xk] : [-xk, 0, xk];
-    const ROWS = cp ? [[-(PW / 2 - 0.725), 1.45], [0, 1.45], [PW / 2 - 0.725, 1.45]] : [[-(PW / 2 - 0.5), 1.0], [0, 1.45], [PW / 2 - 0.5, 1.0]];
+    const ROWS = cp3 ? [[-(PW / 2 - 0.675), 1.35], [0, 1.35], [PW / 2 - 0.675, 1.35]] : cp ? [[-(PW / 2 - 0.725), 1.45], [0, 1.45], [PW / 2 - 0.725, 1.45]] : [[-(PW / 2 - 0.5), 1.0], [0, 1.45], [PW / 2 - 0.5, 1.0]];
     ROWS.forEach(([z, w], i) => board(PL, w, hS, true, i === 1 ? T.a : T.b, new THREE.Vector3(0, hS / 2, z), z ? [[-1, sg(z)], [1, sg(z)]] : []));
     // rámová paleta (CP): spodní prkna i napříč pod sloupci špalíků
     if (o.ram) xs.forEach((x, i) => board(PW, wP, hS, false, i % 2 ? T.a : T.b, new THREE.Vector3(x, hS / 2, 0), x ? [[sg(x), -1], [sg(x), 1]] : []));
@@ -212,7 +215,7 @@ export function mount(canvas, svg, opts = {}) {
     const yT = hS + hK + hP + hT / 2;
     const nTop = o.sirky?.length ?? (cp ? 9 : o.horni ?? Math.max(5, Math.round(PW / 1.6) | 1));
     // jednorázová paleta: všechna horní prkna stejně úzká (100 mm, nebo sirka), bez značky; sirky = šířky prken po jednom
-    const sirky = o.sirky ?? (cp ? [1.0, 0.8, 0.8, 0.8, 1.0, 0.8, 0.8, 0.8, 1.0]
+    const sirky = o.sirky ?? (cp3 ? [1.2, 0.8, 0.8, 0.8, 1.2, 0.8, 0.8, 0.8, 1.2] : cp ? [1.0, 0.8, 0.8, 0.8, 1.0, 0.8, 0.8, 0.8, 1.0]
       : Array.from({ length: nTop }, (_, i) => (!o.jednorazova && (i === 0 || i === nTop - 1 || i === (nTop - 1) / 2) ? 1.45 : o.sirka ?? 1.0)));
     const mezera = (PW - sirky.reduce((a, b) => a + b, 0)) / (nTop - 1);
     const headGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.012, 16);

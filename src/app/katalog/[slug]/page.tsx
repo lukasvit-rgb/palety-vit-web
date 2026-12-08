@@ -89,17 +89,24 @@ function TypStranka({ p }: { p: Produkt }) {
   const dalsiTypy = TYPY.filter((t) => t.id !== p.kat);
   return (
     <>
+      {/* úvod stejný jako u Atypických palet a karet produktů: text vlevo, otočný 3D model vpravo (Lukáš 8. 12. 2026) */}
       <section className="bg-ink text-white" data-anchor="uvod-typ">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-6 pb-10 pt-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-12 md:pt-14">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-6 pb-14 pt-10 md:grid-cols-[1fr_1fr] md:px-12 md:pb-20 md:pt-14">
           <div className="beat">
             <Drobecky cesta={[["Prodej palet", "/prodej-palet/"]]} tady={kat.nazev} />
-            <h1 data-motion="words" className="mt-4 text-[clamp(2.2rem,4.4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.022em]">{p.nazev}</h1>
-            <p className="mt-4 max-w-[38rem] text-[18px] leading-[1.6] text-grey-soft">{p.kratce}. {DOSTUPNOST[p.dostupnost ?? "sklad"]}</p>
+            <h1 data-motion="words" className="mt-5 text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[1.04] tracking-[-0.022em]">{p.nazev}</h1>
+            <p className="mt-5 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{p.kratce}. {DOSTUPNOST[p.dostupnost ?? "sklad"]}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#varianty" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">{p.podNadpis ?? "Vybrat"}</a>
+              <a href="#poptavka" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Poptat palety</a>
+            </div>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <a href="#poptavka" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</a>
-            <a href="tel:+420730154501" className="rounded-[3px] border border-white/70 px-6 py-4 font-semibold transition-colors hover:bg-white hover:text-ink">Zavolat</a>
-          </div>
+          {p.model && (
+            <figure className="m-0">
+              <Predmet3D predmet={p.model} label={`${p.nazev}, 3D model`} />
+              <figcaption className="mt-2 text-center font-mono text-[13px] text-grey-light">{p.nazev} · rozměry v mm</figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
@@ -124,6 +131,8 @@ function TypStranka({ p }: { p: Produkt }) {
           {p.popis.map((t) => <p key={t}>{t}</p>)}
         </div>
       </section>
+
+      {p.kat === "eur" && <Pallet3D title="Z čeho je EUR paleta" />}
 
       {p.faq && <div className="border-t border-black/10"><Otazky faq={p.faq} /></div>}
 

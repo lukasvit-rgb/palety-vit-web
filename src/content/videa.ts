@@ -12,9 +12,10 @@ export const VIDEA: Video[] = [
   { slug: "kontrola-epal", t: "Kontrola značek EPAL", kde: "Třídění", delka: "0:11", alt: "Kontrola vypálených značek EPAL na špalcích palet" },
 ];
 
-/* LinkedIn doplníme, až Lukáš pošle odkaz na profil. */
+/* LinkedIn je Lukášův osobní profil (tvář firmy podle Brand DNA), poslal ho 8. 12. 2026. */
 export const SITE: { t: string; href: string }[] = [
   { t: "Instagram", href: "https://www.instagram.com/palety_vit/" },
   { t: "Facebook", href: "https://www.facebook.com/PaletyVit" },
   { t: "TikTok", href: "https://www.tiktok.com/@palety_vit" },
+  { t: "LinkedIn", href: "https://www.linkedin.com/in/lukasvit/" },
 ];

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CtaBand, H2, WRAP } from "@/components/blocks";
+import { CtaBand, H2, WRAP, PageHero } from "@/components/blocks";
 import { B } from "@/lib/base";
 
 export const metadata: Metadata = {
@@ -19,23 +19,15 @@ const OSA = [
 export default function KdoJsme() {
   return (
     <>
-      <section className="bg-ink text-white" data-anchor="uvod">
-        <div className="mx-auto grid max-w-[1280px] md:grid-cols-[1fr_1.1fr]">
-          <div className="beat px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
-            <p className="text-[16px] text-grey-light">Kdo jsme</p>
-            <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-              Jsme Lukáš a Ondřej, bráchové od palet
-            </h1>
-            <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">
-              Palety Vít jsme založili na konci roku 2019 v Lomničce u Tišnova. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme.
-            </p>
-          </div>
-          <div className="relative min-h-[340px] md:min-h-[520px]">
-            {/* asset: brand-assets — areál z dronu; bratři až níž (prodáváme palety, ne bratry) */}
-            <img src={B + "/foto/dji-0002.jpg"} alt="Areál Palety Vít v Lomničce z dronu" className="absolute inset-0 h-full w-full object-cover" />
-          </div>
-        </div>
-      </section>
+      {/* areál z dronu; bratři až níž (prodáváme palety, ne bratry) */}
+      <PageHero
+        eyebrow="Kdo jsme"
+        title="Jsme Lukáš a Ondřej, bráchové od palet"
+        text="Palety Vít jsme založili na konci roku 2019 v Lomničce u Tišnova. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme."
+        img={B + "/foto/dji-0002.jpg"}
+        alt="Areál Palety Vít v Lomničce z dronu"
+        variant="photo"
+      />
 
       <section className={`${WRAP} grid items-center gap-10 py-20 md:grid-cols-[1fr_1.2fr] md:py-28`} data-anchor="slovo">
         <div className="aspect-[4/3] overflow-hidden rounded-[8px]">

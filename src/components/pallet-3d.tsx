@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { B } from "@/lib/base";
 
 /* 3D model EUR palety, rozklad řízený rolováním. Převzato z výkupní stránky (projects/landing-vykup-v3),
@@ -13,16 +13,17 @@ const LABELS = [
 ];
 
 export function Pallet3D({ title = "Každý kus má cenu" }: { title?: string }) {
+  /* spustí se při každém zobrazení stránky (i po přechodu z jiné karty EUR palety) a při odchodu uklidí */
+  const sekce = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (document.querySelector('script[data-pallet3d]')) return;
-    const s = document.createElement("script");
-    s.type = "module";
-    s.src = B + "/3d/pallet3d.js";
-    s.dataset.pallet3d = "1";
-    document.body.appendChild(s);
+    let konec: (() => void) | undefined, zruseno = false;
+    import(/* webpackIgnore: true */ B + "/3d/pallet3d.js").then((m) => {
+      if (!zruseno && sekce.current) konec = m.mount(sekce.current);
+    }).catch(() => {});
+    return () => { zruseno = true; konec?.(); };
   }, []);
   return (
-    <section className="scrub" id="paleta" data-anchor="anatomie-palety">
+    <section ref={sekce} className="scrub" id="paleta" data-anchor="anatomie-palety">
       <div className="stick">
         <div className="head beat">
           <p className="font-mono text-[14px] text-grey-light">Paleta EUR 1200 × 800</p>

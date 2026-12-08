@@ -364,7 +364,7 @@ export const PRODUKTY: Produkt[] = [
   {
     slug: "paleta-cp3-1140x1140",
     dostupnost: "objednavka",
-    model: { typ: "paleta", rozmer: [1140, 1140], ram: true, jednorazova: true, horni: 9, ton: "svetla", vyskaKota: false },
+    model: { typ: "paleta", rozmer: [1140, 1140], cp3: true, jednorazova: true, ton: "svetla", vyskaKota: false },
     kat: "rozmery",
     nazev: "Paleta CP3 1140 × 1140",
     kratce: "Čtvercová paleta pro chemický průmysl",

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { B } from "@/lib/base";
@@ -20,6 +20,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [zavrena, setZavrena] = useState(false); // nabídka typů po kliknutí zmizí, i když na ní zůstane myš
   const path = usePathname();
+  /* po přechodu na jinou stránku nabídku schovat, i když na ní zůstala myš; znovu se ukáže po novém najetí */
+  useEffect(() => { setZavrena(true); setOpen(false); }, [path]);
   const aktivni = (l: (typeof LINKS)[number]) => path.startsWith(l.href) || !!l.sub?.some((s) => path.startsWith(s.href));
   const polozka = (a: boolean) => `text-[16px] transition-colors hover:text-white ${a ? "text-white underline underline-offset-8" : "text-[#e3ddd3]"}`;
   return (
@@ -32,12 +34,12 @@ export function Header() {
         <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Hlavní menu">
           {LINKS.map((l) =>
             l.sub ? (
-              <div key={l.href} className="group relative" onMouseLeave={() => setZavrena(false)}>
-                <Link href={l.href} className={`inline-flex items-center gap-1 ${polozka(aktivni(l))}`}>
+              <div key={l.href} className="group relative" onMouseEnter={() => setZavrena(false)} onMouseLeave={() => setZavrena(false)}>
+                <Link href={l.href} onClick={(e) => { setZavrena(true); e.currentTarget.blur(); }} className={`inline-flex items-center gap-1 ${polozka(aktivni(l))}`}>
                   {l.label}
-                  <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180" />
+                  <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" className={`transition-transform duration-150 ${zavrena ? "" : "group-hover:rotate-180"} group-has-[:focus-visible]:rotate-180`} />
                 </Link>
-                <div className={`invisible absolute -left-4 top-full pt-4 opacity-0 transition-opacity duration-150 ${zavrena ? "" : "group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"}`}>
+                <div className={`invisible absolute -left-4 top-full pt-4 opacity-0 transition-opacity duration-150 ${zavrena ? "" : "group-hover:visible group-hover:opacity-100"} group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100`}>
                   <div className="w-[260px] rounded-[8px] border border-line-dark bg-ink p-2">
                     {l.sub.map((s) => (
                       <Link

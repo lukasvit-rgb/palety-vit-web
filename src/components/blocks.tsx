@@ -31,13 +31,17 @@ export function PageHero({
   /* Vlastní kresba místo výkresu EUR palety (ohrádky, atypy). */
   sketch?: { rozmer: [number, number]; kind: Kind; popisek: string; model?: Model; predmet?: Predmet };
 }) {
-  if (variant === "photo") {
+  /* Fotka v úvodu (Lukáš 8. 12. 2026, podle Výkupu): fotka se ztrácí do černé, text klidně leží přes ni.
+     Počítač: fotka vpravo přes ~60 % šířky, doleva přechází do černé. Telefon: fotka nahoře, dolů přechází do černé, text pod ní a přes ni. */
+  if (variant === "photo" || variant === "split") {
     return (
       <section className="relative overflow-hidden bg-ink text-white" data-anchor="uvod-fotka">
-        {/* asset: brand-assets — profi focení 2024, fotka přes celou šířku */}
-        <img src={img} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(22,19,20,.92)_0%,rgba(22,19,20,.7)_40%,rgba(22,19,20,.1)_80%)]" />
-        <div className="beat relative mx-auto max-w-[1280px] px-6 pb-24 pt-20 md:px-12 md:pb-32 md:pt-28">
+        <div className="absolute inset-x-0 top-0 h-[360px] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[62%]">
+          {/* asset: brand-assets — profi focení 2024 */}
+          <img src={img} alt={alt} className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,#161314_0%,rgba(22,19,20,.55)_45%,rgba(22,19,20,.1)_100%)] md:bg-[linear-gradient(90deg,#161314_0%,rgba(22,19,20,.78)_28%,rgba(22,19,20,.2)_62%,rgba(22,19,20,0)_100%)]" />
+        </div>
+        <div className="beat relative mx-auto max-w-[1280px] px-6 pb-16 pt-[230px] md:px-12 md:pb-28 md:pt-28">
           <p className="text-[16px] text-grey-light">{eyebrow}</p>
           <h1 data-motion="words" className="mt-5 max-w-[40rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
             {title} {mark && <span className="mark">{mark}</span>}

@@ -36,7 +36,7 @@ export default function Atypy() {
         img=""
         alt="Výkres chemické palety CP3 1140 × 1140"
         variant="drawing"
-        sketch={{ rozmer: [1140, 1140], kind: "paleta", popisek: "Paleta CP3 · 1140 × 1140 mm", predmet: { typ: "paleta", rozmer: [1140, 1140], ram: true, jednorazova: true, horni: 9, ton: "svetla", vyskaKota: false } }}
+        sketch={{ rozmer: [1140, 1140], kind: "paleta", popisek: "Paleta CP3 · 1140 × 1140 mm", predmet: { typ: "paleta", rozmer: [1140, 1140], cp3: true, jednorazova: true, ton: "svetla", vyskaKota: false } }}
       />
 
       <section className={`${WRAP} py-20 md:py-28`} data-anchor="rozmery">

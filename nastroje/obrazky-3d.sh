@@ -9,7 +9,7 @@ typeset -A J S
 J[eur-paleta]='{"typ":"tridy","rozmer":[1200,800],'$K'}'; S[eur-paleta]="1600 900"
 J[paleta-1200x800-jednorazova]='{"typ":"paleta","rozmer":[1200,800],"jednorazova":true,"ton":"mix",'$K'}'; S[paleta-1200x800-jednorazova]="1600 900"
 J[paleta-1200x1000]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"horni":7,"ton":"pouzita",'$K'}'
-J[paleta-cp3-1140x1140]='{"typ":"paleta","rozmer":[1140,1140],"ram":true,"jednorazova":true,"horni":9,"ton":"svetla",'$K'}'
+J[paleta-cp3-1140x1140]='{"typ":"paleta","rozmer":[1140,1140],"cp3":true,"jednorazova":true,"ton":"svetla",'$K'}'
 J[paleta-1000x1000]='{"typ":"paleta","rozmer":[1000,1000],"jednorazova":true,"horni":5,"ton":"svetla",'$K'}'
 J[paleta-1100x1100]='{"typ":"paleta","rozmer":[1100,1100],"jednorazova":true,"horni":5,"ton":"top",'$K'}'
 J[pulpaleta-800x600]='{"typ":"paleta","rozmer":[800,600],"pul":true,"ton":"pouzita",'$K'}'
@@ -25,7 +25,7 @@ J[eur-paleta-trida-b]='{"typ":"paleta","rozmer":[1200,800],"ton":"tmava","jine":
 J[opravena]='{"typ":"oprava","rozmer":[1200,800],"koty":false,"fit":true,"zoom":0.85}'
 # dlaždice rozcestníku Prodej palet (16 : 9)
 J[dlazdice-1200x1000]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"horni":7,"ton":"pouzita","koty":false,"fit":true,"zoom":0.7}'; S[dlazdice-1200x1000]="1600 900"
-J[dlazdice-atypy]='{"typ":"paleta","rozmer":[1140,1140],"ram":true,"jednorazova":true,"horni":9,"ton":"svetla","koty":false,"fit":true,"zoom":0.7}'; S[dlazdice-atypy]="1600 900"
+J[dlazdice-atypy]='{"typ":"paleta","rozmer":[1140,1140],"cp3":true,"jednorazova":true,"ton":"svetla","koty":false,"fit":true,"zoom":0.7}'; S[dlazdice-atypy]="1600 900"
 J[jednorazova-karta]='{"typ":"paleta","rozmer":[1200,800],"jednorazova":true,"ton":"mix","koty":false,"fit":true,"zoom":0.85}'
 # podprodukty (karty produktů): jednorázové 1200 × 800 podle nosnosti, 1200 × 1000 podle provedení
 J[paleta-1200x800-latova]='{"typ":"paleta","rozmer":[1200,800],"jednorazova":true,"tl":0.15,"sirka":0.9,"spaliky":"drevo","ton":"svetla","seed":21,'$K'}'
@@ -49,7 +49,7 @@ J[oprava-hotove]='{"typ":"stohy","rozmer":[1200,800],"seed":36,"zoom":1.0,"stohy
 J[vykup-eur-poskozena]='{"typ":"paleta","rozmer":[1200,800],"ton":"tmava","vynechat":[3],"seed":8,'$K'}'
 J[vykup-jednorazova-poskozena]='{"typ":"paleta","rozmer":[1200,800],"jednorazova":true,"ton":"pouzita","vynechat":[3],"seed":9,'$K'}'
 J[vykup-1200x1000-poskozena]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"horni":7,"ton":"pouzita","vynechat":[2,5],"seed":6,'$K'}'
-J[vykup-cp3-poskozena]='{"typ":"paleta","rozmer":[1140,1140],"ram":true,"jednorazova":true,"horni":9,"ton":"pouzita","vynechat":[3,6],"seed":14,'$K'}'
+J[vykup-cp3-poskozena]='{"typ":"paleta","rozmer":[1140,1140],"cp3":true,"jednorazova":true,"ton":"pouzita","vynechat":[3,6],"seed":14,'$K'}'
 J[vykup-ctvercova-poskozena]='{"typ":"paleta","rozmer":[1100,1100],"jednorazova":true,"horni":5,"ton":"pouzita","vynechat":[1],"seed":4,'$K'}'
 for s in ${@:-${(k)J}}; do
   # vykreslit dvakrát a porovnat: hotový obrázek vyjde pokaždé stejně, nedokreslený ne

@@ -61,6 +61,10 @@ export function Footer() {
             <p className="mt-2 leading-relaxed">Textury 3D palety: Oliver Eltinger, Wikimedia Commons, CC BY-SA 4.0. Bankovka: Wikimedia Commons, public domain. Obloha a povrchy: Poly Haven, CC0.</p>
           </details>
         </div>
+        {/* přiznání AI (Lukáš 8. 12. 2026): krátce a viditelně, ne schované v rozbalovacím odkazu */}
+        <p className="mt-4 max-w-[52rem] text-[13px] leading-relaxed text-grey-light">
+          Texty webu a 3D modely palet jsme připravili s pomocí umělé inteligence a každý jsme zkontrolovali. Fotky a videa jsou skutečné, z našeho provozu.
+        </p>
       </div>
     </footer>
   );
