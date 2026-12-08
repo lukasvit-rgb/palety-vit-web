@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const html = fs.readFileSync(path.join(process.cwd(), "src/content/vykup-firmy.html"), "utf8")
-  .replace(/(["'(])\/(vykup\/|vykup-palet\/|dekujeme\/)/g, `$1${B}/$2`)
+  .replace(/(["'(])\/(vykup\/|vykup-palet\/|dekujeme\/|ochrana-osobnich-udaju\/)/g, `$1${B}/$2`)
   .replace(/href="\/"/g, `href="${B}/"`);
 const SCRIPTS = [{ src: B + "/vykup/js/site.js" }, { src: B + "/vykup/js/obce.js" }, { src: B + "/vykup/js/story3d.js", module: true, when: "#pribeh" }];
 

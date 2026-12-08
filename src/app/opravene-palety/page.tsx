@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero, CtaBand, H2, WRAP } from "@/components/blocks";
+import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { B } from "@/lib/base";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function Opravy() {
         title="Opravené EUR palety s licencí"
         mark="EPAL i UIC"
         text="Jsme licencovaný opravce EUR palet v obou systémech. V seznamu opravců EPAL nás najdete pod číslem CZ-326. Kvalitu oprav každý měsíc kontroluje nezávislý inspektor."
-        cta={{ label: "Poptat opravené palety", href: "/kontakt/" }}
+        cta={{ label: "Poptat opravené palety", href: "#poptavka" }}
         img={B + "/brand/paleta-vykres.svg"}
         alt="Technický výkres palety EUR s rozměry 1200 × 800 × 144 mm"
         variant="drawing"
@@ -73,7 +73,7 @@ export default function Opravy() {
         </div>
       </section>
 
-      <CtaBand title="Pošlete fotky, počet a místo" text="Nabídku pošleme nejpozději další pracovní den." label="Poptat opravu" />
+      <PoptavkaSekce co="opravy" title="Opravit, nebo dodat opravené?" text="Napište počet, poškození a místo. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

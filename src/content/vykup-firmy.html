@@ -122,10 +122,10 @@
     </div>
     <form name="vykup" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/dekujeme/" enctype="multipart/form-data" class="rv">
       <input type="hidden" name="form-name" value="vykup">
-      <p class="hp"><label>Nevyplňujte <input name="bot-field"></label></p>
+      <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Nevyplňujte <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
       <div><label for="f1">Jméno a firma</label><input id="f1" name="jmeno" required autocomplete="name"></div>
       <div><label for="f2">Telefon</label><input id="f2" name="telefon" type="tel" required autocomplete="tel"></div>
-      <div class="full"><label for="f3">E-mail</label><input id="f3" name="email" type="email" autocomplete="email"></div>
+      <div class="full"><label for="f3">E-mail</label><input id="f3" name="email" type="email" required autocomplete="email"></div>
       <div><label for="f4">Druh palet</label><select id="f4" name="druh"><option>EUR palety</option><option>Poškozené EUR</option><option>Jednorázové 1200×800</option><option>1200×1000</option><option>CP3</option><option>800×600</option><option>Ohrádky / víka</option><option>Gitterboxy / MARS bedny</option><option>Atypy</option><option>Mix, nevím</option></select></div>
       <div><label for="f5">Počet kusů</label><input id="f5" name="pocet" inputmode="numeric" placeholder="např. 250"></div>
       <div class="full ac"><label for="f6">Kde palety jsou</label><input id="f6" name="misto" placeholder="začněte psát obec nebo PSČ" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="aclist" aria-autocomplete="list"><ul class="aclist" id="aclist" role="listbox" hidden></ul><input type="hidden" name="okres" id="f6o"><input type="hidden" name="vzdalenost_km" id="f6d"><small class="achint" id="achint"></small></div>
@@ -133,6 +133,7 @@
       <div class="full"><label>Jak často</label><div class="seg"><label><input type="radio" name="frekvence" value="Jednorázově" checked> Jednorázově</label><label><input type="radio" name="frekvence" value="Pravidelně"> Pravidelně</label></div></div>
       <div class="full"><label for="f7">Fotka palet</label><input id="f7" name="fotky" type="file" accept="image/*"></div>
       <div class="full"><label for="f8">Cokoli dalšího</label><textarea id="f8" name="zprava" placeholder="Máte ještě jiné palety? Představa o ceně?"></textarea></div>
+      <div class="full"><label style="display:flex;gap:12px;align-items:flex-start;font-weight:400"><input type="checkbox" name="souhlas" value="ano" required style="width:20px;height:20px;margin-top:2px;flex:none"> <span>Souhlasím se zpracováním údajů kvůli vyřízení nabídky. <a href="/ochrana-osobnich-udaju/" style="text-decoration:underline">Jak s údaji zacházíme</a></span></label></div>
       <div class="full"><button class="btn btn-signal" type="submit">Odeslat nabídku palet <span class="arr">→</span></button></div>
     </form>
   </div>

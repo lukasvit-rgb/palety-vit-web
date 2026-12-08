@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import { H2, WRAP } from "@/components/blocks";
-import { B } from "@/lib/base";
-import { PrefillPaleta } from "@/components/prefill-paleta";
+import { PoptavkaForm } from "@/components/poptavka-form";
 
 export const metadata: Metadata = {
   title: "Kontakt",
   description: "Zavolejte nebo napište. Pondělí až pátek 7:00–15:00. Lomnička 187, 666 01 Tišnov.",
 };
 
-const field = "w-full rounded-[3px] border border-black/20 bg-white px-4 py-3 text-[16px] transition-colors focus:border-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink";
 
 export default function Kontakt() {
   return (
@@ -50,31 +48,7 @@ export default function Kontakt() {
             Palety Vít s.r.o. · IČO 17811422<br />EPAL CZ-326 · EUR/UIC 008/2024 · ISPM 15 CZ-0753 HT
           </div>
         </div>
-        {/* Netlify Forms: odeslání e-mailem, napojení do CRM později */}
-        <form name="poptavka" method="POST" data-netlify="true" netlify-honeypot="bot-field" action={B + "/dekujeme/"} className="grid gap-4 rounded-[8px] border border-black/10 p-6 md:p-8">
-          <input type="hidden" name="form-name" value="poptavka" />
-          <p className="hidden"><label>Nevyplňujte: <input name="bot-field" /></label></p>
-          <fieldset className="flex flex-wrap gap-2">
-            <legend className="mb-2 text-[16px] text-grey">Chci</legend>
-            {["Koupit palety", "Prodat palety", "Opravit palety"].map((v, i) => (
-              <label key={v} className="cursor-pointer">
-                <input type="radio" name="typ" value={v} defaultChecked={i === 0} className="peer sr-only" />
-                <span className="inline-block rounded-[3px] border border-black/20 px-4 py-2.5 text-[16px] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-pink">{v}</span>
-              </label>
-            ))}
-          </fieldset>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-1.5 text-[16px]">Jméno<input className={field} name="jmeno" required autoComplete="name" /></label>
-            <label className="grid gap-1.5 text-[16px]">Firma<input className={field} name="firma" autoComplete="organization" /></label>
-            <label className="grid gap-1.5 text-[16px]">Telefon<input className={field} name="telefon" type="tel" autoComplete="tel" /></label>
-            <label className="grid gap-1.5 text-[16px]">E-mail<input className={field} name="email" type="email" autoComplete="email" /></label>
-          </div>
-          <label className="grid gap-1.5 text-[16px]">Druh a počet palet<input className={field} name="palety" placeholder="např. EUR A, 561 ks na sobě" /></label>
-          <label className="grid gap-1.5 text-[16px]">Místo<input className={field} name="misto" placeholder="obec nebo PSČ" /></label>
-          <label className="grid gap-1.5 text-[16px]">Poznámka<textarea className={`${field} min-h-[110px]`} name="poznamka" /></label>
-          <button type="submit" className="mt-2 rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poslat poptávku</button>
-        </form>
-        <PrefillPaleta />
+        <PoptavkaForm />
       </section>
     </>
   );

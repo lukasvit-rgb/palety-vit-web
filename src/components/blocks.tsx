@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PalletDrawing } from "./pallet-drawing";
 import { PalletSketch } from "./pallet-sketch";
 import type { Kind } from "@/content/katalog";
+import { PoptavkaForm, type Co } from "./poptavka-form";
 
 /* Sdílené bloky podstránek ve stylu úvodu: černý úvod, výzva na konci. */
 
@@ -120,3 +121,23 @@ export function CtaBand({ title, text, label = "Poptat palety", href = "/kontakt
 
 export const H2 = "text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-tight tracking-[-0.015em]";
 export const WRAP = "mx-auto max-w-[1280px] px-6 md:px-12";
+
+/* Sekce s poptávkovým formulářem na konci stránky (kotva #poptavka). */
+export function PoptavkaSekce({ co, title = "Co potřebujete?", text = "Vyplňte, co víte. Na zbytek se doptáme. Nebo rovnou zavolejte." }: { co?: Co; title?: string; text?: string }) {
+  return (
+    <section className="border-t border-black/10 bg-sand" data-anchor="poptavka" id="poptavka">
+      <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-20 md:grid-cols-[1fr_1.3fr] md:px-12 md:py-28">
+        <div className="beat">
+          <h2 className={H2}>{title}</h2>
+          <p className="mt-4 text-[18px] leading-relaxed text-grey">{text}</p>
+          <div className="mt-8 grid gap-2 text-[18px]">
+            <a href="tel:+420730154501" className="font-semibold underline underline-offset-4">+420 730 154 501</a>
+            <a href="mailto:info@paletyvit.cz" className="underline underline-offset-4">info@paletyvit.cz</a>
+            <span className="text-grey">Po–Pá 7:00–15:00</span>
+          </div>
+        </div>
+        <PoptavkaForm co={co} />
+      </div>
+    </section>
+  );
+}

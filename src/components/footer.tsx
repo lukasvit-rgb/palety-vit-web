@@ -31,7 +31,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-2 border-t border-line-dark pt-6 text-[13px] text-[#8f877b] md:flex-row md:justify-between">
-          <span>Palety Vít s.r.o. · Lomnička 187, 666 01 Tišnov · IČO 17811422</span>
+          <span>Palety Vít s.r.o. · Lomnička 187, 666 01 Tišnov · IČO 17811422 · <Link href="/ochrana-osobnich-udaju/" className="underline underline-offset-4 hover:text-white">Ochrana osobních údajů</Link></span>
           <details className="md:max-w-[60%] md:text-right">
             <summary className="cursor-pointer list-none hover:text-white">Autoři 3D modelů a textur</summary>
             <p className="mt-2 leading-relaxed">Textury 3D palety: Oliver Eltinger, Wikimedia Commons, CC BY-SA 4.0. 3D modely: Forklift (tasraven), MAN TGX 2010 V8 (DevPoly3D), 2000 Skoda Octavia (tonielpro520), Trailer Kzap 8140 (Denis Petrushin), Nathan Animated 003 (Renderpeople), Construction Worker in Orange Safety Vest (restore50), simple one family house by Kris Szozda (model3dpl), Industrial Warehouse (VertexForge), Sketchfab, CC BY 4.0. Obce a PSČ: GeoNames, CC BY 4.0. Bankovka: Wikimedia Commons, public domain. Obloha a povrchy: Poly Haven, CC0.</p>

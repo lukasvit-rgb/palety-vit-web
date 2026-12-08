@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, CtaBand, H2, WRAP } from "@/components/blocks";
+import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 
 /* Paletové ohrádky 1200 × 800, nabídka „Bedna z palety“.
    Fakta z Product DNA verze 2 (schválil Lukáš 7. 12. 2026). Texty se ladí v kroku 3. */
@@ -41,7 +41,7 @@ export default function Ohradky() {
         title="Z palety bedna"
         mark="na díly"
         text="Skládací dřevěné ohrádky na europaletu. Použité světlé i tmavé máme skladem, nové dovezeme na objednávku. Přivezeme je i spolu s paletami, jedním kamionem."
-        cta={{ label: "Poptat ohrádky", href: "/kontakt/?co=ohradky" }}
+        cta={{ label: "Poptat ohrádky", href: "#poptavka" }}
         img=""
         alt="Kresba paletové ohrádky 1200 × 800"
         variant="drawing"
@@ -125,7 +125,7 @@ export default function Ohradky() {
         </div>
       </section>
 
-      <CtaBand title="Kolik ohrádek potřebujete?" text="Napište variantu, počet a místo. Nabídku pošleme nejpozději další pracovní den." label="Poptat ohrádky" href="/kontakt/?co=ohradky" />
+      <PoptavkaSekce co="ohradky" title="Kolik ohrádek potřebujete?" text="Napište variantu, počet a místo. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

@@ -22,7 +22,8 @@ export default async function ProduktStranka({ params }: { params: Promise<{ slu
   if (!p) notFound();
   const kat = KATEGORIE.find((k) => k.id === p.kat)!;
   const souvisejici = PRODUKTY.filter((x) => x.kat === p.kat && x.slug !== p.slug).slice(0, 3);
-  const poptat = `/kontakt/?paleta=${encodeURIComponent(p.nazev)}#poptavka`;
+  const co = p.kat === "rozmery" ? "atypy" : p.kat === "prislusenstvi" ? "ohradky" : "palety";
+  const poptat = `/kontakt/?co=${co}&paleta=${encodeURIComponent(p.nazev)}#poptavka`;
 
   return (
     <>

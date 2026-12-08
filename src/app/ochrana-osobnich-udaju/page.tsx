@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { WRAP } from "@/components/blocks";
+
+/* NÁVRH k odsouhlasení Lukášem (8. 12. 2026), nejde o právní posouzení.
+   Měření návštěvnosti a cookies se doplní spolu s lištou souhlasu. */
+
+export const metadata: Metadata = {
+  title: "Ochrana osobních údajů",
+  description: "Jak Palety Vít s.r.o. zachází s údaji z poptávek a výkupních formulářů.",
+};
+
+const ODDILY: [string, string[]][] = [
+  ["Kdo údaje zpracovává", [
+    "Palety Vít s.r.o., Lomnička 187, 666 01 Tišnov, IČO 17811422 (dál jen „my“).",
+    "S čímkoli k vašim údajům se ozvěte na info@paletyvit.cz nebo +420 730 154 501.",
+  ]],
+  ["Jaké údaje a proč", [
+    "Z poptávkového a výkupního formuláře: jméno, firmu, e-mail, telefon, místo, údaje o paletách, poznámku a fotku, kterou přiložíte.",
+    "Používáme je jen k tomu, abychom vám poslali nabídku, domluvili dodávku nebo výkup a vedli obchodní vztah s vaší firmou.",
+    "Zpracováváme je na základě vašeho souhlasu a kvůli jednání o smlouvě, kterou s námi chcete uzavřít.",
+  ]],
+  ["Komu je předáváme", [
+    "Formuláře běží na hostingu Netlify, poptávka nám přijde e-mailem.",
+    "Kontakt si ukládáme do našeho systému pro správu zákazníků (CRM CliqSales).",
+    "Dopravcům předáme jen to, co potřebují k doručení (místo a kontakt na místě). Nikomu údaje neprodáváme.",
+  ]],
+  ["Jak dlouho", [
+    "Po dobu jednání a obchodní spolupráce a potom nejdéle 3 roky. Údaje z faktur a smluv tak dlouho, jak ukládá zákon.",
+  ]],
+  ["Vaše práva", [
+    "Můžete chtít vědět, jaké údaje o vás máme, opravit je, smazat, omezit jejich zpracování nebo je dostat v přenositelné podobě. Souhlas můžete kdykoli odvolat e-mailem na info@paletyvit.cz.",
+    "Když nesouhlasíte s tím, jak s údaji zacházíme, můžete se obrátit na Úřad pro ochranu osobních údajů (uoou.gov.cz).",
+  ]],
+];
+
+export default function Ochrana() {
+  return (
+    <>
+      <section className="bg-ink text-white" data-anchor="uvod">
+        <div className={`${WRAP} pb-14 pt-14 md:pb-20 md:pt-20`}>
+          <p className="text-[16px] text-grey-light">Ochrana osobních údajů</p>
+          <h1 className="mt-5 max-w-[44rem] text-[clamp(2.3rem,4.6vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.02em]">Jak zacházíme s údaji z formulářů</h1>
+        </div>
+      </section>
+      <section className={`${WRAP} max-w-[56rem] py-16 md:py-24`} data-anchor="text">
+        {ODDILY.map(([h, odst]) => (
+          <div key={h} className="border-t border-black/10 py-8">
+            <h2 className="text-[24px] font-semibold">{h}</h2>
+            {odst.map((t) => (
+              <p key={t} className="mt-3 text-[18px] leading-relaxed text-grey">{t}</p>
+            ))}
+          </div>
+        ))}
+        <p className="border-t border-black/10 pt-8 text-[15px] text-grey">Platné od 8. 12. 2026.</p>
+      </section>
+    </>
+  );
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, CtaBand, H2, WRAP } from "@/components/blocks";
+import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 
 /* Použité atypické palety. Fakta z Product DNA verze 1 (schválil Lukáš 7. 12. 2026).
    Atypy jsou na objednávku podle zásob z výkupu: nikdy nepsat „skladem“. Texty se ladí v kroku 3. */
@@ -34,7 +34,7 @@ export default function Atypy() {
         title="Palety pro zboží, které se na europaletu"
         mark="nevejde"
         text="Big bagy, sudy a jiné balení potřebují paletu svého rozměru. Dodáme použité atypické palety levněji než nové. Nabídku s počtem a termínem pošleme nejpozději další pracovní den."
-        cta={{ label: "Poptat atypické palety", href: "/kontakt/?co=atypy" }}
+        cta={{ label: "Poptat atypické palety", href: "#poptavka" }}
         img=""
         alt="Kresba čtvercové palety 1140 × 1140"
         variant="drawing"
@@ -86,7 +86,7 @@ export default function Atypy() {
         </div>
       </section>
 
-      <CtaBand title="Jaký rozměr potřebujete?" text="Napište rozměr, počet a místo. Nabídku pošleme nejpozději další pracovní den." label="Poptat atypické palety" href="/kontakt/?co=atypy" />
+      <PoptavkaSekce co="atypy" title="Jaký rozměr potřebujete?" text="Napište rozměr, počet a místo. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero, CtaBand, H2, WRAP } from "@/components/blocks";
+import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { B } from "@/lib/base";
@@ -31,7 +31,7 @@ export default function Prodej() {
         title="Použité palety"
         mark="skladem"
         text="EUR palety a další rozměry pro výrobu, sklady a expedici. Řekněte nám, kolik jich potřebujete a kam, nabídku pošleme nejpozději další pracovní den."
-        cta={{ label: "Poptat palety", href: "/kontakt/" }}
+        cta={{ label: "Poptat palety", href: "#poptavka" }}
         img={B + "/foto/lv-87.jpg"}
         alt="Stoh použitých EUR palet v areálu Palety Vít"
         variant="photo"
@@ -105,7 +105,7 @@ export default function Prodej() {
         </div>
       </section>
 
-      <CtaBand title="Napište, co potřebujete" text="Druh palet, počet, kam je vezeme a jestli na sobě, nebo v zámku." label="Poslat poptávku" />
+      <PoptavkaSekce co="palety" title="Napište, co potřebujete" text="Druh palet, počet, kam je vezeme a jestli na sobě, nebo v zámku. Nabídku pošleme nejpozději další pracovní den." />
     </>
   );
 }
