@@ -321,6 +321,114 @@ export function mount(canvas, svg, opts = {}) {
       }
     }
     vyska = n * VV; tonPrken = null;
+  } else if (typ === 'gitterbox' || typ === 'mars') {
+    // kovové bedny do výkupu, podle produktových fotek (Marketing/Produktové fotografie, 8. 12. 2026)
+    // rez: 0 = šedý nátěr, 1 = hodně zrezivělé; plátno s rezavými skvrnami a stékáním
+    const R = nahoda((opts.seed ?? 5) * 977), rez = opts.rez ?? 0.3;
+    const rezTex = (zaklad, sila) => {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 512; const c = cv.getContext('2d');
+      c.fillStyle = zaklad; c.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '40,40,40'},${0.02 + R() * 0.04})`; c.fillRect(R() * 512, R() * 512, 2 + R() * 30, 1 + R() * 3); }
+      // rez: hodně drobných skvrn s nízkou krytím, víc u spodní hrany a u horního lemu, tenké stékance
+      const n = Math.round(60 + 420 * sila);
+      for (let i = 0; i < n; i++) {
+        const u = R(), y = u < 0.35 ? 512 - Math.pow(R(), 2) * 150 : u < 0.5 ? Math.pow(R(), 2) * 70 : R() * 512;
+        const x = R() * 512, r = 2 + Math.pow(R(), 3) * 26 * (0.5 + sila), g = c.createRadialGradient(x, y, 0, x, y, r);
+        const tone = R() < 0.5 ? '146,86,44' : R() < 0.6 ? '120,70,36' : '168,112,62';
+        g.addColorStop(0, `rgba(${tone},${0.18 + 0.4 * sila * R()})`); g.addColorStop(1, `rgba(${tone},0)`);
+        c.fillStyle = g; c.beginPath(); c.ellipse(x, y, r * (1 + R()), r, 0, 0, 7); c.fill();
+      }
+      for (let i = 0; i < 20 * sila; i++) { const x = R() * 512, y = R() * 300; c.fillStyle = `rgba(130,76,38,${0.06 + 0.12 * sila})`; c.fillRect(x, y, 1 + R() * 1.5, 30 + R() * 140); }
+      const spod = c.createLinearGradient(0, 512, 0, 380); spod.addColorStop(0, `rgba(128,78,40,${0.35 * sila})`); spod.addColorStop(1, 'rgba(128,78,40,0)');
+      c.fillStyle = spod; c.fillRect(0, 380, 512, 132);
+      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+    };
+    const kov = (zaklad, sila, rough = 0.62) => new THREE.MeshStandardMaterial({ map: rezTex(zaklad, sila), roughness: rough, metalness: 0.45 });
+    const box = (w, h, d, m, x, y, z) => { const b = add(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m)); b.position.set(x, y, z); return b; };
+    if (typ === 'gitterbox') {
+      // EPAL gitterbox 1240 × 835 × 970 mm: 4 nohy, dřevěná podlaha, drátěné stěny ok 50 × 50 mm,
+      // přední stěna dělená: horní polovina sklopná, na ní a na spodní části plechové štítky
+      const H = 9.7, YN = 1.0, Y0 = 1.45, D = 0.5, RW = 0.034;
+      const ram = kov('#9ea3a2', rez), drat = kov('#a9adab', rez * 0.8, 0.5), stit = kov('#a4a8a6', rez * 0.7, 0.55);
+      // u starého gitterboxu jsou dráty z velké části rezavé (na tenkém drátu by skvrny nebyly vidět)
+      const dratRez = new THREE.MeshStandardMaterial({ color: 0x8a5a36, roughness: 0.85, metalness: 0.3 }), dratRez2 = new THREE.MeshStandardMaterial({ color: 0x9d8a74, roughness: 0.7, metalness: 0.4 });
+      const dr = () => (R() < rez * 0.45 ? dratRez : R() < rez * 0.6 ? dratRez2 : drat);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(1.7, YN, 1.25, ram, sx * (L / 2 - 0.85), YN / 2, sz * (W / 2 - 0.62)));
+      box(L, Y0 - YN, W, ram, 0, (YN + Y0) / 2, 0); // spodní rám
+      // podlaha z prken (vidět skrz pletivo)
+      const prkno = std(opotreb(T.a, 'tmava'), 0.9);
+      for (let i = 0; i < 7; i++) box(L - 0.5, 0.18, W / 7 - 0.12, prkno, 0, Y0 + 0.09, -W / 2 + W / 14 + i * W / 7);
+      // sloupky v rozích, horní obvodový úhelník
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(0.42, H - Y0, 0.42, ram, sx * (L / 2 - 0.21), (H + Y0) / 2, sz * (W / 2 - 0.21)));
+      box(L, 0.2, 0.55, ram, 0, H - 0.1, W / 2 - 0.27); box(L, 0.2, 0.55, ram, 0, H - 0.1, -W / 2 + 0.27);
+      box(0.55, 0.2, W, ram, L / 2 - 0.27, H - 0.1, 0); box(0.55, 0.2, W, ram, -L / 2 + 0.27, H - 0.1, 0);
+      // pletivo: svislé a vodorovné dráty v rovině stěny
+      const geoV = new THREE.CylinderGeometry(RW, RW, 1, 6);
+      const pletivo = (osa, delka, y1, y2, rovina, odkud = -delka / 2) => {
+        // osa 'x' = stěna rovnoběžná s x (podélná), 'z' = čelní
+        for (let a = odkud + D / 2; a < odkud + delka; a += D) {
+          const m = add(new THREE.Mesh(geoV, dr())); m.scale.y = y2 - y1; m.castShadow = true;
+          m.position.set(osa === 'x' ? a : rovina, (y1 + y2) / 2, osa === 'x' ? rovina : a);
+        }
+        for (let y = y1 + D / 2; y < y2; y += D) {
+          const m = add(new THREE.Mesh(geoV, dr())); m.scale.y = delka;
+          if (osa === 'x') { m.rotation.z = Math.PI / 2; m.position.set(odkud + delka / 2, y, rovina); }
+          else { m.rotation.x = Math.PI / 2; m.position.set(rovina, y, odkud + delka / 2); }
+        }
+      };
+      const VL = L - 0.84, VW = W - 0.84, YM = Y0 + (H - Y0) * 0.47;
+      pletivo('x', VL, Y0, H - 0.2, -W / 2 + 0.2);                 // zadní stěna
+      box(0.3, H - Y0, 0.12, ram, 0, (H + Y0) / 2, -W / 2 + 0.2);  // zadní středový sloupek
+      pletivo('z', VW, Y0, H - 0.2, -L / 2 + 0.2); pletivo('z', VW, Y0, H - 0.2, L / 2 - 0.2);
+      // přední stěna: spodní část, kloub, sklopná horní polovina s rámem
+      pletivo('x', VL, Y0, YM, W / 2 - 0.16);
+      pletivo('x', VL - 0.3, YM + 0.25, H - 0.45, W / 2 - 0.06);
+      box(L - 0.6, 0.22, 0.14, ram, 0, YM + 0.12, W / 2 - 0.06); box(L - 0.6, 0.18, 0.14, ram, 0, H - 0.4, W / 2 - 0.06);
+      [-1, 1].forEach((sx) => box(0.16, H - YM - 0.5, 0.14, ram, sx * (L / 2 - 0.55), (H + YM) / 2 - 0.15, W / 2 - 0.06));
+      const kloub = add(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, L - 0.9, 14), ram)); kloub.rotation.z = Math.PI / 2; kloub.position.set(0, YM, W / 2 - 0.02);
+      box(1.9, YM - Y0 - 0.2, 0.06, stit, -L / 2 + 1.5, (YM + Y0) / 2, W / 2 - 0.1);       // štítek dole vlevo
+      box(2.6, H - YM - 1.2, 0.06, stit, L / 2 - 2.0, (H + YM) / 2 - 0.15, W / 2 + 0.02);    // plech na klapce vpravo
+      box(L - 0.4, 0.5, 0.1, ram, 0, Y0 + 0.1, W / 2 - 0.12);                              // spodní lišta zepředu
+      vyska = H;
+    } else {
+      // MARS bedna: plné plechové stěny se třemi vylisovanými žebry, rohové sloupky z U profilu
+      // jdou až na zem (nohy) a nahoře končí uchem s otvorem; velká má navíc dvě ližiny a středovou nohu
+      const velka = !opts.mala, H = opts.vyskaBedny ?? (velka ? 6.2 : 6.6), YB = velka ? 1.2 : 0.9;
+      const plech = kov('#b1ada2', rez), sloup = kov('#9d9a90', Math.min(1, rez * 1.2)), uvnitr = kov('#8f8c84', Math.min(1, rez * 1.3));
+      const T0 = 0.06;
+      // dno a stěny
+      box(L - 0.4, 0.12, W - 0.4, uvnitr, 0, YB + 0.06, 0);
+      const stena = (podel) => [-1, 1].forEach((s) => {
+        const w = podel ? L - 0.6 : W - 0.6, x = podel ? 0 : s * (L / 2 - 0.3), z = podel ? s * (W / 2 - 0.3) : 0;
+        const st = box(podel ? w : T0, H - YB - 0.3, podel ? T0 : w, plech, x, (H + YB) / 2 - 0.15, z);
+        st.material = [plech, plech, plech, plech, plech, plech];
+        // horní lem a tři žebra
+        const y1 = YB + 0.25, y2 = H - 0.35;
+        [y1, y1 + (y2 - y1) / 3, y1 + 2 * (y2 - y1) / 3, y2].forEach((y, i) => {
+          const zb = add(new THREE.Mesh(new THREE.CylinderGeometry(i === 3 ? 0.11 : 0.075, i === 3 ? 0.11 : 0.075, w, 10), plech));
+          if (podel) { zb.rotation.z = Math.PI / 2; zb.position.set(0, y, z + s * 0.04); } else { zb.rotation.x = Math.PI / 2; zb.position.set(x + s * 0.04, y, 0); }
+        });
+      });
+      stena(true); stena(false);
+      // rohové sloupky (U profil) s uchem nahoře
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+        const P = 0.75, x = sx * (L / 2 - P / 2 + 0.05), z = sz * (W / 2 - P / 2 + 0.05);
+        box(P, H, 0.08, sloup, x, H / 2, z + sz * (P / 2 - 0.04)); box(0.08, H, P, sloup, x + sx * (P / 2 - 0.04), H / 2, z);
+        const ucho = box(0.75, 0.75, 0.08, sloup, x, H + 0.3, z); ucho.rotation.y = Math.atan2(sx, sz);
+        const dira = add(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.1, 18), new THREE.MeshStandardMaterial({ color: 0x1d1a17, roughness: 0.9 })));
+        dira.rotation.copy(ucho.rotation); dira.rotateX(Math.PI / 2); dira.position.set(x, H + 0.38, z);
+      });
+      if (velka) {
+        const lizina = kov('#7b5a3c', 0.9, 0.8);
+        [-1, 1].forEach((sz) => box(L - 1.4, 0.35, 0.9, lizina, 0, 0.175, sz * (W / 2 - 1.0)));
+        box(1.0, YB, 1.0, sloup, 0, YB / 2, W / 2 - 0.6); box(1.0, YB, 1.0, sloup, 0, YB / 2, -W / 2 + 0.6);
+        box(L - 0.6, 0.3, 0.25, sloup, 0, YB + 0.1, W / 2 - 0.2); box(L - 0.6, 0.3, 0.25, sloup, 0, YB + 0.1, -W / 2 + 0.2);
+      } else {
+        box(1.6, 0.7, 0.05, kov('#9a8f7c', 0.8), -L / 2 + 1.9, H - 1.25, W / 2 - 0.22); // ražený štítek
+      }
+      vyska = H + 0.7;
+    }
+    polomer = 0.5 * Math.hypot(L, W, vyska);
   } else {
     const p = paletaZVoleb(opts); obj.add(p); vyska = p.userData.vyska ?? vyska;
   }

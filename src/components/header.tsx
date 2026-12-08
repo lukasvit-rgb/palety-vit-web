@@ -11,7 +11,6 @@ const LINKS: { href: string; label: string; sub?: { href: string; label: string 
   { href: "/prodej-palet/", label: "Prodej palet", sub: TYPY.map((t) => ({ href: t.href, label: t.t })) },
   { href: "/paletove-ohradky/", label: "Ohrádky" },
   { href: "/vykup-palet/", label: "Výkup" },
-  { href: "/opravene-palety/", label: "Opravy" },
   { href: "/kdo-jsme/", label: "Kdo jsme" },
   { href: "/kontakt/", label: "Kontakt" },
 ];

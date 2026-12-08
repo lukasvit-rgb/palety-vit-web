@@ -12,9 +12,9 @@ const archivo = Archivo({ subsets: ["latin", "latin-ext"], weight: ["400", "500"
 const plex = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
 export const metadata: Metadata = {
-  title: { default: "Použité EUR palety, výkup a opravy | Palety Vít, Tišnov – Brno", template: "%s | Palety Vít" },
+  title: { default: "Prodej a výkup použitých palet | Palety Vít, Tišnov – Brno", template: "%s | Palety Vít" },
   description:
-    "Použité dřevěné palety pro firmy. Prodej, výkup, třídění a opravy s licencí EPAL a UIC. Nabídka nejpozději další pracovní den. Lomnička u Tišnova, celá ČR.",
+    "Použité dřevěné palety pro firmy. Prodej a výkup palet, třídění do tříd A a B. Opravujeme s licencí EPAL a UIC. Nabídka nejpozději další pracovní den. Lomnička u Tišnova, celá ČR.",
   robots: { index: false, follow: false },
   icons: { icon: B + "/brand/palety_logo_black.svg" },
 };

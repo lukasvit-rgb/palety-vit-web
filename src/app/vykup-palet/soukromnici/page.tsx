@@ -46,7 +46,7 @@ export default function Soukromnici() {
       <section className={`${WRAP} py-20 md:py-28`} data-anchor="palety" id="palety">
         <div className="beat max-w-3xl">
           <h2 className={H2}>Pošlete nám, co máte</h2>
-          <p className="mt-3 text-[18px] leading-relaxed text-grey">Najděte svoji paletu a naklikejte kusy. Seznam nám pošlete přes WhatsApp, klidně s fotkou, a my se ozveme s cenou. Bereme jakékoli množství, klidně jednu.</p>
+          <p className="mt-3 text-[18px] leading-relaxed text-grey">Najděte svoje palety, ohrádky nebo kovové bedny a naklikejte kusy. Seznam nám pošlete přes WhatsApp, klidně s fotkou, a my se ozveme s cenou. Bereme jakékoli množství, klidně jednu.</p>
         </div>
         <VykupKalkulacka />
       </section>

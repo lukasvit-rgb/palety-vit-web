@@ -44,7 +44,7 @@ export function PageHero({
         <div className="beat relative mx-auto max-w-[1280px] px-6 pb-16 pt-[230px] md:px-12 md:pb-28 md:pt-28">
           <p className="text-[16px] text-grey-light">{eyebrow}</p>
           <h1 data-motion="words" className="mt-5 max-w-[40rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-            {title} {mark && <span className="mark">{mark}</span>}
+            {title} {mark && <span className="mark whitespace-nowrap">{mark}</span>}
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
           {cta && (
@@ -63,7 +63,7 @@ export function PageHero({
           <div className="beat">
             <p className="text-[16px] text-grey-light">{eyebrow}</p>
             <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-              {title} {mark && <span className="mark">{mark}</span>}
+              {title} {mark && <span className="mark whitespace-nowrap">{mark}</span>}
             </h1>
             <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
             {cta && (
@@ -100,7 +100,7 @@ export function PageHero({
         <div className="beat px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
           <p className="text-[16px] text-grey-light">{eyebrow}</p>
           <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-            {title} {mark && <span className="mark">{mark}</span>}
+            {title} {mark && <span className="mark whitespace-nowrap">{mark}</span>}
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
           {cta && (

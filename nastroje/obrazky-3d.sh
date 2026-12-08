@@ -51,6 +51,11 @@ J[vykup-jednorazova-poskozena]='{"typ":"paleta","rozmer":[1200,800],"jednorazova
 J[vykup-1200x1000-poskozena]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"horni":7,"ton":"pouzita","vynechat":[2,5],"seed":6,'$K'}'
 J[vykup-cp3-poskozena]='{"typ":"paleta","rozmer":[1140,1140],"cp3":true,"jednorazova":true,"ton":"pouzita","vynechat":[3,6],"seed":14,'$K'}'
 J[vykup-ctvercova-poskozena]='{"typ":"paleta","rozmer":[1100,1100],"jednorazova":true,"horni":5,"ton":"pouzita","vynechat":[1],"seed":4,'$K'}'
+# kovové bedny do výkupu od soukromníků, podle produktových fotek (8. 12. 2026)
+J[gitterbox]='{"typ":"gitterbox","rozmer":[1240,835],"rez":0.15,"seed":3,'$K'}'
+J[gitterbox-poskozeny]='{"typ":"gitterbox","rozmer":[1240,835],"rez":0.9,"seed":7,'$K'}'
+J[mars-bedna-velka]='{"typ":"mars","rozmer":[1200,800],"rez":0.5,"seed":4,'$K'}'
+J[mars-bedna-mala]='{"typ":"mars","rozmer":[800,600],"mala":true,"rez":0.85,"seed":9,'$K'}'
 for s in ${@:-${(k)J}}; do
   # vykreslit dvakrát a porovnat: hotový obrázek vyjde pokaždé stejně, nedokreslený ne
   for pokus in 1 2 3 4; do

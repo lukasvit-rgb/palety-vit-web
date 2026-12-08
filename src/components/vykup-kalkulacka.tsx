@@ -32,6 +32,18 @@ const SKUPINY: Skupina[] = [
     { id: "ctv", n: "Celá", img: "paleta-1100x1100" },
     { id: "ctv-x", n: "Poškozená", img: "vykup-ctvercova-poskozena" },
   ] },
+  { t: "Paletová ohrádka", d: "dřevěné nástavce na paletu, bereme i poškozené", r: [
+    { id: "ohr", n: "1200 × 800", img: "paletovy-nastavec-1200x800" },
+    { id: "ohr-m", n: "800 × 600", img: "paletovy-nastavec-800x600" },
+  ] },
+  { t: "Gitterbox", d: "drátěné bedny 1240 × 835 mm", r: [
+    { id: "gb", n: "Celý", img: "gitterbox" },
+    { id: "gb-x", n: "Poškozený", h: "Rezavý, prohnutý nebo s utrženou klapkou", img: "gitterbox-poskozeny" },
+  ] },
+  { t: "MARS bedna", d: "plechové bedny, bereme i poškozené", r: [
+    { id: "mars", n: "Velká", img: "mars-bedna-velka" },
+    { id: "mars-m", n: "Malá", img: "mars-bedna-mala" },
+  ] },
 ];
 const VSE = SKUPINY.flatMap((g) => g.r.map((r) => ({ id: r.id, nazev: g.t === "EUR paleta" ? r.n : `${g.t}, ${r.n.toLowerCase()}` })));
 const kusu = (n: number) => `${n} ${n === 1 ? "kus" : n > 1 && n < 5 ? "kusy" : "kusů"}`;
@@ -53,7 +65,7 @@ export function VykupKalkulacka() {
   const celkem = radky.reduce((a, r) => a + r.ks, 0);
   const odkaz = useMemo(() => {
     if (!celkem) return `https://wa.me/${WA}`;
-    const zprava = "Dobrý den, chci prodat palety:\n" + radky.map((r) => `- ${r.ks}× ${r.nazev}`).join("\n") + `\nCelkem ${kusu(celkem)}. Prosím o cenu.`;
+    const zprava = "Dobrý den, chci prodat:\n" + radky.map((r) => `- ${r.ks}× ${r.nazev}`).join("\n") + `\nCelkem ${kusu(celkem)}. Prosím o cenu.`;
     return `https://wa.me/${WA}?text=${encodeURIComponent(zprava)}`;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(q)]);

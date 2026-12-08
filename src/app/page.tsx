@@ -13,7 +13,7 @@ import { datumCZ } from "@/content/blog";
 const CESTY = [
   { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/katalog/" } },
   { title: "Prodat palety", text: "Vykoupíme i rozbité. V okolí Lomničky přijedeme i pro menší množství.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
-  { title: "Opravit palety", text: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", href: "/opravene-palety/", predmet: { typ: "oprava", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 300 } as Predmet, label: "Do použité palety dosedá nové prkno", sub: null },
+  { title: "Paletové ohrádky", text: "Skládací ohrádky 1200 × 800 na europaletu a víka. Použité světlé i tmavé máme skladem.", href: "/paletove-ohradky/", predmet: { typ: "ohradka", rozmer: [1200, 800] as [number, number], ton: "svetla", tonOhradky: "svetla", koty: false, zpozdeni: 300 } as Predmet, label: "Paletová ohrádka nasazená na europaletě", sub: null },
 ];
 
 /* Paletový cyklus: pět zastávek s 3D obrázky ve stylu zbytku webu. Nahrazuje animaci řízenou rolováním
@@ -21,7 +21,7 @@ const CESTY = [
 const CYKLUS: Krok[] = [
   { kdy: "Výkup", t: "Vykoupíme i rozbité", d: "Palety, které vám zabírají dvůr, vykoupíme. V okolí Lomničky přijedeme i pro menší množství.", img: "krok-dvur", alt: "Stohy vykoupených palet různých druhů, 3D model", odkaz: { t: "Prodat palety", href: "/vykup-palet/" } },
   { kdy: "Třídění", t: "Roztřídíme u sebe", d: "Každou paletu projdeme ručně a zařadíme do třídy A nebo B.", img: "krok-protokol", alt: "Palety roztříděné do tří stohů: světlé, tmavé a k opravě, 3D model", odkaz: { t: "Jaké jsou třídy", href: "/katalog/eur-paleta/" } },
-  { kdy: "Oprava", t: "Opravíme s licencí", d: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", img: "opravena", alt: "Použitá EUR paleta s novým světlým prknem, 3D model", odkaz: { t: "Opravy palet", href: "/opravene-palety/" } },
+  { kdy: "Oprava", t: "Opravíme s licencí", d: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", img: "opravena", alt: "Použitá EUR paleta s novým světlým prknem, 3D model", odkaz: { t: "Licence EPAL a UIC", href: "/opravene-palety/" } },
   { kdy: "Sklad", t: "30 000 skladem", d: "Roztříděné a opravené palety čekají v Lomničce u Tišnova. Můžete si pro ně i přijet.", img: "krok-sklad", alt: "Vysoké stohy roztříděných palet ve skladu, 3D model", odkaz: { t: "Vybrat typ palety", href: "/prodej-palet/" } },
   { kdy: "Doprava", t: "Přivezeme je k vám", d: "Do kamionu naložíme 561 palet na sobě, nebo 756 v zámku. Nabídku pošleme nejpozději další pracovní den.", img: "krok-odvoz", alt: "Sloupce palet připravené k nakládce, 3D model", odkaz: { t: "Poptat palety", href: "/kontakt/" } },
 ];
@@ -56,7 +56,7 @@ export default function Home() {
               Co řekneme, <span className="mark">platí.</span>
             </h1>
             <p className="mt-7 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">
-              Palety vám přivezeme, vykoupíme i opravíme. Nabídku pošleme nejpozději další pracovní den a dovezeme je tak, jak jsme se domluvili.
+              Palety vám přivezeme a vykoupíme. Bereme i poškozené, opravíme je sami s licencí EPAL a UIC. Nabídku pošleme nejpozději další pracovní den a palety dovezeme tak, jak jsme se domluvili.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/kontakt/" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</Link>
@@ -168,7 +168,7 @@ export default function Home() {
         <div className="beat px-6 py-16 md:px-12 md:py-20">
           <h2 className="text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.015em]">Poškozené palety nevyhazujte</h2>
           <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">
-            Vykoupíme je, nebo je opravíme. Opravujeme podle pravidel EPAL a UIC a značíme tak, jak mají být. Kvalitu každý měsíc kontroluje nezávislý inspektor.
+            Vykoupíme je i s prasklým prknem nebo ulomeným špalíkem. Opravíme je sami, s licencí EPAL a UIC, a kvalitu nám každý měsíc kontroluje nezávislý inspektor.
           </p>
           <div className="mt-6 flex flex-wrap gap-2 font-mono text-[13px]">
             {["EPAL CZ-326", "EUR / UIC", "ISPM 15 · CZ-0753 HT"].map((l) => (
@@ -177,6 +177,7 @@ export default function Home() {
           </div>
           <div className="mt-8">
             <Link href="/vykup-palet/" className="inline-block rounded-[3px] bg-ink px-6 py-4 font-semibold text-white transition-colors hover:bg-ink-2">Prodat palety</Link>
+            <Link href="/opravene-palety/" className="ml-6 inline-block text-[16px] font-medium underline underline-offset-4">Licence EPAL a UIC</Link>
           </div>
         </div>
       </section>
