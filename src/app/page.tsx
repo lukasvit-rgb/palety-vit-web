@@ -6,6 +6,8 @@ import { HeroVideo } from "@/components/hero-video";
 import { Predmet3D, type Predmet } from "@/components/predmet-3d";
 import { Kroky, type Krok } from "@/components/kroky";
 import { ZProvozu } from "@/components/z-provozu";
+import { aktualityVerejne } from "@/content/aktuality";
+import { datumCZ } from "@/content/blog";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
@@ -212,7 +214,7 @@ export default function Home() {
       </section>
 
       {/* Z PROVOZU – krátká videa a odkazy na sítě */}
-      <ZProvozu />
+      <ZProvozu novinky={aktualityVerejne().slice(0, 3).map((a) => ({ id: a.id, datum: datumCZ(a.datum), nadpis: a.nadpis, text: a.text }))} />
 
       {/* VÝZVA – černý rám */}
       <section className="bg-ink text-white" data-anchor="vyzva">

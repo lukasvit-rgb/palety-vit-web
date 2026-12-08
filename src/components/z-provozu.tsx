@@ -1,12 +1,16 @@
 "use client";
 import { useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { B } from "@/lib/base";
+import Link from "next/link";
 import { VIDEA, SITE } from "@/content/videa";
 
 /* Krátká videa z provozu. Leží přímo na webu (žádné okno ze sítí, žádné cookies), stahují se až po kliknutí.
    Jsou bez zvuku a hraje vždy jen jedno. */
-export function ZProvozu() {
+/* novinky: poslední aktuality, které úvodní stránka vybere na serveru (ukázky se tak do skriptů webu nedostanou). */
+export type Novinka = { id: string; datum: string; nadpis: string; text: string };
+
+export function ZProvozu({ novinky = [] }: { novinky?: Novinka[] }) {
   const [hraje, setHraje] = useState<string | null>(null);
   return (
     <section className="bg-sand" data-anchor="z-provozu">
@@ -61,6 +65,27 @@ export function ZProvozu() {
             </li>
           ))}
         </ul>
+        {novinky.length > 0 && (
+          <div className="mt-16 border-t border-ink pt-6" data-anchor="aktuality">
+            <div className="flex items-baseline justify-between gap-6">
+              <h3 className="text-[22px] font-semibold tracking-[-0.01em]">Aktuality</h3>
+              <Link href="/aktuality/" className="inline-flex shrink-0 items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">
+                Všechny aktuality <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
+              </Link>
+            </div>
+            <ul className="mt-6 grid gap-x-8 gap-y-8 md:grid-cols-3">
+              {novinky.map((n) => (
+                <li key={n.id}>
+                  <Link href={`/aktuality/#${n.id}`} className="group block">
+                    <span className="block font-mono text-[13px] text-grey">{n.datum}</span>
+                    <span className="mt-1.5 block text-[18px] font-semibold leading-snug underline-offset-4 group-hover:underline">{n.nadpis}</span>
+                    <span className="mt-1.5 block text-[16px] leading-relaxed text-grey">{n.text}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

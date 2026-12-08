@@ -1,49 +1,62 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { B } from "@/lib/base";
 import { SITE } from "@/content/videa";
+import { IkonaSite } from "./ikony-siti";
+
+/* Patička: kontakt velkým písmem, menu ve třech pojmenovaných sloupcích, sítě jako tlačítka.
+   Všechno v plné bílé, ať se na černé neztrácí (připomínka Lukáše 8. 12. 2026). */
+
+const MENU: { t: string; odkazy: [string, string][] }[] = [
+  { t: "Palety", odkazy: [["Prodej palet", "/prodej-palet/"], ["EUR palety", "/katalog/eur-paleta/"], ["Atypické palety", "/atypicke-palety/"], ["Paletové ohrádky", "/paletove-ohradky/"]] },
+  { t: "Služby", odkazy: [["Výkup palet", "/vykup-palet/"], ["Výkup od soukromníků", "/vykup-palet/soukromnici/"], ["Opravy palet", "/opravene-palety/"]] },
+  { t: "Firma", odkazy: [["Kdo jsme", "/kdo-jsme/"], ["Aktuality", "/aktuality/"], ["Blog", "/blog/"], ["Kontakt", "/kontakt/"]] },
+];
+
+const NADPIS = "text-[14px] text-grey-light";
+const ODKAZ = "underline-offset-4 hover:underline";
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-white" data-anchor="patička">
-      <div className="mx-auto max-w-[1280px] px-6 py-16 md:px-12">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
+    <footer className="border-t border-line-dark bg-ink text-white" data-anchor="patička">
+      <div className="mx-auto max-w-[1280px] px-6 pb-10 pt-16 md:px-12 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-x-8">
+          <div className="col-span-2 lg:col-span-1">
             <img src={B + "/brand/palety_logo_white.svg"} alt="Palety Vít" width={96} height={36} className="h-9 w-auto" />
-            <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-grey-light">
-              Licencovaný opravce EUR palet EPAL a UIC. Prodej, výkup, třídění a opravy dřevěných palet.
+            <a href="tel:+420730154501" className={`tabular mt-8 block text-[28px] font-semibold leading-tight tracking-[-0.01em] ${ODKAZ}`}>+420 730 154 501</a>
+            <a href="mailto:info@paletyvit.cz" className={`mt-2 block text-[18px] ${ODKAZ}`}>info@paletyvit.cz</a>
+            <p className="mt-4 text-[16px] leading-relaxed text-[#d8d1c6]">
+              Pondělí až pátek 7:00–15:30<br />
+              Lomnička 187, 666 01 Tišnov
             </p>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] text-[#e3ddd3]" aria-label="Sociální sítě">
-              {SITE.map((s) => (
-                <li key={s.t}>
-                  <a href={s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-white">
-                    {s.t} <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
-          <div className="text-[16px] leading-8 text-[#e3ddd3]">
-            <a href="tel:+420730154501" className="block hover:text-white">+420 730 154 501</a>
-            <a href="mailto:info@paletyvit.cz" className="block hover:text-white">info@paletyvit.cz</a>
-            <span className="block text-grey-light">Po–Pá 7:00–15:30</span>
-          </div>
-          <div className="text-[16px] leading-8 text-[#e3ddd3]">
-            <Link href="/prodej-palet/" className="block hover:text-white">Prodej palet</Link>
-            <Link href="/katalog/eur-paleta/" className="block hover:text-white">EUR palety</Link>
-            <Link href="/paletove-ohradky/" className="block hover:text-white">Paletové ohrádky</Link>
-            <Link href="/atypicke-palety/" className="block hover:text-white">Atypické palety</Link>
-            <Link href="/vykup-palet/" className="block hover:text-white">Výkup palet</Link>
-            <Link href="/opravene-palety/" className="block hover:text-white">Opravy palet</Link>
-            <Link href="/vykup-palet/soukromnici/" className="block hover:text-white">Výkup od soukromníků</Link>
-            <Link href="/kdo-jsme/" className="block hover:text-white">Kdo jsme</Link>
-            <Link href="/kontakt/" className="block hover:text-white">Kontakt</Link>
-            <Link href="/blog/" className="block hover:text-white">Blog</Link>
-          </div>
+          {MENU.map((s) => (
+            <nav key={s.t} aria-label={s.t}>
+              <h2 className={NADPIS}>{s.t}</h2>
+              <ul className="mt-4 grid gap-3 text-[17px] font-medium">
+                {s.odkazy.map(([t, href]) => (
+                  <li key={href}><Link href={href} className={ODKAZ}>{t}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-        <div className="mt-14 flex flex-col gap-2 border-t border-line-dark pt-6 text-[13px] text-[#8f877b] md:flex-row md:justify-between">
-          <span>Palety Vít s.r.o. · Lomnička 187, 666 01 Tišnov · IČO 17811422 · <Link href="/ochrana-osobnich-udaju/" className="underline underline-offset-4 hover:text-white">Ochrana osobních údajů</Link></span>
-          <details className="md:max-w-[60%] md:text-right">
+
+        <div className="mt-14 flex flex-col gap-4 border-t border-line-dark pt-8 md:flex-row md:items-center md:justify-between">
+          <h2 className="text-[18px] font-semibold">Sledujte, co se u nás děje</h2>
+          <ul className="flex flex-wrap gap-3" aria-label="Sociální sítě">
+            {SITE.map((s) => (
+              <li key={s.t}>
+                <a href={s.href} target="_blank" rel="noopener" className="inline-flex h-12 items-center gap-2.5 rounded-[3px] border border-white/60 px-4 text-[16px] font-semibold transition-colors hover:border-white hover:bg-white hover:text-ink">
+                  <IkonaSite sit={s.t} /> {s.t}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 text-[13px] text-grey-light md:flex-row md:justify-between">
+          <span>Palety Vít s.r.o. · IČO 17811422 · Licencovaný opravce EUR palet EPAL a UIC · <Link href="/ochrana-osobnich-udaju/" className="underline underline-offset-4 hover:text-white">Ochrana osobních údajů</Link></span>
+          <details className="md:max-w-[50%] md:text-right">
             <summary className="cursor-pointer list-none hover:text-white">Autoři textur</summary>
             <p className="mt-2 leading-relaxed">Textury 3D palety: Oliver Eltinger, Wikimedia Commons, CC BY-SA 4.0. Bankovka: Wikimedia Commons, public domain. Obloha a povrchy: Poly Haven, CC0.</p>
           </details>

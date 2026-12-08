@@ -41,6 +41,9 @@ export default function Blog() {
             ))}
           </div>
         )}
+        <p className="mt-10 text-[18px] text-grey">
+          Krátké zprávy z provozu najdete v <Link href="/aktuality/" className="font-medium text-ink underline underline-offset-4">aktualitách</Link>.
+        </p>
       </section>
 
       <CtaBand title="Potřebujete palety?" text="Napište počet a místo. Nabídku pošleme nejpozději další pracovní den." />
