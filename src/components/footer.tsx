@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { B } from "@/lib/base";
+import { SITE } from "@/content/videa";
 
 export function Footer() {
   return (
@@ -11,6 +13,15 @@ export function Footer() {
             <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-grey-light">
               Licencovaný opravce EUR palet EPAL a UIC. Prodej, výkup, třídění a opravy dřevěných palet.
             </p>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] text-[#e3ddd3]" aria-label="Sociální sítě">
+              {SITE.map((s) => (
+                <li key={s.t}>
+                  <a href={s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-white">
+                    {s.t} <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="text-[16px] leading-8 text-[#e3ddd3]">
             <a href="tel:+420730154501" className="block hover:text-white">+420 730 154 501</a>
@@ -33,8 +44,8 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-2 border-t border-line-dark pt-6 text-[13px] text-[#8f877b] md:flex-row md:justify-between">
           <span>Palety Vít s.r.o. · Lomnička 187, 666 01 Tišnov · IČO 17811422 · <Link href="/ochrana-osobnich-udaju/" className="underline underline-offset-4 hover:text-white">Ochrana osobních údajů</Link></span>
           <details className="md:max-w-[60%] md:text-right">
-            <summary className="cursor-pointer list-none hover:text-white">Autoři 3D modelů a textur</summary>
-            <p className="mt-2 leading-relaxed">Textury 3D palety: Oliver Eltinger, Wikimedia Commons, CC BY-SA 4.0. 3D modely: Forklift (tasraven), MAN TGX 2010 V8 (DevPoly3D), 2000 Skoda Octavia (tonielpro520), Trailer Kzap 8140 (Denis Petrushin), Nathan Animated 003 (Renderpeople), Construction Worker in Orange Safety Vest (restore50), simple one family house by Kris Szozda (model3dpl), Industrial Warehouse (VertexForge), Sketchfab, CC BY 4.0. Obce a PSČ: GeoNames, CC BY 4.0. Bankovka: Wikimedia Commons, public domain. Obloha a povrchy: Poly Haven, CC0.</p>
+            <summary className="cursor-pointer list-none hover:text-white">Autoři textur</summary>
+            <p className="mt-2 leading-relaxed">Textury 3D palety: Oliver Eltinger, Wikimedia Commons, CC BY-SA 4.0. Bankovka: Wikimedia Commons, public domain. Obloha a povrchy: Poly Haven, CC0.</p>
           </details>
         </div>
       </div>

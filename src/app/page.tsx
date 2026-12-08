@@ -5,6 +5,7 @@ import { B } from "@/lib/base";
 import { HeroVideo } from "@/components/hero-video";
 import { Predmet3D, type Predmet } from "@/components/predmet-3d";
 import { Kroky, type Krok } from "@/components/kroky";
+import { ZProvozu } from "@/components/z-provozu";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
@@ -209,6 +210,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Z PROVOZU – krátká videa a odkazy na sítě */}
+      <ZProvozu />
 
       {/* VÝZVA – černý rám */}
       <section className="bg-ink text-white" data-anchor="vyzva">
