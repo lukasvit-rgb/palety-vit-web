@@ -229,8 +229,8 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
         <Krok n={++n} t="Kam poslat nabídku?" hotovo={kontakt.jmeno.trim().length > 1 && /\S+@\S+\.\S+/.test(kontakt.email)} />
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-[16px]">Jméno<input className={field} name="jmeno" required autoComplete="name" value={kontakt.jmeno} onChange={(e) => setKontakt((k) => ({ ...k, jmeno: e.target.value }))} /></label>
-          <label className="grid gap-1.5 text-[16px]">E-mail<input className={field} name="email" type="email" required autoComplete="email" value={kontakt.email} onChange={(e) => setKontakt((k) => ({ ...k, email: e.target.value }))} /></label>
-          <label className="grid gap-1.5 text-[16px]"><span>Telefon <span className="text-grey">(nepovinné)</span></span><input className={field} name="telefon" type="tel" autoComplete="tel" /></label>
+          <label className="grid gap-1.5 text-[16px]">E-mail<input className={field} name="email" type="email" required autoComplete="email" autoCapitalize="none" spellCheck={false} value={kontakt.email} onChange={(e) => setKontakt((k) => ({ ...k, email: e.target.value }))} /></label>
+          <label className="grid gap-1.5 text-[16px]"><span>Telefon <span className="text-grey">(nepovinné)</span></span><input className={field} name="telefon" type="tel" inputMode="tel" autoComplete="tel" /></label>
           <label className="grid gap-1.5 text-[16px]"><span>Firma <span className="text-grey">(nepovinné)</span></span><input className={field} name="firma" autoComplete="organization" /></label>
         </div>
 
