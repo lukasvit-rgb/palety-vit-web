@@ -1,8 +1,8 @@
 #!/bin/zsh
 # vyrobí obrázky karet katalogu: vse.sh [slug…]
 cd /private/tmp/claude-501/s/376025765038/scratchpad
-# sestavení webu maže složku out, pomocnou stránku a aktuální 3D kód tam vždy vrátit
-cp _r.html ~/PaletyVit-weby/palety-vit-web/out/_r.html; cp ~/PaletyVit-weby/palety-vit-web/public/3d/predmet3d.js ~/PaletyVit-weby/palety-vit-web/out/3d/
+# vykresluje se z vlastní složky web/ (odkazy na public/tex a public/3d), nezávisle na sestavení webu; server na portu 4318
+curl -s -o /dev/null http://localhost:4318/_r.html || { (cd web && nohup python3 -m http.server 4318 >/dev/null 2>&1 &); sleep 1; }
 D=~/PaletyVit-weby/palety-vit-web/public/foto/3d; mkdir -p kat/r
 K='"koty":false,"fit":true,"zoom":0.85'
 typeset -A J S
@@ -34,6 +34,22 @@ J[paleta-1200x800-silna]='{"typ":"paleta","rozmer":[1200,800],"jednorazova":true
 J[paleta-1200x1000-cp1]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"cp":true,"ton":"svetla","seed":14,'$K'}'
 J[paleta-1200x1000-ramova]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"ram":true,"horni":7,"ton":"pouzita","seed":6,'$K'}'
 J[paleta-1200x1000-klasicka]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"horni":7,"ton":"pouzita",'$K'}'
+# kroky výkupu a oprav, poškozené palety do kalkulačky výkupu (scéna „stohy“)
+Z='"koty":false,"fit":true'
+J[krok-dvur]='{"typ":"stohy","rozmer":[1200,800],"seed":31,"zoom":0.85,"stohy":[{"x":-7.5,"z":-3,"n":6,"ton":"mix","rot":0.06},{"x":6,"z":-4.5,"n":4,"ton":"tmava","rot":-0.1,"vynechat":2},{"x":-5.5,"z":7,"n":2,"ton":"pouzita","rot":0.4,"vynechat":[1,3]},{"x":8.5,"z":6,"n":3,"ton":"mix","rot":-0.25,"jednorazova":true,"epal":false}],'$Z'}'
+J[krok-nabidka]='{"typ":"stohy","rozmer":[1200,800],"seed":7,"zoom":0.72,"stohy":[{"x":-11.8,"z":-8.5,"ton":"svetla"},{"x":0,"z":0,"ton":"tmava","vynechat":3},{"x":11.8,"z":8.5,"ton":"pouzita","jednorazova":true,"epal":false}],'$Z'}'
+J[krok-odvoz]='{"typ":"stohy","rozmer":[1200,800],"seed":12,"zoom":0.85,"stohy":[{"x":-12.7,"z":0,"n":8,"ton":"mix","rovne":true},{"x":0,"z":0,"n":8,"ton":"mix","rovne":true},{"x":12.7,"z":0,"n":8,"ton":"mix","rovne":true}],'$Z'}'
+J[krok-protokol]='{"typ":"stohy","rozmer":[1200,800],"seed":18,"zoom":0.85,"stohy":[{"x":-13,"z":0,"n":6,"ton":"svetla","rovne":true},{"x":0,"z":0,"n":5,"ton":"tmava","rovne":true,"jine":[[1,"pouzita"],[3,"pouzita"],[0,"pouzita"]]},{"x":13,"z":0,"n":3,"ton":"tmava","rovne":true,"poskozene":[3,[1,4],2]}],'$Z'}'
+J[krok-za-garazi]='{"typ":"stohy","rozmer":[1200,800],"seed":41,"zoom":0.8,"stohy":[{"x":-3.5,"z":-1.5,"n":3,"ton":"mix","rot":0.1,"vynechat":1},{"x":8,"z":4.5,"n":1,"ton":"tmava","rot":-0.5,"vynechat":[0,3]}],'$Z'}'
+J[krok-nalozeno]='{"typ":"stohy","rozmer":[1200,800],"seed":23,"zoom":1.0,"stohy":[{"x":0,"z":0,"n":6,"ton":"mix","rot":0.02}],'$Z'}'
+J[krok-prebrano]='{"typ":"stohy","rozmer":[1200,800],"seed":27,"zoom":0.85,"stohy":[{"x":-13,"z":0,"n":3,"ton":"svetla","rovne":true},{"x":0,"z":0,"n":2,"ton":"tmava","rovne":true},{"x":13,"z":0,"n":1,"ton":"tmava","vynechat":[1,3]}],'$Z'}'
+J[oprava-poskozene]='{"typ":"stohy","rozmer":[1200,800],"seed":33,"zoom":0.86,"stohy":[{"x":-6.5,"z":-1,"n":3,"ton":"tmava","poskozene":[2,[1,4],3]},{"x":7,"z":2.5,"n":2,"ton":"pouzita","rot":-0.15,"poskozene":[0,[3]]}],'$Z'}'
+J[oprava-hotove]='{"typ":"stohy","rozmer":[1200,800],"seed":36,"zoom":1.0,"stohy":[{"x":0,"z":0,"n":5,"ton":"tmava","rovne":true,"jine":[[1,"svetla"],[3,"svetla"],[0,"svetla"],[4,"svetla"],[2,"svetla"]]}],'$Z'}'
+J[vykup-eur-poskozena]='{"typ":"paleta","rozmer":[1200,800],"ton":"tmava","vynechat":[3],"seed":8,'$K'}'
+J[vykup-jednorazova-poskozena]='{"typ":"paleta","rozmer":[1200,800],"jednorazova":true,"ton":"pouzita","vynechat":[3],"seed":9,'$K'}'
+J[vykup-1200x1000-poskozena]='{"typ":"paleta","rozmer":[1200,1000],"jednorazova":true,"horni":7,"ton":"pouzita","vynechat":[2,5],"seed":6,'$K'}'
+J[vykup-cp3-poskozena]='{"typ":"paleta","rozmer":[1140,1140],"ram":true,"jednorazova":true,"horni":9,"ton":"pouzita","vynechat":[3,6],"seed":14,'$K'}'
+J[vykup-ctvercova-poskozena]='{"typ":"paleta","rozmer":[1100,1100],"jednorazova":true,"horni":5,"ton":"pouzita","vynechat":[1],"seed":4,'$K'}'
 for s in ${@:-${(k)J}}; do
   # vykreslit dvakrát a porovnat: hotový obrázek vyjde pokaždé stejně, nedokreslený ne
   for pokus in 1 2 3 4; do

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
+import { Kroky, type Krok } from "@/components/kroky";
 import { B } from "@/lib/base";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -15,6 +16,13 @@ const LIC = [
   ["ISPM 15", "CZ-0753 HT", "Ošetření a značení dřevěných obalů"],
 ];
 
+/* Postup opravy palet zákazníka: svoz, oprava, vrácení (AI mozek: opravy palet). Dobu opravy neuvádět, není ověřená. */
+const KROKY: Krok[] = [
+  { kdy: "začínáte vy", t: "Počet a fotky", d: "Napíšete, kolik palet máte a co je na nich poškozené. Nabídku pošleme nejpozději další pracovní den.", img: "oprava-poskozene", alt: "Poškozené EUR palety, kterým chybí prkna, 3D model" },
+  { kdy: "s licencí EPAL a UIC", t: "Svezeme a opravíme", d: "Vyměníme zlomená prkna a poškozené špalíky. Palety, které už dobře nedrží, zpevníme hřebíky.", img: "opravena", alt: "Použitá EUR paleta s novým světlým prknem, 3D model" },
+  { kdy: "po opravě", t: "Vrátíme vám je", d: "Opravené palety dostanete zpět. Cenu připravíme předem podle počtu, poškození a dopravy.", img: "oprava-hotove", alt: "Stoh opravených EUR palet s vyměněnými prkny, 3D model" },
+];
+
 export default function Opravy() {
   return (
     <>
@@ -24,9 +32,10 @@ export default function Opravy() {
         mark="EPAL i UIC"
         text="Jsme licencovaný opravce EUR palet v obou systémech. V seznamu opravců EPAL nás najdete pod číslem CZ-326. Kvalitu oprav každý měsíc kontroluje nezávislý inspektor."
         cta={{ label: "Poptat opravu palet", href: "#poptavka" }}
-        img={B + "/brand/paleta-vykres.svg"}
-        alt="Technický výkres palety EUR s rozměry 1200 × 800 × 144 mm"
+        img=""
+        alt="Do použité EUR palety dosedá nové světlé prkno"
         variant="drawing"
+        sketch={{ rozmer: [1200, 800], kind: "paleta", popisek: "Zlomené prkno nahradíme novým", predmet: { typ: "oprava", rozmer: [1200, 800], epal: true, koty: false, zoom: 0.92 } }}
       />
 
       <section className={`${WRAP} grid gap-12 py-20 md:grid-cols-2 md:py-28`} data-anchor="co-opravujeme">
@@ -45,7 +54,16 @@ export default function Opravy() {
         </div>
       </section>
 
-      <section className="bg-sand" data-anchor="licence">
+      <section className="bg-sand" data-anchor="jak" id="jak">
+        <div className={`${WRAP} py-20 md:py-28`}>
+          <h2 className={`beat ${H2}`}>Jak oprava probíhá</h2>
+          <div className="mt-10">
+            <Kroky kroky={KROKY} />
+          </div>
+        </div>
+      </section>
+
+      <section data-anchor="licence">
         <div className={`${WRAP} py-20 md:py-24`}>
           <h2 className={`beat ${H2}`}>Licence a kontrola</h2>
           <div className="mt-8 border-t border-ink">
@@ -61,7 +79,8 @@ export default function Opravy() {
         </div>
       </section>
 
-      <section className={`${WRAP} py-20 md:py-28`} data-anchor="dve-moznosti">
+      <section className="border-t border-black/10" data-anchor="dve-moznosti">
+        <div className={`${WRAP} py-20 md:py-28`}>
         <h2 className={`beat ${H2}`}>Dvě možnosti</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           <div className="rounded-[8px] border border-black/10 p-7">
@@ -72,6 +91,7 @@ export default function Opravy() {
             <h3 className="text-[22px] font-semibold">Vykoupíme poškozené a dodáme roztříděné</h3>
             <p className="mt-2 text-[16px] leading-relaxed text-grey">Často to vyjde výhodněji. Spočítáme vám obě varianty.</p>
           </div>
+        </div>
         </div>
       </section>
 

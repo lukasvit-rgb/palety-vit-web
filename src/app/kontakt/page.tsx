@@ -4,7 +4,7 @@ import { PoptavkaForm } from "@/components/poptavka-form";
 
 export const metadata: Metadata = {
   title: "Kontakt",
-  description: "Zavolejte nebo napište. Pondělí až pátek 7:00–15:00. Lomnička 187, 666 01 Tišnov.",
+  description: "Zavolejte nebo napište. Pondělí až pátek 7:00–15:30. Lomnička 187, 666 01 Tišnov.",
 };
 
 
@@ -28,7 +28,7 @@ export default function Kontakt() {
             </a>
             <div className="border-t border-line-dark pt-4">
               <div className="text-[14px] text-grey-light">Otevřeno</div>
-              <div className="mt-1 text-[22px] font-semibold">Po–Pá 7:00–15:00</div>
+              <div className="mt-1 text-[22px] font-semibold">Po–Pá 7:00–15:30</div>
             </div>
           </div>
           <p className="mt-6 text-[16px] text-grey-light">Výkup od soukromníků: Ondřej, <a className="underline underline-offset-4" href="tel:+420777501656">+420 777 501 656</a></p>

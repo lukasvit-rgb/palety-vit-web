@@ -33,7 +33,7 @@ export function mount(canvas, svg, opts = {}) {
   const key = new THREE.DirectionalLight(0xfff6ea, 2.1);
   key.position.set(-9, 16, 11); key.castShadow = true;
   key.shadow.mapSize.set(SCENA && !opts.fit ? 1024 : 2048, SCENA && !opts.fit ? 1024 : 2048);
-  const SS = typ === 'tridy' ? 26 : 12; // rozsah stínu
+  const SS = typ === 'tridy' || typ === 'stohy' ? 30 : 12; // rozsah stínu
   Object.assign(key.shadow.camera, { left: -SS, right: SS, top: SS, bottom: -SS, near: 1, far: 80 });
   key.shadow.bias = -0.0004; key.shadow.radius = 4;
   scene.add(key);
@@ -221,7 +221,7 @@ export function mount(canvas, svg, opts = {}) {
       const z = zc + w / 2; zc += w + mezera;
       const okraj = i === 0 || i === nTop - 1;
       g.userData.horni.push({ z, w, okraj, src: i % 2 ? T.b : T.a });
-      if (i === o.vynechat) return;
+      if (i === o.vynechat || (Array.isArray(o.vynechat) && o.vynechat.includes(i))) return;
       // jine: [index, ton] = jedno vyměněné prkno v jiném odstínu (u třídy B bývá světlejší)
       if (o.jine && o.jine[0] === i) tonPrken = o.jine[1];
       board(PL, w, hT, true, i % 2 ? T.b : T.a, new THREE.Vector3(0, yT, z), okraj ? [[-1, sg(z)], [1, sg(z)]] : []);
@@ -279,6 +279,27 @@ export function mount(canvas, svg, opts = {}) {
       p.position.set(k * krok[0], 0, k * krok[1]); p.rotation.y = [0.02, -0.03, 0.025][i % 3]; obj.add(p);
     });
     polomer = 0.5 * Math.hypot(L + (tony.length - 1) * krok[0], W + (tony.length - 1) * krok[1]) * 0.69;
+  } else if (typ === 'stohy') {
+    // několik stohů vedle sebe (dvůr, náklad, roztříděné palety): stohy = [{ x, z, n, ton, tony, rot, vynechat, rovne, … volby palety }]
+    // vynechat = chybějící prkna horní palety stohu (číslo nebo pole); poskozene = chybějící prkna po paletách odspodu;
+    // jine = [index, ton] vyměněné prkno, nebo pole takových dvojic po paletách (opravené palety)
+    let top = 0; const B = [Infinity, -Infinity, Infinity, -Infinity]; // rozsah scény v x a z
+    (opts.stohy || []).forEach((s) => {
+      const n = s.n ?? 1, PL = s.L ?? L, PW = s.W ?? W; let y = 0;
+      for (let i = 0; i < n; i++) {
+        const posl = i === n - 1;
+        const jine = Array.isArray(s.jine?.[0]) ? s.jine[i % s.jine.length] : s.jine;
+        const p = paleta({ ...opts, ...s, jine, ton: s.tony?.[i % s.tony.length] ?? s.ton ?? opts.ton, vynechat: s.poskozene ? s.poskozene[i % s.poskozene.length] : posl ? s.vynechat : undefined });
+        const k = s.rovne ? 0.35 : 1;
+        p.position.set(s.x + (rnd() - 0.5) * 0.14 * k, y, s.z + (rnd() - 0.5) * 0.1 * k); p.rotation.y = (s.rot ?? 0) + (rnd() - 0.5) * 0.05 * k;
+        obj.add(p); y += p.userData.vyska ?? VYSKA_PALETY;
+      }
+      top = Math.max(top, y);
+      B[0] = Math.min(B[0], s.x - PL / 2); B[1] = Math.max(B[1], s.x + PL / 2); B[2] = Math.min(B[2], s.z - PW / 2); B[3] = Math.max(B[3], s.z + PW / 2);
+    });
+    // scéna se vystředí, ať je kolem ní ze všech stran stejně místa
+    obj.position.set(-(B[0] + B[1]) / 2, 0, -(B[2] + B[3]) / 2);
+    vyska = top; polomer = 0.5 * Math.hypot(B[1] - B[0], B[3] - B[2], top);
   } else if (typ === 'viko') {
     // paletové víko 1200 × 800 podle fotky: 6 prken 100 × 18 mm na délku, zespodu 3 lišty na šířku; stoh vík
     const n = opts.kusu ?? 5, HL = 0.22, HD = 0.18, VV = HL + HD;

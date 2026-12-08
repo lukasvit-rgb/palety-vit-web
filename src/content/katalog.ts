@@ -53,7 +53,7 @@ const FAQ_CENA: [string, string] = [
 ];
 const FAQ_DOPRAVA: [string, string] = [
   "Jak se palety dovezou?",
-  "Vozíme kamionem po celé ČR, nejvýhodněji plný kamion. Menší množství si můžete vyzvednout v Lomničce u Tišnova, Po–Pá 7:00–15:00.",
+  "Vozíme kamionem po celé ČR, nejvýhodněji plný kamion. Menší množství si můžete vyzvednout v Lomničce u Tišnova, Po–Pá 7:00–15:30.",
 ];
 
 const FAQ_AB: [string, string] = ["Jaký je rozdíl mezi třídou A a B?", "Áčko je světlejší a méně použité, béčko tmavší. Obě unesou stejně a obě se dají dál měnit."];

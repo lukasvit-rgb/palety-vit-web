@@ -9,7 +9,7 @@ import { ObehPalety } from "@/components/obeh-palety";
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
   { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/katalog/" } },
-  { title: "Prodat palety", text: "Vykoupíme i rozbité. Do 40 km si pro ně přijedeme už od 100 kusů.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
+  { title: "Prodat palety", text: "Vykoupíme i rozbité. V okolí Lomničky přijedeme i pro menší množství.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
   { title: "Opravit palety", text: "Prasklé prkno nebo špalík vyměníme. EUR palety opravujeme s licencí EPAL i UIC.", href: "/opravene-palety/", predmet: { typ: "oprava", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 300 } as Predmet, label: "Do použité palety dosedá nové prkno", sub: null },
 ];
 
@@ -22,7 +22,7 @@ const STEPS = [
 const FAQ = [
   { q: "Máte palety skladem hned?", a: "Ano. Můžete si pro ně i přijet: po domluvě vás naložíme do 30 minut." },
   { q: "Kolik palet se vejde do kamionu?", a: "EUR palet na sobě 561, v zámku až 756. Na sobě je chce většina firem kvůli automatickým zakladačům." },
-  { q: "Odvezete mi 200 poškozených palet?", a: "Do zhruba 40 km od Lomničky si přijedeme už pro 100 kusů. Dál jezdíme pro plný kamion." },
+  { q: "Odvezete mi 200 poškozených palet?", a: "V okolí Lomničky přijedeme i pro menší množství, dál jezdíme pro plný kamion. Pošlete fotky a místo, nabídku máte nejpozději další pracovní den." },
   { q: "Proč na webu nejsou ceny?", a: "Cena záleží na druhu, stavu, množství a dopravě. Napište nám a nabídku pošleme nejpozději další pracovní den." },
   { q: "Vykupujete i plastové palety?", a: "Ne. Věnujeme se jen dřevěným paletám." },
 ];

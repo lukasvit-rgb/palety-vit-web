@@ -1,25 +1,81 @@
-import fs from "node:fs";
-import path from "node:path";
+import Link from "next/link";
 import type { Metadata } from "next";
-import { LegacyScripts } from "@/components/legacy-scripts";
-import { B } from "@/lib/base";
+import { PageHero, H2, WRAP } from "@/components/blocks";
+import { Kroky, Otazky, type Krok } from "@/components/kroky";
+import { VykupKalkulacka } from "@/components/vykup-kalkulacka";
+
+/* Výkupna pro každého ve stejných blocích jako zbytek webu (přestavba 8. 12. 2026, dřív vložená stránka s animací).
+   Fakta z Product DNA výkupu: jakékoli množství, bez ohlášení, Po–Pá 7:00–15:30, platba hotově po vytřídění,
+   k soukromníkům pro palety nejezdíme. Kontakt pro soukromníky: Ondřej Vít, WhatsApp i telefon 777 501 656. */
 
 export const metadata: Metadata = {
   title: "Výkup palet pro soukromníky",
-  description: "Máte pár palet? Přivezte je do Lomničky u Tišnova, před vámi je přebereme a zaplatíme hotově. Pondělí až pátek 7:00–15:00.",
+  description: "Máte pár palet? Přivezte je do Lomničky u Tišnova, před vámi je přebereme a zaplatíme hotově. Pondělí až pátek 7:00–15:30, bez ohlášení.",
 };
 
-const html = fs.readFileSync(path.join(process.cwd(), "src/content/vykup-soukromnici.html"), "utf8")
-  .replace(/(["'(])\/(vykup\/|vykup-palet\/|dekujeme\/)/g, `$1${B}/$2`)
-  .replace(/href="\/"/g, `href="${B}/"`);
-const SCRIPTS = [{ src: B + "/vykup/js/qrcode.js" }, { src: B + "/vykup/js/calc.js" }, { src: B + "/vykup/js/site.js" }, { src: B + "/vykup/js/home3d.js", module: true, when: "#pribeh" }];
+const KROKY: Krok[] = [
+  { kdy: "kdykoli", t: "Naklikáte, co máte", d: "Seznam pošlete přes WhatsApp, klidně s fotkou. Cenu vám řekneme předem.", img: "krok-za-garazi", alt: "Několik použitých palet, jedné chybí prkna, 3D model" },
+  { kdy: "Po–Pá 7:00–15:30", t: "Přivezete je do Lomničky", d: "Jakékoli množství, klidně jednu paletu. Ohlašovat se nemusíte, palety vám složí náš vozíčkář.", img: "krok-nalozeno", alt: "Stoh šesti použitých palet, 3D model" },
+  { kdy: "hned na místě", t: "Přebereme a zaplatíme hotově", d: "Palety roztřídíme před vámi, takže vidíte, co je co. Peníze dostanete na ruku.", img: "krok-prebrano", alt: "Palety roztříděné na světlé, tmavé a poškozené, 3D model" },
+];
+
+const FAQ: [string, string][] = [
+  ["Kolik za palety dostanu?", "Naklikejte, jaké palety máte a kolik, a pošlete nám to přes WhatsApp. Cenu vám řekneme. Rozhoduje přebrání na místě."],
+  ["Nevím, jakou paletu mám.", "Vyfoťte ji a pošlete nám fotku na WhatsApp. Napíšeme vám, co to je a kolik za ni dostanete."],
+  ["Je to jen pár kusů.", "Vykupujeme jakékoli množství, i jednu paletu. Přivezte je do Lomničky v pondělí až pátek mezi 7:00 a 15:30, ohlašovat se nemusíte."],
+  ["Přijedete si pro palety ke mně domů?", "Pro pár kusů nejezdíme, kamionem jezdíme pro větší množství k firmám. Máte toho opravdu hodně? Napište nám, domluvíme se."],
+  ["Kdy dostanu peníze?", "Hotově, hned jak palety u nás roztřídíme."],
+  ["Co nevykupujete?", "Shnilé palety, čínské palety a nic z plastu."],
+];
 
 export default function Soukromnici() {
   return (
     <>
-      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=15"} />
-      <div className="vk" dangerouslySetInnerHTML={{ __html: html }} />
-      <LegacyScripts scripts={SCRIPTS} />
+      <PageHero
+        eyebrow="Výkup palet · mám pár palet"
+        title="Z palet za garáží"
+        mark="hotovost"
+        text="Naložíte, přivezete, my je před vámi přebereme a peníze dostanete na ruku. Naklikejte, co máte, a cenu vám řekneme."
+        cta={{ label: "Naklikat moje palety", href: "#palety" }}
+        img=""
+        alt="Dvě použité palety na sobě, horní chybí prkno"
+        variant="drawing"
+        sketch={{ rozmer: [1200, 800], kind: "paleta", popisek: "Bereme i poškozené", predmet: { typ: "vykup", rozmer: [1200, 800], epal: true, koty: false, zoom: 1.08 } }}
+      />
+
+      <section className={`${WRAP} py-20 md:py-28`} data-anchor="palety" id="palety">
+        <div className="beat max-w-3xl">
+          <h2 className={H2}>Pošlete nám, co máte</h2>
+          <p className="mt-3 text-[18px] leading-relaxed text-grey">Najděte svoji paletu a naklikejte kusy. Seznam nám pošlete přes WhatsApp, klidně s fotkou, a my se ozveme s cenou. Bereme jakékoli množství, klidně jednu.</p>
+        </div>
+        <VykupKalkulacka />
+      </section>
+
+      <section className="bg-sand" data-anchor="jak" id="jak">
+        <div className={`${WRAP} py-20 md:py-28`}>
+          <h2 className={`beat ${H2}`}>Jak to probíhá</h2>
+          <div className="mt-10">
+            <Kroky kroky={KROKY} />
+          </div>
+        </div>
+      </section>
+
+      <section className={`${WRAP} py-20 md:py-28`} data-anchor="otazky">
+        <h2 className={`beat ${H2}`}>Na co se ptáte</h2>
+        <Otazky faq={FAQ} />
+      </section>
+
+      <section className="bg-ink text-white" data-anchor="vyzva">
+        <div className="beat mx-auto flex max-w-[1280px] flex-col gap-8 px-6 py-20 md:flex-row md:items-center md:justify-between md:px-12">
+          <div>
+            <h2 className="text-[clamp(2rem,3.8vw,3rem)] font-semibold tracking-[-0.02em]">Máte palet stovky?</h2>
+            <p className="mt-3 max-w-xl text-[18px] text-grey-light">Firmám pro palety přijedeme kamionem a zaplatíme podle třídicího protokolu.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/vykup-palet/#firma" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Výkup pro firmy</Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

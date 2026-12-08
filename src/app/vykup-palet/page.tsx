@@ -1,24 +1,68 @@
-import fs from "node:fs";
-import path from "node:path";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LegacyScripts } from "@/components/legacy-scripts";
+import { PoptavkaSekce, H2, WRAP } from "@/components/blocks";
+import { Kroky, Otazky, type Krok } from "@/components/kroky";
 import { B } from "@/lib/base";
+
+/* Výkup palet pro firmy ve stejných blocích jako Prodej (přestavba 8. 12. 2026, dřív vložená samostatná stránka s animací).
+   Fakta z Product DNA výkupu verze 3 (schválil Lukáš 7. 12. 2026): jedna konečná cena u vás, protokol do 5 pracovních dnů,
+   první obchod placený ihned. Termín svozu neslibovat napevno (jezdí externí dopravci), slib „vezmeme celý dvůr“ nepoužívat,
+   dojezd 40 km / 100 ks je interní údaj. Ukázku protokolu zatím neukazovat, jen popsat, co obsahuje. */
 
 export const metadata: Metadata = {
   title: "Výkup palet, i poškozených",
-  description: "Vykoupíme použité i poškozené dřevěné palety. Firmám přijedeme kamionem, soukromníkům zaplatíme hotově na místě. Lomnička u Tišnova.",
+  description: "Vykoupíme použité i poškozené dřevěné palety. Firmám pošleme nabídku s jednou konečnou cenou nejpozději další pracovní den, do 5 pracovních dnů mají třídicí protokol. Soukromníkům zaplatíme hotově na místě. Lomnička u Tišnova.",
 };
 
-const html = fs.readFileSync(path.join(process.cwd(), "src/content/vykup-firmy.html"), "utf8")
-  .replace(/(["'(])\/(vykup\/|vykup-palet\/|dekujeme\/|ochrana-osobnich-udaju\/)/g, `$1${B}/$2`)
-  .replace(/href="\/"/g, `href="${B}/"`);
-const SCRIPTS = [{ src: B + "/vykup/js/site.js" }, { src: B + "/vykup/js/obce.js" }, { src: B + "/vykup/js/story3d.js", module: true, when: "#pribeh" }];
+const KROKY: Krok[] = [
+  { kdy: "začínáte vy", t: "Fotka a počet", d: "Vyfotíte palety a napíšete nám druh, počet a místo. Stačí fotka z mobilu.", img: "krok-dvur", alt: "Stohy použitých palet různých druhů, 3D model" },
+  { kdy: "další pracovní den", t: "Nabídka s cenou u vás", d: "Dostanete jednu konečnou cenu za palety u vás na dvoře. Doprava už je v ní, nic se neodečítá.", img: "krok-nabidka", alt: "Tři palety různého druhu a stavu vedle sebe, 3D model" },
+  { kdy: "v domluveném termínu", t: "Odvoz kamionem", d: "Kamion vezme najednou všechny druhy, které vykupujeme. Naložíte ho svým vozíkem.", img: "krok-odvoz", alt: "Sloupce palet připravené k nakládce, 3D model" },
+  { kdy: "do 5 pracovních dnů", t: "Protokol a peníze", d: "Palety roztřídíme kus po kusu. V protokolu vidíte, kolik kusů bylo jakých a za kolik. Podle něj vystavíte fakturu.", img: "krok-protokol", alt: "Palety roztříděné do tří stohů: světlé, tmavé a k opravě, 3D model" },
+];
+
+const BEREME: [string, string][] = [
+  ["EUR palety A i B", "1200 × 800"],
+  ["Poškozené EUR palety", "opravíme"],
+  ["Standardní palety, i jednorázové", "1200 × 800"],
+  ["Palety 1200 × 1000 a chemické CP", "CP1, CP2, CP3, CP9"],
+  ["Čtvercové palety", "1000 až 1150 mm"],
+  ["Paletové ohrádky a půlpalety", ""],
+  ["Gitterboxy a MARS bedny", "i poškozené"],
+];
+
+const CISLA = [
+  ["300 000", "palet ročně projde naším areálem"],
+  ["30 000", "palet držíme skladem"],
+  ["5", "pracovních dnů nejdéle trvá třídění"],
+  ["od 2019", "vykupujeme palety"],
+];
+
+const FOTKY = [
+  { src: "/foto/dji-0002.jpg", alt: "Areál Palety Vít v Lomničce u Tišnova z dronu", t: "Náš areál v Lomničce u Tišnova", velka: true },
+  { src: "/foto/lv-38.jpg", alt: "Palety naložené v kamionu", t: "Naložený kamion" },
+  { src: "/foto/lv-27.jpg", alt: "Nové špalíky se značkou CZ-0753 HT připravené na opravy palet", t: "Co jde opravit, opravíme" },
+];
+
+const DUVODY = [
+  ["Jeden odběratel na všechny druhy", "EUR palety, jednorázové, atypy, ohrádky i gitterboxy odvezeme jedním svozem. Bereme i poškozené. Co nevykupujeme, řekneme předem podle fotek."],
+  ["Vidíte, za co platíme", "Ke každému svozu dostanete třídicí protokol po druzích a stavech. Podle něj vystavíte fakturu."],
+  ["Jeden člověk, jeden telefon", "Nabídku, termín i platbu s vámi řeší Lukáš Vít. Voláte rovnou jemu."],
+];
+
+const FAQ: [string, string][] = [
+  ["Kolik za palety dostaneme?", "Záleží na druhu, stavu, množství a hlavně na tom, jak daleko pro ně jedeme. Proto posíláme nabídku na míru s jednou konečnou cenou u vás. Pošlete fotky a počet a máte ji nejpozději další pracovní den."],
+  ["Kdy dostaneme peníze?", "První obchod platíme hned. U dalších se domluvíme na splatnosti."],
+  ["Jinde nám nabízí víc.", "Cena je jedna věc. Druhá je, jestli si pro palety opravdu přijedou, kdy je roztřídí a kdy zaplatí. U nás máte třídění do 5 pracovních dnů, protokol a první obchod placený hned."],
+  ["Kdo palety naloží?", "Přijede kamion, naložení je na vás. Potřebujete k tomu vozík a obsluhu. Když je nemáte, řekněte to předem, zkusíme najít řešení."],
+  ["Co když přijede něco jiného, než jsme popsali?", "Ozveme se vám ještě týž den, dřív, než pošleme protokol. Rozdíl pak vidíte v protokolu po kusech."],
+  ["Už palety vozíme někomu jinému.", "V pořádku. Zkusme jeden kamion, nebo palety, které váš výkupce nebere: poškozené, jednorázové, atypy, gitterboxy."],
+  ["Máme jich jen pár desítek.", "V okolí Lomničky přijedeme i pro menší množství, domluvíme se. Nebo je přivezte k nám, pondělí až pátek 7:00–15:30."],
+];
 
 export default function Vykup() {
   return (
     <>
-      <link rel="stylesheet" href={B + "/vykup/vykup.css?v=15"} />
       {/* ROZCESTNÍK – černý rám, palety v hlavní roli */}
       <section className="relative overflow-hidden bg-ink text-white" data-anchor="rozcestnik">
         <div className="absolute inset-y-0 right-0 w-full md:w-[56%]">
@@ -50,8 +94,84 @@ export default function Vykup() {
           </div>
         </div>
       </section>
-      <div className="vk" dangerouslySetInnerHTML={{ __html: html }} />
-      <LegacyScripts scripts={SCRIPTS} />
+
+      <section className="bg-sand" data-anchor="firma" id="firma">
+        <div className={`${WRAP} py-20 md:py-28`}>
+          <div className="beat grid gap-6 md:grid-cols-[1fr_1fr] md:items-end md:gap-12">
+            <h2 className={H2}>Pro firmy: přijedeme si pro ně</h2>
+            <p className="text-[18px] leading-relaxed text-grey">Palety se vám hromadí na dvoře a zabírají místo. Přijedeme pro ně kamionem, váš vozíčkář je naloží, my je roztřídíme a zaplatíme podle třídicího protokolu. Jednorázově i pravidelně.</p>
+          </div>
+          <div className="mt-10">
+            <Kroky kroky={KROKY} />
+          </div>
+          <div className="beat mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href="#poptavka" className="inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Chci nabídku pro firmu</a>
+            <p className="text-[16px] text-grey">První obchod platíme hned.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${WRAP} grid gap-12 py-20 md:grid-cols-2 md:py-28`} data-anchor="co-vykupujeme" id="co">
+        <div className="beat">
+          <h2 className={H2}>Co vykupujeme</h2>
+          <ul className="mt-6 border-t border-ink">
+            {BEREME.map(([t, s]) => (
+              <li key={t} className="flex items-baseline justify-between gap-4 border-b border-black/10 py-4 text-[18px]">
+                <span>{t}</span>
+                {s && <span className="shrink-0 font-mono text-[13px] text-grey">{s}</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[18px] leading-relaxed text-grey"><b className="font-semibold text-ink">Nebereme:</b> shnilé palety, čínské palety a nic z plastu. Překližkové palety jen po dohodě.</p>
+        </div>
+        <div className="aspect-[4/3] overflow-hidden rounded-[8px] md:aspect-auto">
+          {/* asset: brand-assets — profi focení 2024 */}
+          <img src={B + "/foto/lv-73.jpg"} alt="Stohy použitých palet na dvoře Palety Vít" className="h-full w-full object-cover" loading="lazy" />
+        </div>
+      </section>
+
+      <section className="border-t border-black/10" data-anchor="proc">
+        <div className={`${WRAP} py-20 md:py-28`}>
+          <div className="beat grid gap-6 md:grid-cols-[1fr_1fr] md:items-end md:gap-12">
+            <h2 className={H2}>Co řekneme, platí</h2>
+            <p className="text-[18px] leading-relaxed text-grey">Výkup je pro nás zdroj zboží, ne vedlejší činnost. Proto odpovídáme rychle, cena z nabídky platí a platíme podle toho, co je v protokolu.</p>
+          </div>
+          <div className="beat mt-10 grid grid-cols-2 border-t border-ink md:grid-cols-4">
+            {CISLA.map(([n, t], i) => (
+              <div key={n} className={`border-b border-black/10 py-6 pr-4 md:border-b-0 ${i ? "md:border-l md:border-black/10 md:pl-6" : ""}`}>
+                <div className="tabular text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-none tracking-[-0.015em]">{n}</div>
+                <div className="mt-2 text-[15px] leading-snug text-grey">{t}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-[1.5fr_1fr_1fr]">
+            {FOTKY.map((f) => (
+              <figure key={f.src} className="beat relative m-0 aspect-[4/3] overflow-hidden rounded-[8px] md:aspect-auto md:h-[300px]">
+                {/* asset: brand-assets — profi focení 2024 */}
+                <img src={B + f.src} alt={f.alt} className="h-full w-full object-cover" loading="lazy" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(22,19,20,.78),rgba(22,19,20,0))] px-4 pb-3 pt-10 text-[15px] text-white">{f.t}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-12 grid gap-10 md:grid-cols-3">
+            {DUVODY.map(([t, d]) => (
+              <div key={t} className="beat border-t border-ink pt-4">
+                <h3 className="text-[22px] font-semibold">{t}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-grey">{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-sand" data-anchor="otazky">
+        <div className={`${WRAP} py-20 md:py-28`}>
+          <h2 className={`beat ${H2}`}>Na co se ptáte</h2>
+          <Otazky faq={FAQ} />
+        </div>
+      </section>
+
+      <PoptavkaSekce co="vykup" osoba title="Kolik palet máte na dvoře?" text="Napište druh, počet a místo, ideálně s fotkou. Nabídku s cenou máte nejpozději další pracovní den." />
     </>
   );
 }

@@ -116,7 +116,7 @@ export default function Prodej() {
         <div className="beat px-6 py-16 md:px-12 md:py-20">
           <h2 className={H2}>Dovezeme je, nebo si pro ně přijeďte</h2>
           <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Vozíme po celé ČR, ideálně plný kamion. Menší množství domluvíme podle vzdálenosti. Termín dodání vám napíšeme v nabídce a ten platí.</p>
-          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Můžete si pro palety přijet do Lomničky. Po domluvě vás naložíme do 30 minut. Pondělí až pátek 7:00–15:00.</p>
+          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Můžete si pro palety přijet do Lomničky. Po domluvě vás naložíme do 30 minut. Pondělí až pátek 7:00–15:30.</p>
         </div>
       </section>
 

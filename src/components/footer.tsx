@@ -15,7 +15,7 @@ export function Footer() {
           <div className="text-[16px] leading-8 text-[#e3ddd3]">
             <a href="tel:+420730154501" className="block hover:text-white">+420 730 154 501</a>
             <a href="mailto:info@paletyvit.cz" className="block hover:text-white">info@paletyvit.cz</a>
-            <span className="block text-grey-light">Po–Pá 7:00–15:00</span>
+            <span className="block text-grey-light">Po–Pá 7:00–15:30</span>
           </div>
           <div className="text-[16px] leading-8 text-[#e3ddd3]">
             <Link href="/prodej-palet/" className="block hover:text-white">Prodej palet</Link>

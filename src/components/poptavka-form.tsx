@@ -23,6 +23,14 @@ const NAPOVEDA: Record<Co, string> = {
   opravy: "např. 150 EUR palet, prasklá prkna",
   vykup: "např. 250 EUR palet, část poškozených",
 };
+const POZNAMKA: Record<Co, string> = {
+  palety: "Na sobě, nebo v zámku? Termín? Cokoli dalšího.",
+  ohradky: "Termín? Cokoli dalšího.",
+  atypy: "Co na paletách vozíte? Termín? Cokoli dalšího.",
+  opravy: "Co je na paletách poškozené? Svezeme je, nebo je přivezete?",
+  vykup: "Přijedeme si pro ně, nebo je přivezete? Máte i jiné palety?",
+};
+const FOTKA = (co: Co) => co === "vykup" || co === "opravy";
 
 const field =
   "w-full rounded-[3px] border border-black/25 bg-white px-4 py-3 text-[16px] transition-colors focus:border-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink";
@@ -46,7 +54,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
   }, []);
 
   return (
-    <form name="poptavka" method="POST" data-netlify="true" netlify-honeypot="bot-field" action={B + "/dekujeme/"} className="grid gap-4 rounded-[8px] border border-black/10 bg-white p-6 md:p-8">
+    <form name="poptavka" method="POST" encType="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" action={B + "/dekujeme/"} className="grid gap-4 rounded-[8px] border border-black/10 bg-white p-6 md:p-8">
       <input type="hidden" name="form-name" value="poptavka" />
       <input type="hidden" name="stranka" value="" />
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
@@ -86,7 +94,13 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
       </div>
       <label className="grid gap-1.5 text-[16px]">
         Poznámka
-        <textarea className={`${field} min-h-[110px]`} name="poznamka" placeholder="Na sobě, nebo v zámku? Termín? Cokoli dalšího." />
+        <textarea className={`${field} min-h-[110px]`} name="poznamka" placeholder={POZNAMKA[co]} />
+      </label>
+      {/* pole je ve formuláři vždy (Netlify ho musí znát na každé stránce), vidět je jen u výkupu a oprav */}
+      <label className={`${FOTKA(co) ? "grid" : "hidden"} gap-1.5 text-[16px]`}>
+        Fotka palet
+        <input className={`${field} file:mr-4 file:rounded-[3px] file:border-0 file:bg-sand file:px-4 file:py-2 file:text-[15px] file:font-medium`} name="fotka" type="file" accept="image/*" disabled={!FOTKA(co)} />
+        <span className="text-[15px] text-grey">Nemusíte, ale podle fotky řekneme cenu přesněji.</span>
       </label>
       <label className="flex items-start gap-3 text-[15px] leading-snug text-grey">
         <input type="checkbox" name="souhlas" value="ano" required className="mt-0.5 h-5 w-5 shrink-0 accent-[#161314]" />
@@ -96,7 +110,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
         </span>
       </label>
       <button type="submit" className="mt-2 rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark disabled:opacity-60">
-        Poslat poptávku
+        {co === "vykup" ? "Chci nabídku výkupu" : "Poslat poptávku"}
       </button>
       <p className="text-[15px] text-grey">Ozveme se a nabídku pošleme nejpozději další pracovní den.</p>
     </form>
