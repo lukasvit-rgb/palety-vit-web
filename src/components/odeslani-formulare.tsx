@@ -32,7 +32,13 @@ async function odeslat(form: HTMLFormElement) {
     return false;
   }
   data.set("stranka", location.pathname);
+  await odeslatData(data);
+  return true;
+}
 
+/* uloží data do poptávek (Netlify Forms „poptavka“) a kontakt do CRM; používá i výkres z návrháře palet */
+export async function odeslatData(data: FormData) {
+  if (!data.get("form-name")) data.set("form-name", "poptavka");
   const maSoubor = [...data.values()].some((v) => v instanceof File && v.size > 0);
   const telo: BodyInit = maSoubor
     ? data
@@ -55,7 +61,6 @@ async function odeslat(form: HTMLFormElement) {
       signal: AbortSignal.timeout(12000),
     }).catch(() => undefined);
   }
-  return true;
 }
 
 export function OdeslaniFormulare() {

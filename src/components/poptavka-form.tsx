@@ -15,6 +15,7 @@ import { B } from "@/lib/base";
 
 /* zakázková výroba nových palet: volba se ukáže jen na stránce výroby (doplňková služba, Company DNA) */
 const VYROBA = "Nové na míru";
+const OSETRENI = ["Ošetřené IPPC (ISPM 15)", "Sušené", "Čerstvé řezivo, bez ošetření"];
 
 export type Co = "palety" | "ohradky" | "atypy" | "opravy" | "vykup" | "vyroba";
 /* Rozhodnutí Lukáše 8. 12. 2026: formulář má dva směry, koupit a prodat. Opravy jako službu aktivně nenabízíme,
@@ -95,6 +96,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
   const [presne, setPresne] = useState("");
   const [stavPalet, setStavPalet] = useState("");
   const [casto, setCasto] = useState("Jednorázově");
+  const [osetreni, setOsetreni] = useState("");
   const [kontakt, setKontakt] = useState({ jmeno: "", email: "" });
   const [vic, setVic] = useState(vychozi === "vyroba");
   const [soubor, setSoubor] = useState("");
@@ -135,8 +137,11 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
   const coJe = produkt || druhy.join(" + ");
   const kolik = presne ? `${presne} ks` : pocet;
   const stav = smer === "prodat" && stavPalet ? stavPalet.toLowerCase() : "";
-  const palety = [coJe, kolik, stav].filter(Boolean).join(", ");
   const maDruh = d.volby.length > 0;
+  const vykres = druhy.includes(VYROBA);
+  // ošetření dřeva jen u výroby na míru (přání Lukáše 9. 12.); jde do pole „palety“, Netlify nepotřebuje nové pole
+  const palety = [coJe, kolik, stav, vykres && osetreni ? `dřevo: ${osetreni.toLowerCase()}` : ""].filter(Boolean).join(", ");
+  const priloha = FOTKA(smer) || vykres;
   let n = 0;
 
   return (
@@ -217,6 +222,17 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
             ))}
           </div>
         )}
+        {vykres && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="w-full text-[15px] text-grey sm:mr-1 sm:w-auto">Jaké dřevo?</span>
+            {OSETRENI.map((x) => (
+              <label key={x} className="cursor-pointer">
+                <input type="radio" checked={osetreni === x} onChange={() => setOsetreni(x)} className="peer sr-only" />
+                <span className={chip}>{x}</span>
+              </label>
+            ))}
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <span className="w-full text-[15px] text-grey sm:mr-1 sm:w-auto">Jak často?</span>
           {["Jednorázově", "Pravidelně"].map((f) => (
@@ -238,11 +254,11 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
         </div>
 
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-          {/* pole je ve formuláři vždy (Netlify ho musí znát na každé stránce), vidět je jen u výkupu a oprav */}
-          <label className={`${FOTKA(smer) ? "inline-flex" : "hidden"} min-h-11 cursor-pointer items-center gap-2 rounded-[3px] border border-black/25 px-4 py-2 text-[16px] font-medium transition-colors hover:border-ink focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-pink`}>
+          {/* pole je ve formuláři vždy (Netlify ho musí znát na každé stránce), vidět je jen u výkupu, oprav a výroby na míru (výkres) */}
+          <label className={`${priloha ? "inline-flex" : "hidden"} min-h-11 cursor-pointer items-center gap-2 rounded-[3px] border border-black/25 px-4 py-2 text-[16px] font-medium transition-colors hover:border-ink focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-pink`}>
             <Camera size={18} strokeWidth={1.5} aria-hidden />
-            {soubor || "Přidat fotku palet"}
-            <input className="sr-only" name="fotka" type="file" accept="image/*" disabled={!FOTKA(smer)} onChange={(e) => setSoubor(e.target.files?.[0]?.name ?? "")} />
+            {soubor || (vykres ? "Přidat výkres nebo fotku" : "Přidat fotku palet")}
+            <input className="sr-only" name="fotka" type="file" accept={vykres ? "image/*,.pdf,.dwg,.dxf,.step,.stp" : "image/*"} disabled={!priloha} onChange={(e) => setSoubor(e.target.files?.[0]?.name ?? "")} />
           </label>
           {!vic && (
             <button type="button" onClick={() => setVic(true)} className="inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">
@@ -281,7 +297,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
         <button type="submit" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark disabled:opacity-60">
           {smer === "prodat" ? "Chci nabídku výkupu" : "Poslat poptávku"}
         </button>
-        <p className="text-[15px] text-grey">Ozveme se a nabídku pošleme nejpozději další pracovní den.</p>
+        <p className="text-[15px] text-grey">{vykres ? "Cenu výroby na míru ověřujeme ve výrobě a hledáme i alternativy, proto nabídka trvá déle než u palet skladem." : "Ozveme se a nabídku pošleme nejpozději další pracovní den."}</p>
       </div>
     </form>
   );
