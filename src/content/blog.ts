@@ -57,10 +57,9 @@ export const CLANKY: Clanek[] = [
       { h2: "Co znamenají značky" },
       {
         li: [
-          "EPAL v oválu: paleta ze systému EPAL.",
-          "EUR v oválu a značka železniční společnosti: paleta ze systému UIC.",
+          "Systém EPAL: značka EPAL v oválu je na levém i na pravém rohovém špalíku, na obou stejná.",
+          "Systém UIC: na levém rohovém špalíku je značka UIC, tedy logo železniční společnosti, na pravém značka EUR v oválu.",
           "Klásek se zkratkou IPPC na prostředním špalíku: paleta je tepelně ošetřená podle ISPM 15. Vedle klásku je kód země, třeba CZ, číslo licence a zkratka HT, tedy tepelné ošetření. Ošetřené musí být všechny EUR palety.",
-          "Hřebík nebo sponka opravce: paletu opravil licencovaný opravce.",
         ],
       },
       { p: "Pravá EUR paleta má na každé straně aspoň jedno čitelné označení. Bez něj ji odběratel do výměny nevezme." },
