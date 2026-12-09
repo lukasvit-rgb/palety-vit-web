@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = clanek((await params).slug);
   if (!c) return {};
-  const m = stranka("uvod", `/blog/${c.slug}/`, { title: c.titulek ?? c.nazev, description: c.perex, robots: c.koncept ? { index: false, follow: false } : undefined });
+  const m = stranka("uvod", `/blog/${c.slug}/`, { title: c.titulek ?? c.nazev, description: c.perex, ...(c.koncept ? { robots: { index: false, follow: false } } : {}) });
   return { ...m, authors: [{ name: AUTOR }] };
 }
 
