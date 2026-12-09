@@ -28,7 +28,7 @@ export default function Prodej() {
         eyebrow="Prodej palet"
         title="Použité palety"
         mark="skladem"
-        text="EUR palety, jednorázové, 1200 × 1000 i atypické rozměry pro výrobu, sklady a expedici. Vyberte typ a řekněte nám, kolik jich potřebujete a kam. Nabídku pošleme nejpozději další pracovní den."
+        text="Transportní palety pro výrobu, sklady a expedici: EUR palety, jednorázové, 1200 × 1000 i atypické rozměry. Vyberte typ a řekněte nám, kolik jich potřebujete a kam. Nabídku pošleme nejpozději další pracovní den."
         cta={{ label: "Vybrat typ palety", href: "#typy" }}
         img={B + "/foto/lv-56.webp"}
         alt="Vysokozdvižný vozík mezi stohy použitých EUR palet ve skladu Palety Vít"

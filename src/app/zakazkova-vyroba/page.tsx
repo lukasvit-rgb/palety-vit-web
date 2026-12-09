@@ -31,7 +31,7 @@ export default function Vyroba() {
   return (
     <>
       <PageHero
-        eyebrow="Zakázková výroba"
+        eyebrow="Zakázková výroba palet"
         title="Nové palety"
         mark="na míru"
         text="Když vám nesedí žádný běžný rozměr, vyrobíme nové palety podle vašeho zadání. Napište rozměr, nosnost a počet kusů. Cenu ověřujeme ve výrobě a hledáme i alternativy, proto nabídka trvá déle než u palet skladem."

@@ -9,9 +9,9 @@ import { B } from "@/lib/base";
    Fakta z Product DNA verze 2 (schválil Lukáš 7. 12. 2026). Texty se ladí v kroku 3. */
 
 export const metadata: Metadata = stranka("ohradky", "/paletove-ohradky/", {
-  title: "Paletové ohrádky 1200 × 800 použité i nové",
+  title: "Paletové ohrádky a nástavce 1200 × 800",
   description:
-    "Dřevěné paletové ohrádky (nástavce) 1200 × 800. Použité světlé i tmavé skladem, nové na objednávku, k nim víka. Až 2 500 ks na kamion, po celé ČR.",
+    "Paletové ohrádky a nástavce na europaletu 1200 × 800. Použité světlé i tmavé skladem, nové na objednávku, k nim víka. Až 2 500 ks na kamion, po celé ČR.",
 });
 
 const VARIANTY = [
@@ -40,10 +40,10 @@ export default function Ohradky() {
   return (
     <>
       <PageHero
-        eyebrow="Paletové ohrádky 1200 × 800"
+        eyebrow="Paletové ohrádky a nástavce 1200 × 800"
         title="Z palety bedna"
         mark="na díly"
-        text="Skládací dřevěné ohrádky na europaletu. Použité světlé i tmavé máme skladem, nové dovezeme na objednávku. Přivezeme je samostatně, nebo spolu s paletami jedním kamionem."
+        text="Skládací dřevěné ohrádky na europaletu, někdy se jim říká paletové nástavce. Použité světlé i tmavé máme skladem, nové dovezeme na objednávku. Přivezeme je samostatně, nebo spolu s paletami jedním kamionem."
         cta={{ label: "Poptat ohrádky", href: "#poptavka" }}
         img=""
         alt="Výkres paletové ohrádky 1200 × 800 nasazené na europaletě"

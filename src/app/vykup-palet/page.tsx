@@ -62,6 +62,7 @@ const CENA_ZAVISI = [
 ];
 
 const FAQ: [string, string][] = [
+  ["Hledáte, kam dát palety za odvoz?", "Nevyhazujte je. Vykoupíme je, i poškozené, a odvoz zajistíme. Pošlete fotky a počet a nabídku máte nejpozději další pracovní den."],
   ["Kdy dostaneme peníze?", "První obchod platíme hned. U dalších se domluvíme na splatnosti."],
   ["Jinde nám nabízí víc.", "Cena je jedna věc. Druhá je, jestli si pro palety opravdu přijedou, kdy je roztřídí a kdy zaplatí. U nás máte třídění do 5 pracovních dnů, protokol a první obchod placený hned."],
   ["Kdo palety naloží?", "Přijede kamion, naložení je na vás. Potřebujete k tomu vozík a obsluhu. Když je nemáte, řekněte to předem, zkusíme najít řešení."],
@@ -174,7 +175,7 @@ export default function Vykup() {
           </div>
           <div className="beat">
             <h2 className={H2}>Vykupujeme po celé republice</h2>
-            <p className="mt-6 text-[18px] leading-relaxed text-grey">Pro palety přijedeme kamionem na Moravu, do Čech i do Prahy. Na delší cestu jezdíme pro plný kamion, v okolí Lomničky u Tišnova, 30 km od Brna, i pro menší množství.</p>
+            <p className="mt-6 text-[18px] leading-relaxed text-grey">Pro palety přijedeme kamionem na Moravu, do Čech i do Prahy. Jezdíme do Prahy, Brna, Ostravy, Olomouce, Hradce Králové, Jihlavy, Plzně a jejich okolí. Na delší cestu jezdíme pro plný kamion, v okolí Lomničky u Tišnova, 30 km od Brna, i pro menší množství.</p>
             <p className="mt-4 text-[18px] leading-relaxed text-grey">Pár kusů můžete přivézt k nám, pondělí až pátek 7:00–15:30. <Link href="/vykup-palet/soukromnici/" className="font-semibold text-ink underline underline-offset-4">Jak to chodí</Link></p>
           </div>
         </div>

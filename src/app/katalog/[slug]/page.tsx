@@ -86,6 +86,57 @@ function Otazky({ faq }: { faq: [string, string][] }) {
 }
 
 /* ---------- stránka typu: lehký rozcestník ---------- */
+/* EUR palety: rozměry, váha, nosnost a cena. Hledají se nejvíc ze všech dotazů o paletách (analýza klíčových slov
+   9. 12. 2026). Údaje z technického listu EPAL; ceny bez čísel jako u výkupu (rozhodl Lukáš). */
+const EUR_UDAJE: [string, string][] = [
+  ["Rozměr", "1200 × 800 × 144 mm"],
+  ["Váha", "přibližně 25 kg"],
+  ["Nosnost", "1 500 kg při rovnoměrném zatížení"],
+  ["Ve stohu", "spodní paleta unese až 4 000 kg nad sebou"],
+  ["Skladba", "11 prken, 9 špalíků, 78 hřebíků"],
+];
+const EUR_CENA: [string, string][] = [
+  ["Třída", "nová, světlá (A), nebo tmavá (B)"],
+  ["Počet kusů", ""],
+  ["Doprava", "odběr u nás, nebo dovoz k vám"],
+  ["Naložení", "na sobě, nebo v zámku"],
+];
+
+function EurRozmeryACena() {
+  return (
+    <section className="border-t border-black/10" data-anchor="rozmery-cena">
+      <div className={`${WRAP} grid gap-14 py-20 md:grid-cols-2 md:gap-12 md:py-28`}>
+        <div className="beat">
+          <h2 className={H2}>Rozměry, váha a nosnost EUR palety</h2>
+          <dl className="mt-6 border-t border-ink">
+            {EUR_UDAJE.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[120px_1fr] gap-4 border-b border-black/10 py-4 text-[18px]">
+                <dt className="text-grey">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-[15px] text-grey">Podle technického listu EPAL.</p>
+        </div>
+        <div className="beat">
+          <h2 className={H2}>Kolik stojí EUR paleta</h2>
+          <p className="mt-6 text-[18px] leading-relaxed text-grey">Veřejný ceník nemáme. Cena EUR palety záleží na tom, co a kolik potřebujete a kam palety vezeme:</p>
+          <ul className="mt-6 border-t border-ink">
+            {EUR_CENA.map(([t, s]) => (
+              <li key={t} className="flex items-baseline justify-between gap-4 border-b border-black/10 py-4 text-[18px]">
+                <span>{t}</span>
+                {s && <span className="text-right text-[15px] text-grey">{s}</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[18px] leading-relaxed text-grey">Napište počet a místo dodání. Nabídku s cenou za kus bez DPH a termínem máte nejpozději další pracovní den.</p>
+          <a href="#poptavka" className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Chci nabídku na EUR palety</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function TypStranka({ p }: { p: Produkt }) {
   const kat = KATEGORIE.find((k) => k.id === p.kat)!;
   const karty = podprodukty(p);
@@ -152,6 +203,8 @@ function TypStranka({ p }: { p: Produkt }) {
           {p.popis.map((t) => <p key={t}>{t}</p>)}
         </div>
       </section>
+
+      {p.slug === "eur-paleta" && <EurRozmeryACena />}
 
       {p.kat === "eur" && <Pallet3D title="Z čeho je EUR paleta" />}
 
