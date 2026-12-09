@@ -10,14 +10,14 @@ const VELKA = navrhni({ delka: 2400, sirka: 1200, nosnost: 1500 });
 
 /* Zakázková výroba nových palet. Rozhodnutí Lukáše 9. 12. 2026 (podnět Ondřeje): vlastní položka v menu,
    ale jen jako doplňková služba (Company DNA: nové palety a zakázkovou výrobu neprezentovat jako hlavní službu).
-   Fakta: výroba podle rozměru, nosnosti, konstrukce a počtu; ošetření ISPM 15 (licence CZ-0753 HT).
+   Fakta: výroba podle rozměru, nosnosti, konstrukce a počtu; ošetření ISPM 15 (licence CZ-0753 HT). Vlastní sušárnu nemáme, ošetření zajišťujeme přes partnera: nepsat „ošetříme“, ale „dodáme ošetřené“ (Lukáš 9. 12. 2026).
    Termíny, ceny ani minimální odběr neuvádět, dokud je Lukáš nepotvrdí.
    Nabídka u výroby trvá déle než u skladových palet (Lukáš 9. 12.: cenu ověřují u výrobců a hledají alternativy),
    proto tady neslibovat „nejpozději další pracovní den“. */
 
 export const metadata: Metadata = stranka("atypicke", "/zakazkova-vyroba/", {
   title: "Zakázková výroba palet na míru",
-  description: "Nové dřevěné palety podle vašeho rozměru, nosnosti a konstrukce. Na přání ošetřené podle ISPM 15 pro export.",
+  description: "Nové dřevěné palety podle vašeho rozměru, nosnosti a konstrukce. Pro export je dodáme ošetřené podle ISPM 15.",
 });
 
 const ZADANI: [string, string][] = [
@@ -61,7 +61,7 @@ export default function Vyroba() {
             Bez návrháře stačí čtyři údaje. Máte vlastní výkres? Přiložte ho k poptávce.
           </p>
           <p className="mt-6 text-[18px] leading-relaxed text-grey">
-            Palety pro export mimo EU ošetříme podle ISPM 15. Licenci máme pod číslem CZ-0753 HT.
+            Palety pro export mimo EU dodáme ošetřené podle ISPM 15 a označené naší značkou CZ-0753 HT.
           </p>
         </div>
         <dl className="border-t border-ink">

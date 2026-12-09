@@ -123,7 +123,7 @@ function VykresZaKontakt({ zadani, n, text }: { zadani: Parameters<typeof navrhn
               <li key={t} className="flex gap-2.5"><Check size={18} strokeWidth={2} className="mt-1 shrink-0 text-pink-dark" aria-hidden />{t}</li>
             ))}
           </ul>
-          <p className="mt-5 text-[14px] leading-relaxed text-grey">Výkres je orientační. Konečnou konstrukci a nosnost potvrdíme v nabídce. Palety pro export ošetříme podle ISPM 15, licenci máme pod číslem CZ-0753 HT.</p>
+          <p className="mt-5 text-[14px] leading-relaxed text-grey">Výkres je orientační. Konečnou konstrukci a nosnost potvrdíme v nabídce. Palety pro export dodáme ošetřené podle ISPM 15 a označené naší značkou CZ-0753 HT.</p>
         </div>
         <form onSubmit={stahni} className="grid content-start gap-4 p-6 md:p-10">
           <p className="text-[16px] font-semibold">Co potřebujeme od vás</p>

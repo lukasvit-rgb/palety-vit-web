@@ -55,7 +55,7 @@ const FIRMA = {
     "Palety 1200 × 1000",
     "Atypické palety",
     "Paletové ohrádky",
-    "Ošetření palet podle ISPM 15",
+    "Palety ošetřené podle ISPM 15",
   ],
   hasCertification: [
     { "@type": "Certification", name: "Licence EPAL k opravám EUR palet", certificationIdentification: "CZ-326", issuedBy: { "@type": "Organization", name: "EPAL" } },

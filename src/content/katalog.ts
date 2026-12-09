@@ -63,7 +63,7 @@ const FAQ_DOPRAVA: [string, string] = [
 const FAQ_AB: [string, string] = ["Jaký je rozdíl mezi třídou A a B?", "Áčko je světlejší a méně použité, béčko tmavší. Obě unesou stejně a obě se dají dál měnit."];
 const FAQ_JEDNORAZOVA: [string, string] = ["Kdy se vyplatí jednorázová paleta místo EUR?", "Když zboží odjíždí a paleta se vám nevrátí. Ušetříte rozdíl v ceně."];
 const FAQ_ISPM_DOHODA: [string, string] = ["Máte je s ošetřením ISPM 15?", "Po dohodě. Řekněte nám počet a nosnost, ověříme sklad a potvrdíme."];
-const FAQ_ISPM_OBJEDNAVKA: [string, string] = ["Máte je s ošetřením ISPM 15?", "Ano, připravíme je na objednávku. Řekněte nám počet a termín."];
+const FAQ_ISPM_OBJEDNAVKA: [string, string] = ["Máte je s ošetřením ISPM 15?", "Ano, dodáme je ošetřené na objednávku. Řekněte nám počet a termín."];
 const FAQ_PROVEDENI: [string, string] = ["Dostanu jedno provedení, nebo směs?", "Jedno. Klasické, CP1 i rámové palety třídíme každé zvlášť."];
 
 const PAR_EUR: [string, string][] = [
