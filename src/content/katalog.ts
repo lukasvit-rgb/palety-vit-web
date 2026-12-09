@@ -62,8 +62,8 @@ const FAQ_DOPRAVA: [string, string] = [
 
 const FAQ_AB: [string, string] = ["Jaký je rozdíl mezi třídou A a B?", "Áčko je světlejší a méně použité, béčko tmavší. Obě unesou stejně a obě se dají dál měnit."];
 const FAQ_JEDNORAZOVA: [string, string] = ["Kdy se vyplatí jednorázová paleta místo EUR?", "Když zboží odjíždí a paleta se vám nevrátí. Ušetříte rozdíl v ceně."];
-const FAQ_ISPM_DOHODA: [string, string] = ["Máte je s ošetřením ISPM 15?", "Po dohodě. Řekněte nám počet a nosnost, ověříme sklad a potvrdíme."];
-const FAQ_ISPM_OBJEDNAVKA: [string, string] = ["Máte je s ošetřením ISPM 15?", "Ano, dodáme je ošetřené na objednávku. Řekněte nám počet a termín."];
+/* ISPM 15 jen u nových palet. Použité palety buď ošetření mají z výroby, nebo ne; dodatečně je neošetřujeme (Lukáš 9. 12. 2026). */
+const FAQ_ISPM_POUZITE: [string, string] = ["Máte je s ošetřením ISPM 15?", "Použité palety ošetření buď mají z výroby, nebo nemají. Dodatečně je neošetřujeme. Když potřebujete palety pro export, napište počet: ověříme, kolik jich se značkou ISPM 15 máme skladem, nebo vám dodáme nové ošetřené."];
 const FAQ_PROVEDENI: [string, string] = ["Dostanu jedno provedení, nebo směs?", "Jedno. Klasické, CP1 i rámové palety třídíme každé zvlášť."];
 
 const PAR_EUR: [string, string][] = [
@@ -71,11 +71,12 @@ const PAR_EUR: [string, string][] = [
   ["Nosnost", "až 1500 kg při rovnoměrném zatížení"],
   ["Značení", "EPAL nebo EUR/UIC, čitelné"],
   ["Norma", "UIC 435-2"],
-  ["Ošetření", "ISPM 15, tepelně"],
 ];
+const ISPM_NOVA: [string, string] = ["Ošetření", "ISPM 15, tepelně"];
+const ISPM_POUZITA: [string, string] = ["ISPM 15", "jen palety, které ho mají z výroby"];
 const KAMION_EUR: [string, string] = ["Na kamion", "561 až 594 ks na sobě, 700 až 756 ks v zámku"];
 const PAR_JEDNORAZOVA: [string, string][] = [["Značení", "bez značky EUR"], ["Stav", "použitá, může být opravená"], ["Barva", "mix světlé a tmavé"]];
-const PAR_1200X1000: [string, string][] = [["Nosnost", "1 000 kg a víc"], ["Stav", "použitá, světlá i tmavá"], ["Ošetření", "ISPM 15 na objednávku"], ["Na kamion", "594 ks v zámku"]];
+const PAR_1200X1000: [string, string][] = [["Nosnost", "1 000 kg a víc"], ["Stav", "použitá, světlá i tmavá"], ISPM_POUZITA, ["Na kamion", "594 ks v zámku"]];
 
 export const PRODUKTY: Produkt[] = [
   /* ---------- EUR palety: typ a tři karty podle kvality ---------- */
@@ -90,7 +91,7 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1200, 800],
     vyska: 144,
     kind: "paleta",
-    parametry: PAR_EUR,
+    parametry: [...PAR_EUR, ["ISPM 15", "nové ano, použité jen ty, které ho mají z výroby"]],
     pod: ["eur-paleta-nova", "eur-paleta-trida-a", "eur-paleta-trida-b"],
     podNadpis: "Vyberte kvalitu",
     podText: "Každou paletu projdeme ručně a zařadíme do třídy. Dostanete tu, kterou jste objednali, a platíte jen za kvalitu, kterou potřebujete.",
@@ -115,7 +116,7 @@ export const PRODUKTY: Produkt[] = [
     vyska: 144,
     kind: "paleta",
     foto: { src: B + "/foto/produkty/eur-nova.webp", alt: "Nová EUR paleta" },
-    parametry: [["Stav", "nová, nepoužitá"], ...PAR_EUR, KAMION_EUR],
+    parametry: [["Stav", "nová, nepoužitá"], ...PAR_EUR, ISPM_NOVA, KAMION_EUR],
     popis: [
       "Nová EUR paleta ještě nevezla žádné zboží. Je z čistého světlého dřeva a na špalících má značku EPAL nebo EUR/UIC.",
       "Unese až 1500 kg při rovnoměrném zatížení a měníte ji kus za kus jako každou jinou EUR paletu.",
@@ -146,7 +147,7 @@ export const PRODUKTY: Produkt[] = [
       { src: B + "/foto/produkty/eur-a-1.webp", alt: "Použitá EUR paleta třídy A, světlá" },
       { src: B + "/foto/produkty/eur-a-2.webp", alt: "Světlá EUR paleta třídy A, pohled na horní plochu" },
     ],
-    parametry: [["Stav", "použitá, menší opotřebení"], ...PAR_EUR, KAMION_EUR],
+    parametry: [["Stav", "použitá, menší opotřebení"], ...PAR_EUR, ISPM_POUZITA, KAMION_EUR],
     popis: [
       "Použitá EUR paleta s menším opotřebením. Dřevo je převážně světlé a smí být lehce naštípnuté.",
       "Na každé straně má aspoň jedno čitelné označení EPAL nebo EUR/UIC, takže ji dál měníte kus za kus.",
@@ -175,7 +176,7 @@ export const PRODUKTY: Produkt[] = [
       { src: B + "/foto/produkty/eur-b-2.webp", alt: "Tmavá EUR paleta třídy B s vyměněným prknem" },
       { src: B + "/foto/produkty/eur-b-3.webp", alt: "Tmavá EUR paleta třídy B, pohled na horní plochu" },
     ],
-    parametry: [["Stav", "použitá, víc cyklů, plně funkční"], ...PAR_EUR, KAMION_EUR],
+    parametry: [["Stav", "použitá, víc cyklů, plně funkční"], ...PAR_EUR, ISPM_POUZITA, KAMION_EUR],
     popis: [
       "Použitá EUR paleta, která má za sebou víc cyklů. Dřevo je tmavší, paleta je plně funkční.",
       "Unese stejně jako áčko a dá se dál měnit kus za kus. Na každé straně má aspoň jedno čitelné označení EPAL nebo EUR/UIC.",
@@ -234,7 +235,7 @@ export const PRODUKTY: Produkt[] = [
       "Hodí se pod lehké zboží, které odjede k odběrateli a paleta se vám už nevrátí. Neplatíte za silnější paletu, než potřebujete.",
       "Rozměrem sedí na EUR paletu, takže projde stejnými regály i vozíky. Do kamionu se jich v zámku vejde 812.",
     ],
-    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_DOHODA, FAQ_CENA, FAQ_DOPRAVA],
+    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_POUZITE, FAQ_CENA, FAQ_DOPRAVA],
   },
   {
     slug: "paleta-1200x800-tunovka",
@@ -257,7 +258,7 @@ export const PRODUKTY: Produkt[] = [
       "Dodáváme je použité, namíchané světlé i tmavé. Kdo bere pravidelně, s tím se domluvíme i na kvalitě.",
       "Rozměrem sedí na EUR paletu, takže projde stejnými regály i vozíky.",
     ],
-    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_DOHODA, FAQ_CENA, FAQ_DOPRAVA],
+    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_POUZITE, FAQ_CENA, FAQ_DOPRAVA],
     overit: "Fotka 1200x800.jpg: je to tunovka, nebo silná? Zatím u tunovky.",
   },
   {
@@ -280,7 +281,7 @@ export const PRODUKTY: Produkt[] = [
       "Dodáváme je použité, namíchané světlé i tmavé. Kdo bere pravidelně, s tím se domluvíme i na kvalitě.",
       "Rozměrem sedí na EUR paletu, takže projde stejnými regály i vozíky.",
     ],
-    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_DOHODA, FAQ_CENA, FAQ_DOPRAVA],
+    faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_POUZITE, FAQ_CENA, FAQ_DOPRAVA],
     overit: "Silná paleta: chybí skutečná fotka, 3D model je bez předlohy.",
   },
 
@@ -327,7 +328,7 @@ export const PRODUKTY: Produkt[] = [
       "Používá se hlavně pro pytlované zboží, krabice a kartony. Unese 1 000 kg a víc.",
       "Palety CP1 třídíme zvlášť od ostatních provedení, takže nedostanete směs.",
     ],
-    faq: [FAQ_PROVEDENI, FAQ_ISPM_OBJEDNAVKA, FAQ_CENA, FAQ_DOPRAVA],
+    faq: [FAQ_PROVEDENI, FAQ_ISPM_POUZITE, FAQ_CENA, FAQ_DOPRAVA],
     overit: "CP1: chybí skutečná fotka, 3D model je podle listu EPAL.",
   },
   {
@@ -349,7 +350,7 @@ export const PRODUKTY: Produkt[] = [
       "Unese 1 000 kg a víc. Používá se pro pytle s peletami, hnojivem, stavebními směsmi a surovinami.",
       "Rámové palety třídíme zvlášť od ostatních provedení, takže nedostanete směs.",
     ],
-    faq: [FAQ_PROVEDENI, FAQ_ISPM_OBJEDNAVKA, FAQ_CENA, FAQ_DOPRAVA],
+    faq: [FAQ_PROVEDENI, FAQ_ISPM_POUZITE, FAQ_CENA, FAQ_DOPRAVA],
     overit: "Rámová 1200 × 1000: chybí skutečná fotka.",
   },
   {
@@ -372,7 +373,7 @@ export const PRODUKTY: Produkt[] = [
       "Unese 1 000 kg a víc. Používá se pro pytle s peletami, hnojivem, stavebními směsmi a surovinami.",
       "Klasické palety třídíme zvlášť od ostatních provedení, takže nedostanete směs.",
     ],
-    faq: [FAQ_PROVEDENI, FAQ_ISPM_OBJEDNAVKA, FAQ_CENA, FAQ_DOPRAVA],
+    faq: [FAQ_PROVEDENI, FAQ_ISPM_POUZITE, FAQ_CENA, FAQ_DOPRAVA],
     overit: "Klasická 1200 × 1000: Product DNA říká 9 horních prken, fotka má 7. Které platí?",
   },
 
