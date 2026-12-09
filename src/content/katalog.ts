@@ -62,8 +62,8 @@ const FAQ_DOPRAVA: [string, string] = [
 
 const FAQ_AB: [string, string] = ["Jaký je rozdíl mezi třídou A a B?", "Áčko je světlejší a méně použité, béčko tmavší. Obě unesou stejně a obě se dají dál měnit."];
 const FAQ_JEDNORAZOVA: [string, string] = ["Kdy se vyplatí jednorázová paleta místo EUR?", "Když zboží odjíždí a paleta se vám nevrátí. Ušetříte rozdíl v ceně."];
-/* ISPM 15 jen u nových palet. Použité palety buď ošetření mají z výroby, nebo ne; dodatečně je neošetřujeme (Lukáš 9. 12. 2026). */
-const FAQ_ISPM_POUZITE: [string, string] = ["Máte je s ošetřením ISPM 15?", "Použité palety ošetření buď mají z výroby, nebo nemají. Dodatečně je neošetřujeme. Když potřebujete palety pro export, napište počet: ověříme, kolik jich se značkou ISPM 15 máme skladem, nebo vám dodáme nové ošetřené."];
+/* ISPM 15: všechny EUR palety jsou tepelně ošetřené podle licence (značka IPPC na prostředním špalíku). U ostatních použitých palet ošetření buď mají z výroby, nebo ne; dodatečně je neošetřujeme (Lukáš 9. 12. 2026). */
+const FAQ_ISPM_POUZITE: [string, string] = ["Máte je s ošetřením ISPM 15?", "Použité palety ošetření buď mají z výroby, nebo nemají. Dodatečně je neošetřujeme. Pro export doporučujeme EUR palety, ty jsou tepelně ošetřené všechny. Nebo vám dodáme nové ošetřené palety."];
 const FAQ_PROVEDENI: [string, string] = ["Dostanu jedno provedení, nebo směs?", "Jedno. Klasické, CP1 i rámové palety třídíme každé zvlášť."];
 
 const PAR_EUR: [string, string][] = [
@@ -71,8 +71,8 @@ const PAR_EUR: [string, string][] = [
   ["Nosnost", "až 1500 kg při rovnoměrném zatížení"],
   ["Značení", "EPAL nebo EUR/UIC, čitelné"],
   ["Norma", "UIC 435-2"],
+  ["Ošetření", "ISPM 15, tepelně, značka na prostředním špalíku"],
 ];
-const ISPM_NOVA: [string, string] = ["Ošetření", "ISPM 15, tepelně"];
 const ISPM_POUZITA: [string, string] = ["ISPM 15", "jen palety, které ho mají z výroby"];
 const KAMION_EUR: [string, string] = ["Na kamion", "561 až 594 ks na sobě, 700 až 756 ks v zámku"];
 const PAR_JEDNORAZOVA: [string, string][] = [["Značení", "bez značky EUR"], ["Stav", "použitá, může být opravená"], ["Barva", "mix světlé a tmavé"]];
@@ -91,7 +91,7 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1200, 800],
     vyska: 144,
     kind: "paleta",
-    parametry: [...PAR_EUR, ["ISPM 15", "nové ano, použité jen ty, které ho mají z výroby"]],
+    parametry: PAR_EUR,
     pod: ["eur-paleta-nova", "eur-paleta-trida-a", "eur-paleta-trida-b"],
     podNadpis: "Vyberte kvalitu",
     podText: "Každou paletu projdeme ručně a zařadíme do třídy. Dostanete tu, kterou jste objednali, a platíte jen za kvalitu, kterou potřebujete.",
@@ -116,7 +116,7 @@ export const PRODUKTY: Produkt[] = [
     vyska: 144,
     kind: "paleta",
     foto: { src: B + "/foto/produkty/eur-nova.webp", alt: "Nová EUR paleta" },
-    parametry: [["Stav", "nová, nepoužitá"], ...PAR_EUR, ISPM_NOVA, KAMION_EUR],
+    parametry: [["Stav", "nová, nepoužitá"], ...PAR_EUR, KAMION_EUR],
     popis: [
       "Nová EUR paleta ještě nevezla žádné zboží. Je z čistého světlého dřeva a na špalících má značku EPAL nebo EUR/UIC.",
       "Unese až 1500 kg při rovnoměrném zatížení a měníte ji kus za kus jako každou jinou EUR paletu.",
@@ -147,7 +147,7 @@ export const PRODUKTY: Produkt[] = [
       { src: B + "/foto/produkty/eur-a-1.webp", alt: "Použitá EUR paleta třídy A, světlá" },
       { src: B + "/foto/produkty/eur-a-2.webp", alt: "Světlá EUR paleta třídy A, pohled na horní plochu" },
     ],
-    parametry: [["Stav", "použitá, menší opotřebení"], ...PAR_EUR, ISPM_POUZITA, KAMION_EUR],
+    parametry: [["Stav", "použitá, menší opotřebení"], ...PAR_EUR, KAMION_EUR],
     popis: [
       "Použitá EUR paleta s menším opotřebením. Dřevo je převážně světlé a smí být lehce naštípnuté.",
       "Na každé straně má aspoň jedno čitelné označení EPAL nebo EUR/UIC, takže ji dál měníte kus za kus.",
@@ -176,7 +176,7 @@ export const PRODUKTY: Produkt[] = [
       { src: B + "/foto/produkty/eur-b-2.webp", alt: "Tmavá EUR paleta třídy B s vyměněným prknem" },
       { src: B + "/foto/produkty/eur-b-3.webp", alt: "Tmavá EUR paleta třídy B, pohled na horní plochu" },
     ],
-    parametry: [["Stav", "použitá, víc cyklů, plně funkční"], ...PAR_EUR, ISPM_POUZITA, KAMION_EUR],
+    parametry: [["Stav", "použitá, víc cyklů, plně funkční"], ...PAR_EUR, KAMION_EUR],
     popis: [
       "Použitá EUR paleta, která má za sebou víc cyklů. Dřevo je tmavší, paleta je plně funkční.",
       "Unese stejně jako áčko a dá se dál měnit kus za kus. Na každé straně má aspoň jedno čitelné označení EPAL nebo EUR/UIC.",
