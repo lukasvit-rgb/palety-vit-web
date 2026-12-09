@@ -8,6 +8,7 @@ import { Kroky, type Krok } from "@/components/kroky";
 import { ZProvozu } from "@/components/z-provozu";
 import { aktualityVerejne } from "@/content/aktuality";
 import { datumCZ } from "@/content/blog";
+import { Nadpis1 } from "@/components/blocks";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
@@ -51,10 +52,9 @@ export default function Home() {
           <div className="absolute inset-0 bg-[rgba(22,19,20,.72)] md:bg-transparent md:bg-[linear-gradient(90deg,rgba(22,19,20,.94)_0%,rgba(22,19,20,.78)_38%,rgba(22,19,20,.15)_78%)]" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(0deg,rgba(22,19,20,1),rgba(22,19,20,0))]" />
           <div className="beat relative mx-auto max-w-[1280px] px-6 pb-20 pt-16 md:px-12 md:pb-32 md:pt-28">
-            <p className="text-[16px] text-grey-light">Použité dřevěné palety pro firmy · Lomnička u Tišnova</p>
-            <h1 data-motion="words" className="mt-5 text-[clamp(3rem,7vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
+            <Nadpis1 eyebrow="Prodej a výkup použitých palet · Lomnička u Tišnova" label="Co řekneme, platí." className="text-[clamp(3rem,7vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
               Co řekneme, <span className="mark">platí.</span>
-            </h1>
+            </Nadpis1>
             <p className="mt-7 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">
               Palety vám přivezeme a vykoupíme. Bereme i poškozené, opravíme je sami s licencí EPAL a UIC. Nabídku pošleme nejpozději další pracovní den a palety dovezeme tak, jak jsme se domluvili.
             </p>

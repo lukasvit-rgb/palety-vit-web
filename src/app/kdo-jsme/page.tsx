@@ -4,8 +4,8 @@ import { CtaBand, H2, WRAP, PageHero } from "@/components/blocks";
 import { B, velka } from "@/lib/base";
 
 export const metadata: Metadata = stranka("kdo-jsme", "/kdo-jsme/", {
-  title: "Kdo jsme",
-  description: "Bráchové Lukáš a Ondřej Vítovi a parta deseti lidí. Palety děláme od roku 2019 v Lomničce u Tišnova.",
+  title: "Kdo jsme | Palety Vít, Lomnička u Tišnova",
+  description: "Bráchové Lukáš a Ondřej Vítovi a parta deseti lidí. Palety vykupujeme, třídíme, opravujeme a prodáváme v Lomničce u Tišnova.",
 });
 
 const OSA = [
@@ -22,7 +22,7 @@ export default function KdoJsme() {
     <>
       {/* areál z dronu; bratři až níž (prodáváme palety, ne bratry) */}
       <PageHero
-        eyebrow="Kdo jsme"
+        eyebrow="Kdo stojí za Palety Vít"
         title="Jsme Lukáš a Ondřej, bráchové od palet"
         text="Palety Vít jsme založili na konci roku 2019 v Lomničce u Tišnova. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme."
         img={B + "/foto/dji-0002.webp"}
@@ -37,7 +37,7 @@ export default function KdoJsme() {
         <div className="beat">
         <h2 className={H2}>Co řekneme, platí</h2>
         <p className="mt-6 text-[clamp(1.3rem,2.2vw,1.7rem)] leading-[1.45]">
-          V oboru se často slibuje hodně. My radši méně, a to pak platí. Nabídka nejpozději další pracovní den, palety skoro vždy skladem a kamion, který přijede, jak jsme se domluvili.
+          V oboru se často slibuje hodně. My radši méně, a to pak platí. Nabídka nejpozději další pracovní den, palety skladem a kamion, který přijede, jak jsme se domluvili.
         </p>
         </div>
       </section>
@@ -60,7 +60,7 @@ export default function KdoJsme() {
         <div className="relative min-h-[320px]"><img {...velka(B + "/foto/dji-0004.webp", "(min-width: 768px) 50vw, 100vw")} alt="Sklad palet v areálu Palety Vít z dronu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
           <h2 className={H2}>Vlastní areál se skladem a halou</h2>
-          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Díky němu máme skoro vždy dost palet skladem. Kolem 30 000 kusů.</p>
+          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Díky němu držíme skladem kolem 30 000 palet.</p>
         </div>
       </section>
 

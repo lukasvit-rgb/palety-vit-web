@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { PalletDrawing } from "./pallet-drawing";
 import { PalletSketch } from "./pallet-sketch";
 import { Vykres, type Model } from "./vykres";
@@ -6,6 +7,18 @@ import { Predmet3D, type Predmet } from "./predmet-3d";
 import type { Kind } from "@/content/katalog";
 import { PoptavkaForm, type Co } from "./poptavka-form";
 import { B, velka } from "@/lib/base";
+
+/* Hlavní nadpis: malý řádek nad ním je jeho součástí, aby vyhledávač četl i hledané slovo
+   („Prodej a výkup použitých palet · …“ + slogan). Vzhled beze změny (SEO texty, schválil Lukáš 9. 12. 2026).
+   Animace slov běží jen na velkém textu; jméno nadpisu pro čtečky dává aria-label. */
+export function Nadpis1({ eyebrow, label, className, children }: { eyebrow: string; label: string; className: string; children: ReactNode }) {
+  return (
+    <h1 aria-label={`${eyebrow}: ${label}`}>
+      <span className="block text-[16px] font-normal leading-normal tracking-normal text-grey-light">{eyebrow}</span>
+      <span data-motion="words" className={`mt-5 block ${className}`}>{children}</span>
+    </h1>
+  );
+}
 
 /* Sdílené bloky podstránek ve stylu úvodu: černý úvod, výzva na konci. */
 
@@ -42,10 +55,9 @@ export function PageHero({
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#161314_0%,rgba(22,19,20,.55)_45%,rgba(22,19,20,.1)_100%)] md:bg-[linear-gradient(90deg,#161314_0%,rgba(22,19,20,.78)_28%,rgba(22,19,20,.2)_62%,rgba(22,19,20,0)_100%)]" />
         </div>
         <div className="beat relative mx-auto max-w-[1280px] px-6 pb-16 pt-[230px] md:px-12 md:pb-28 md:pt-28">
-          <p className="text-[16px] text-grey-light">{eyebrow}</p>
-          <h1 data-motion="words" className="mt-5 max-w-[40rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
+          <Nadpis1 eyebrow={eyebrow} label={`${title}${mark ? " " + mark : ""}`} className="max-w-[40rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
             {title} {mark && <span className="mark whitespace-nowrap">{mark}</span>}
-          </h1>
+          </Nadpis1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
           {cta && (
             <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
@@ -61,10 +73,9 @@ export function PageHero({
       <section className="bg-ink text-white" data-anchor="uvod-vykres">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-6 pb-16 pt-14 md:grid-cols-[1fr_1fr] md:px-12 md:pb-20 md:pt-20">
           <div className="beat">
-            <p className="text-[16px] text-grey-light">{eyebrow}</p>
-            <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
+            <Nadpis1 eyebrow={eyebrow} label={`${title}${mark ? " " + mark : ""}`} className="text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
               {title} {mark && <span className="mark whitespace-nowrap">{mark}</span>}
-            </h1>
+            </Nadpis1>
             <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
             {cta && (
               <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">
@@ -98,10 +109,9 @@ export function PageHero({
     <section className="bg-ink text-white" data-anchor="uvod">
       <div className="mx-auto grid max-w-[1280px] md:grid-cols-[1.15fr_1fr]">
         <div className="beat px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
-          <p className="text-[16px] text-grey-light">{eyebrow}</p>
-          <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
+          <Nadpis1 eyebrow={eyebrow} label={`${title}${mark ? " " + mark : ""}`} className="text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
             {title} {mark && <span className="mark whitespace-nowrap">{mark}</span>}
-          </h1>
+          </Nadpis1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">{text}</p>
           {cta && (
             <Link href={cta.href} className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">

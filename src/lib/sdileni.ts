@@ -28,5 +28,8 @@ export function sdileni(titulek: string, popis: string | undefined, obrazek: str
 
 /* Popis stránky + náhled při sdílení. Titulek do náhledu: „<title> | Palety Vít“. */
 export function stranka(obrazek: string, cesta: string, m: Metadata & { title: string; description?: string }): Metadata {
-  return { ...m, ...sdileni(`${m.title} | Palety Vít`, m.description ?? undefined, obrazek, cesta) };
+  /* Titulek, který už jméno firmy obsahuje (Kdo jsme, Kontakt), se použije celý, bez přípony. */
+  const plny = m.title.includes("Palety Vít");
+  const t = plny ? m.title : `${m.title} | Palety Vít`;
+  return { ...m, title: plny ? { absolute: m.title } : m.title, ...sdileni(t, m.description ?? undefined, obrazek, cesta) };
 }

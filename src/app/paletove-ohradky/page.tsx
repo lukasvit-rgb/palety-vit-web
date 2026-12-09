@@ -10,7 +10,7 @@ import { B } from "@/lib/base";
 export const metadata: Metadata = stranka("ohradky", "/paletove-ohradky/", {
   title: "Paletové ohrádky 1200 × 800 použité i nové",
   description:
-    "Dřevěné paletové ohrádky (nástavce) 1200 × 800 pro kovovýrobu, slévárny a výrobu. Použité světlé i tmavé skladem, nové na objednávku. Až 2 500 ks na kamion. Lomnička u Tišnova, Brno, celá ČR.",
+    "Dřevěné paletové ohrádky (nástavce) 1200 × 800. Použité světlé i tmavé skladem, nové na objednávku, k nim víka. Až 2 500 ks na kamion, po celé ČR.",
 });
 
 const VARIANTY = [
@@ -133,7 +133,7 @@ export default function Ohradky() {
             ))}
           </div>
           <p className="mt-8 text-[16px] text-grey">
-            Ohrádky najdete i v <Link href="/katalog/paletovy-nastavec-1200x800/" className="underline underline-offset-4">katalogu</Link>.
+            K ohrádkám nabízíme i <Link href="/katalog/paletove-viko/" className="underline underline-offset-4">paletové víko 1200 × 800</Link> a <Link href="/katalog/paletovy-nastavec-800x600/" className="underline underline-offset-4">ohrádku 800 × 600 na půlpaletu</Link>.
           </p>
         </div>
       </section>

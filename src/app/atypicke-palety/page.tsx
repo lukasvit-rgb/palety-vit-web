@@ -9,9 +9,9 @@ import { produkt } from "@/content/katalog";
    Atypy jsou na objednávku podle zásob z výkupu: nikdy nepsat „skladem“. Texty se ladí v kroku 3. */
 
 export const metadata: Metadata = stranka("atypicke", "/atypicke-palety/", {
-  title: "Použité atypické palety 1200 × 1000, CP3 1140 × 1140, čtvercové",
+  title: "Atypické palety CP3, čtvercové a půlpalety",
   description:
-    "Použité atypické palety pro big bagy a zboží, které se nevejde na europaletu: 1200 × 1000, chemické CP1–CP9, čtvercové 1000–1150 mm, půlpalety. Na objednávku, nabídka nejpozději další pracovní den. Lomnička u Tišnova, Brno, celá ČR.",
+    "Použité atypické palety: CP3 1140 × 1140, čtvercové 1000 × 1000 a 1100 × 1100, půlpalety 800 × 600. Na objednávku, nabídka nejpozději další pracovní den.",
 });
 
 /* karty produktů: skutečné fotky jsou až na kartě, tady jen lehký rozcestník */
@@ -49,7 +49,7 @@ export default function Atypy() {
           {KARTY.map((x) => <ProduktKarta key={x.slug} p={x} />)}
         </div>
         <p className="mt-8 max-w-3xl text-[18px] leading-relaxed text-grey">
-          Dodáváme i další chemické palety CP (CP1, CP2 a CP9) a čtvercové palety 1050 × 1050 a 1150 × 1150 mm. Napište rozměr a řekneme, co máme. Palety 1200 × 1000 mají <Link href="/katalog/paleta-1200x1000/" className="underline underline-offset-4">vlastní stránku</Link>.
+          Dodáváme i další chemické palety CP (CP1, CP2 a CP9) a čtvercové palety 1050 × 1050 a 1150 × 1150 mm. Napište rozměr a řekneme, co máme. <Link href="/katalog/paleta-1200x1000/" className="underline underline-offset-4">Palety 1200 × 1000</Link> mají vlastní stránku.
         </p>
       </section>
 

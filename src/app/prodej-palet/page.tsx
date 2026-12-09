@@ -7,8 +7,8 @@ import { B, velka } from "@/lib/base";
 import { TYPY } from "@/content/typy";
 
 export const metadata: Metadata = stranka("prodej-palet", "/prodej-palet/", {
-  title: "Prodej palet: EUR palety, jednorázové, 1200 × 1000 a atypické",
-  description: "EUR palety 1200 × 800 nové i použité ve třídě A a B, jednorázové palety, palety 1200 × 1000 a atypické palety. Vyberte typ, nabídku pošleme nejpozději další pracovní den. Lomnička u Tišnova, celá ČR.",
+  title: "Prodej použitých palet a europalet, celá ČR",
+  description: "Použité EUR palety třídy A a B, jednorázové, 1200 × 1000 i atypy. Kamionem po celé ČR: Morava, Čechy i Praha. Nabídka nejpozději další pracovní den.",
 });
 
 /* Rozcestník: čtyři typy palet, u každého tři podprodukty s vlastní kartou (rozhodnutí Lukáše 8. 12. 2026).
@@ -115,9 +115,9 @@ export default function Prodej() {
       <section className="grid bg-sand md:grid-cols-2" data-anchor="doprava">
         <div className="relative min-h-[300px]"><img {...velka(B + "/foto/lv-38.webp", "(min-width: 768px) 50vw, 100vw")} alt="Palety naložené v kamionu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
-          <h2 className={H2}>Dovezeme je, nebo si pro ně přijeďte</h2>
-          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Vozíme po celé ČR, ideálně plný kamion. Menší množství domluvíme podle vzdálenosti. Termín dodání vám napíšeme v nabídce a ten platí.</p>
-          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Můžete si pro palety přijet do Lomničky. Po domluvě vás naložíme do 30 minut. Pondělí až pátek 7:00–15:30.</p>
+          <h2 className={H2}>Palety dovezeme po celé republice</h2>
+          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Kamionem vozíme na Moravu, do Čech i do Prahy, ideálně plný kamion. V okolí Lomničky u Tišnova vozíme i menším autem. Termín dodání vám napíšeme v nabídce a ten platí.</p>
+          <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Sklad máme v Lomničce u Tišnova, 30 km od Brna. Když si pro palety přijedete sami, po domluvě vás naložíme do 30 minut. Pondělí až pátek 7:00–15:30.</p>
         </div>
       </section>
 

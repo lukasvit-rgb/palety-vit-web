@@ -14,9 +14,9 @@ import { INDEXOVAT } from "@/lib/indexace";
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-archivo" });
 const plex = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
-const TITULEK = "Prodej a výkup použitých palet | Palety Vít, Tišnov – Brno";
+const TITULEK = "Prodej a výkup použitých palet po celé ČR | Palety Vít";
 const POPIS =
-  "Použité dřevěné palety pro firmy. Prodej a výkup palet, třídění do tříd A a B. Opravujeme s licencí EPAL a UIC. Nabídka nejpozději další pracovní den. Lomnička u Tišnova, celá ČR.";
+  "Použité dřevěné palety pro firmy po celé ČR: prodej, výkup a třídění. Opravujeme s licencí EPAL a UIC. Nabídka nejpozději další pracovní den.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(WEB + "/"),

@@ -10,6 +10,10 @@ export type Produkt = {
   nazev: string;
   /* titulek stránky pro vyhledávače, když se má lišit od názvu */
   titulek?: string;
+  /* Popis pro Google a Seznam psaný ručně (do 160 znaků). Bez něj se skládá ze šablony. */
+  popisGoogle?: string;
+  /* Hlavní stránka pro vyhledávače, když karta opakuje obsah jiné stránky: canonical tam, karta mimo mapu webu. */
+  hlavni?: string;
   kratce: string;
   rozmer: [number, number]; // délka × šířka v mm
   vyska?: number;
@@ -80,7 +84,8 @@ export const PRODUKTY: Produkt[] = [
     model: { typ: "paleta", rozmer: [1200, 800], ton: "svetla" },
     kat: "eur",
     nazev: "EUR palety 1200 × 800",
-    titulek: "EUR palety 1200 × 800 nové a použité, třída A a B",
+    titulek: "Europalety 1200 × 800: nové, třída A a B",
+    popisGoogle: "Europalety 1200 × 800 se značkou EPAL nebo EUR/UIC: nové, světlé třídy A a tmavé třídy B. Ručně tříděné, skladem v Lomničce u Tišnova. Dovezeme po celé ČR.",
     kratce: "Nová, světlá (třída A) a tmavá (třída B)",
     rozmer: [1200, 800],
     vyska: 144,
@@ -278,7 +283,7 @@ export const PRODUKTY: Produkt[] = [
     model: { typ: "paleta", rozmer: [1200, 1000], jednorazova: true, horni: 7, ton: "pouzita", vyskaKota: false },
     kat: "1200x1000",
     nazev: "Palety 1200 × 1000",
-    titulek: "Použité palety 1200 × 1000: CP1, rámové a klasické",
+    titulek: "Palety 1200 × 1000: CP1, rámové a klasické",
     kratce: "CP1, rámová nebo klasická, nosnost přes 1 000 kg",
     rozmer: [1200, 1000],
     kind: "paleta",
@@ -419,6 +424,8 @@ export const PRODUKTY: Produkt[] = [
   },
   {
     slug: "paletovy-nastavec-1200x800",
+    /* Ve vyhledávání ji zastupuje stránka Paletové ohrádky (stejné varianty i fotky). */
+    hlavni: "/paletove-ohradky/",
     model: { typ: "ohradka", rozmer: [1200, 800], ton: "svetla", tonOhradky: "svetla" },
     kat: "prislusenstvi",
     nazev: "Paletová ohrádka 1200 × 800",

@@ -6,7 +6,7 @@ import { B, velka } from "@/lib/base";
 import { MapaGoogle } from "@/components/mapa-google";
 
 export const metadata: Metadata = stranka("kontakt", "/kontakt/", {
-  title: "Kontakt",
+  title: "Kontakt | Palety Vít, Lomnička 187, Tišnov",
   description: "Zavolejte nebo napište. Pondělí až pátek 7:00–15:30. Lomnička 187, 666 01 Tišnov. Palety Vít s.r.o., IČO 17811422.",
 });
 

@@ -25,7 +25,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = produkt((await params).slug);
   if (!p) return {};
-  return stranka(`k-${p.slug}`, `/katalog/${p.slug}/`, { title: p.titulek ?? p.nazev, description: `${p.nazev}. ${p.kratce}. ${p.popis[0]} Nabídka nejpozději další pracovní den.` });
+  const m = stranka(`k-${p.slug}`, `/katalog/${p.slug}/`, { title: p.titulek ?? p.nazev, description: p.popisGoogle ?? `${p.nazev}. ${p.kratce}. ${p.popis[0]} Nabídka nejpozději další pracovní den.` });
+  return p.hlavni ? { ...m, alternates: { canonical: `${WEB}${p.hlavni}` } } : m;
 }
 
 /* co u nás platí u každé dodávky (Product DNA: garance a termíny) */

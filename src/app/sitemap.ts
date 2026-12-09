@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     s("/opravene-palety/", 0.6),
     s("/kdo-jsme/", 0.5),
     s("/kontakt/", 0.6),
-    ...PRODUKTY.map((p) => s(`/katalog/${p.slug}/`, 0.7)),
+    ...PRODUKTY.filter((p) => !p.hlavni).map((p) => s(`/katalog/${p.slug}/`, 0.7)),
     ...(aktuality.length ? [s("/aktuality/", 0.4)] : []),
     ...(clanky.length ? [s("/blog/", 0.4), ...clanky.map((c) => s(`/blog/${c.slug}/`, 0.5))] : []),
     s("/ochrana-osobnich-udaju/", 0.1),

@@ -12,7 +12,7 @@ import { WEB } from "@/lib/sdileni";
    k soukromníkům pro palety nejezdíme. Kontakt pro soukromníky: Ondřej Vít, WhatsApp i telefon 777 501 656. */
 
 export const metadata: Metadata = stranka("soukromnici", "/vykup-palet/soukromnici/", {
-  title: "Výkup palet pro soukromníky",
+  title: "Výkup palet pro soukromníky v Tišnově",
   description: "Máte pár palet? Přivezte je do Lomničky u Tišnova, před vámi je přebereme a zaplatíme hotově. Pondělí až pátek 7:00–15:30, bez ohlášení.",
 });
 
@@ -57,7 +57,7 @@ export default function Soukromnici() {
     <>
       <JsonLd data={LD} />
       <PageHero
-        eyebrow="Výkup palet · mám pár palet"
+        eyebrow="Výkup palet pro soukromníky"
         title="Z palet za garáží"
         mark="hotovost"
         text="Naložíte, přivezete, my je před vámi přebereme a peníze dostanete na ruku. Naklikejte, co máte, a cenu vám řekneme."

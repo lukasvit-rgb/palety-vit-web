@@ -9,8 +9,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = stranka("licence", "/opravene-palety/", {
-  title: "Licence EPAL a UIC: EUR palety opravujeme sami",
-  description: "Palety Vít je licencovaný opravce EUR palet v systémech EPAL (CZ-326) i UIC. Poškozené palety vykoupíme, opravíme a zařadíme do třídy A nebo B. Kvalitu oprav každý měsíc kontroluje nezávislý inspektor.",
+  title: "Opravené EUR palety, licence EPAL a UIC",
+  description: "Jsme licencovaný opravce EUR palet v systémech EPAL (CZ-326) a UIC. Poškozené palety vykoupíme, opravíme a zařadíme do třídy A nebo B.",
 });
 
 const LIC = [

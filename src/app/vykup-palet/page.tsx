@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { stranka } from "@/lib/sdileni";
 import type { Metadata } from "next";
-import { PoptavkaSekce, H2, WRAP } from "@/components/blocks";
+import { PoptavkaSekce, H2, WRAP, Nadpis1 } from "@/components/blocks";
 import { Kroky, Otazky, type Krok } from "@/components/kroky";
 import { B, velka } from "@/lib/base";
 import { JsonLd, FIRMA, CR, drobecky } from "@/lib/jsonld";
@@ -13,8 +13,8 @@ import { WEB } from "@/lib/sdileni";
    dojezd 40 km / 100 ks je interní údaj. Ukázku protokolu zatím neukazovat, jen popsat, co obsahuje. */
 
 export const metadata: Metadata = stranka("vykup-palet", "/vykup-palet/", {
-  title: "Výkup palet, i poškozených",
-  description: "Vykoupíme použité i poškozené dřevěné palety. Firmám pošleme nabídku s jednou konečnou cenou nejpozději další pracovní den, do 5 pracovních dnů mají třídicí protokol. Soukromníkům zaplatíme hotově na místě. Lomnička u Tišnova.",
+  title: "Výkup palet a europalet, i poškozených, celá ČR",
+  description: "Vykoupíme europalety, jednorázové palety, atypy, gitterboxy a MARS bedny, i poškozené, po celé ČR. Nabídka s konečnou cenou nejpozději další pracovní den.",
 });
 
 const KROKY: Krok[] = [
@@ -24,13 +24,13 @@ const KROKY: Krok[] = [
   { kdy: "do 5 pracovních dnů", t: "Protokol a peníze", d: "Palety roztřídíme kus po kusu. V protokolu vidíte, kolik kusů bylo jakých a za kolik. Podle něj vystavíte fakturu.", img: "krok-protokol", alt: "Palety roztříděné do tří stohů: světlé, tmavé a k opravě, 3D model" },
 ];
 
-const BEREME: [string, string][] = [
+const BEREME: [string, string, string?][] = [
   ["EUR palety A i B", "1200 × 800"],
-  ["Poškozené EUR palety", "opravíme"],
+  ["Poškozené EUR palety", "opravíme", "/opravene-palety/"],
   ["Standardní palety, i jednorázové", "1200 × 800"],
   ["Palety 1200 × 1000 a chemické CP", "CP1, CP2, CP3, CP9"],
   ["Čtvercové palety", "1000 až 1150 mm"],
-  ["Paletové ohrádky a půlpalety", ""],
+  ["Paletové ohrádky a půlpalety", "", "/paletove-ohradky/"],
   ["Gitterboxy a MARS bedny", "i poškozené"],
 ];
 
@@ -53,8 +53,15 @@ const DUVODY = [
   ["Jeden člověk, jeden telefon", "Nabídku, termín i platbu s vámi řeší Lukáš Vít. Voláte rovnou jemu."],
 ];
 
+/* Za kolik palety vykoupíme (SEO texty, schválil Lukáš 9. 12. 2026): bez čísel, ceny jen v nabídce. */
+const CENA_ZAVISI = [
+  ["Druh palet", "europalety, jednorázové, atypy, gitterboxy"],
+  ["Stav", "celé, k opravě, nebo jen na materiál"],
+  ["Počet kusů", ""],
+  ["Vzdálenost", "od Lomničky u Tišnova"],
+];
+
 const FAQ: [string, string][] = [
-  ["Kolik za palety dostaneme?", "Záleží na druhu, stavu, množství a hlavně na tom, jak daleko pro ně jedeme. Proto posíláme nabídku na míru s jednou konečnou cenou u vás. Pošlete fotky a počet a máte ji nejpozději další pracovní den."],
   ["Kdy dostaneme peníze?", "První obchod platíme hned. U dalších se domluvíme na splatnosti."],
   ["Jinde nám nabízí víc.", "Cena je jedna věc. Druhá je, jestli si pro palety opravdu přijedou, kdy je roztřídí a kdy zaplatí. U nás máte třídění do 5 pracovních dnů, protokol a první obchod placený hned."],
   ["Kdo palety naloží?", "Přijede kamion, naložení je na vás. Potřebujete k tomu vozík a obsluhu. Když je nemáte, řekněte to předem, zkusíme najít řešení."],
@@ -89,10 +96,9 @@ export default function Vykup() {
         </div>
         <div className="relative mx-auto max-w-[1280px] px-6 pb-14 pt-16 md:px-12 md:pb-16 md:pt-24">
           <div className="beat max-w-[44rem]">
-            <p className="text-[16px] text-grey-light">Výkup palet · Lomnička u Tišnova</p>
-            <h1 data-motion="words" className="mt-5 text-[clamp(2.8rem,6.4vw,5.2rem)] font-semibold leading-[1.03] tracking-[-0.025em]">
+            <Nadpis1 eyebrow="Výkup palet · Lomnička u Tišnova" label="Vykoupíme vaše palety, i ty rozbité." className="text-[clamp(2.8rem,6.4vw,5.2rem)] font-semibold leading-[1.03] tracking-[-0.025em]">
               Vykoupíme vaše palety, <span className="mark">i ty rozbité.</span>
-            </h1>
+            </Nadpis1>
             <p className="mt-8 text-[18px] text-grey-light">Kolik jich máte?</p>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -130,15 +136,17 @@ export default function Vykup() {
 
       <section className={`${WRAP} grid gap-12 py-20 md:grid-cols-2 md:py-28`} data-anchor="co-vykupujeme" id="co">
         <div className="beat">
-          <h2 className={H2}>Co vykupujeme</h2>
+          <h2 className={H2}>Co vykupujeme: europalety, jednorázové palety i atypy</h2>
           <ul className="mt-6 border-t border-ink">
-            {BEREME.map(([t, s]) => (
+            {BEREME.map(([t, s, href]) => (
               <li key={t} className="flex items-baseline justify-between gap-4 border-b border-black/10 py-4 text-[18px]">
-                <span>{t}</span>
+                {href ? <Link href={href} className="underline decoration-black/25 underline-offset-4 hover:decoration-ink">{t}</Link> : <span>{t}</span>}
                 {s && <span className="shrink-0 font-mono text-[13px] text-grey">{s}</span>}
               </li>
             ))}
           </ul>
+          <h3 className="mt-8 text-[22px] font-semibold">Gitterboxy a MARS bedny</h3>
+          <p className="mt-2 text-[18px] leading-relaxed text-grey">Vykoupíme je i poškozené. Odvezeme je jedním svozem spolu s paletami.</p>
           <p className="mt-6 text-[18px] leading-relaxed text-grey"><b className="font-semibold text-ink">Nebereme:</b> shnilé palety, čínské palety a nic z plastu. Překližkové palety jen po dohodě.</p>
         </div>
         <div className="aspect-[4/3] overflow-hidden rounded-[8px] md:aspect-auto">
@@ -147,6 +155,29 @@ export default function Vykup() {
         </div>
       </section>
 
+      <section className="border-t border-black/10" data-anchor="cena">
+        <div className={`${WRAP} grid gap-14 py-20 md:grid-cols-2 md:gap-12 md:py-28`}>
+          <div className="beat">
+            <h2 className={H2}>Za kolik palety vykoupíme</h2>
+            <p className="mt-6 text-[18px] leading-relaxed text-grey">Veřejný ceník výkupu nemáme. Cena záleží na tom, co a kolik máte a kam pro palety jedeme:</p>
+            <ul className="mt-6 border-t border-ink">
+              {CENA_ZAVISI.map(([t, s]) => (
+                <li key={t} className="flex items-baseline justify-between gap-4 border-b border-black/10 py-4 text-[18px]">
+                  <span>{t}</span>
+                  {s && <span className="text-right text-[15px] text-grey">{s}</span>}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[18px] leading-relaxed text-grey">Pošlete fotky a počet. Nabídku s jednou konečnou cenou u vás máte nejpozději další pracovní den. Doprava už je v ní. Když palety odpovídají fotkám a popisu, nic se dodatečně neodečítá.</p>
+            <a href="#poptavka" className="mt-8 inline-block rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Chci nabídku na výkup</a>
+          </div>
+          <div className="beat">
+            <h2 className={H2}>Vykupujeme po celé republice</h2>
+            <p className="mt-6 text-[18px] leading-relaxed text-grey">Pro palety přijedeme kamionem na Moravu, do Čech i do Prahy. Na delší cestu jezdíme pro plný kamion, v okolí Lomničky u Tišnova, 30 km od Brna, i pro menší množství.</p>
+            <p className="mt-4 text-[18px] leading-relaxed text-grey">Pár kusů můžete přivézt k nám, pondělí až pátek 7:00–15:30. <Link href="/vykup-palet/soukromnici/" className="font-semibold text-ink underline underline-offset-4">Jak to chodí</Link></p>
+          </div>
+        </div>
+      </section>
       <section className="border-t border-black/10" data-anchor="proc">
         <div className={`${WRAP} py-20 md:py-28`}>
           <div className="beat grid gap-6 md:grid-cols-[1fr_1fr] md:items-end md:gap-12">
