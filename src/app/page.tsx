@@ -52,8 +52,8 @@ export default function Home() {
           <div className="absolute inset-0 bg-[rgba(22,19,20,.72)] md:bg-transparent md:bg-[linear-gradient(90deg,rgba(22,19,20,.94)_0%,rgba(22,19,20,.78)_38%,rgba(22,19,20,.15)_78%)]" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(0deg,rgba(22,19,20,1),rgba(22,19,20,0))]" />
           <div className="beat relative mx-auto max-w-[1280px] px-6 pb-20 pt-16 md:px-12 md:pb-32 md:pt-28">
-            <Nadpis1 eyebrow="Prodej a výkup použitých palet · Lomnička u Tišnova" label="Co řekneme, platí." className="text-[clamp(3rem,7vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
-              Co řekneme, <span className="mark">platí.</span>
+            <Nadpis1 eyebrow="Prodej a výkup použitých palet · Lomnička u Tišnova" label="Co řekneme, to platí." className="text-[clamp(3rem,7vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
+              Co řekneme, to <span className="mark">platí.</span>
             </Nadpis1>
             <p className="mt-7 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">
               Prodáváme použité palety a dovezeme je po celé ČR. Nabídku pošleme nejpozději další pracovní den a palety přivezeme, jak jsme se domluvili. Palety, které vám přebývají, od vás vykoupíme, i poškozené.

@@ -40,7 +40,7 @@ export default function KdoJsme() {
           <img {...velka(B + "/foto/lv-58.webp", "(min-width: 768px) 50vw, 100vw")} alt="Lukáš a Ondřej Vítovi mezi paletami v hale" className="h-full w-full object-cover object-[50%_30%]" loading="lazy" />
         </div>
         <div className="beat">
-        <h2 className={H2}>Co řekneme, platí</h2>
+        <h2 className={H2}>Co řekneme, to platí</h2>
         <p className="mt-6 text-[clamp(1.3rem,2.2vw,1.7rem)] leading-[1.45]">
           V oboru se často slibuje hodně. My radši méně, a to pak platí. Nabídka nejpozději další pracovní den, palety skladem a kamion, který přijede, jak jsme se domluvili.
         </p>

@@ -183,7 +183,7 @@ export default function Vykup() {
       <section className="border-t border-black/10" data-anchor="proc">
         <div className={`${WRAP} py-20 md:py-28`}>
           <div className="beat grid gap-6 md:grid-cols-[1fr_1fr] md:items-end md:gap-12">
-            <h2 className={H2}>Co řekneme, platí</h2>
+            <h2 className={H2}>Co řekneme, to platí</h2>
             <p className="text-[18px] leading-relaxed text-grey">Výkup je pro nás zdroj zboží, ne vedlejší činnost. Proto odpovídáme rychle, cena z nabídky platí a platíme podle toho, co je v protokolu.</p>
           </div>
           <div className="beat mt-10 grid grid-cols-2 border-t border-ink md:grid-cols-4">
