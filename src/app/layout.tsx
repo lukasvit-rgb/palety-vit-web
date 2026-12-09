@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   ...sdileni(TITULEK, POPIS, "uvod", "/"),
   robots: INDEXOVAT ? { index: true, follow: true } : { index: false, follow: false },
   icons: { icon: B + "/brand/palety_logo_black.svg" },
+  /* ověření webu v Seznam Webmasteru (Lukáš 9. 12. 2026) */
+  other: { "seznam-wmt": "idOx7wmH6gyMhdwpWBG4sFkJBuf63ii4" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
