@@ -249,30 +249,20 @@ function KartaStranka({ p }: { p: Produkt }) {
   const zpet = typ ? `/katalog/${typ.slug}/` : p.kat === "rozmery" ? "/atypicke-palety/" : p.kat === "prislusenstvi" ? "/paletove-ohradky/" : "/prodej-palet/";
   const f = fotky(p);
   const u = `/katalog/${p.slug}/`;
-  /* Produkt bez ceny (ceny na webu nejsou). Neověřené fotky a stav u stránek s více variantami vynechat. */
-  const stav = p.varianty || p.slug === "paletove-viko" ? {} : { itemCondition: `https://schema.org/${p.slug.endsWith("-nova") ? "NewCondition" : "UsedCondition"}` };
+  /* Bez typu Product: ceny na webu nejsou (Lukáš 9. 12. 2026) a Google u Product bez ceny hlásí neplatnou položku.
+     Stránku popisuje WebPage s popisem a fotkou; údaje o paletě nese text stránky. */
   const ld = [
     {
       "@type": "WebPage",
       "@id": `${WEB}${u}#stranka`,
       url: `${WEB}${u}`,
       name: p.titulek ?? p.nazev,
+      description: p.popis.slice(0, 2).join(" "),
       inLanguage: "cs",
       isPartOf: { "@id": `${WEB}/#web` },
+      about: { "@id": `${WEB}/#firma` },
       breadcrumb: { "@id": `${WEB}${u}#drobecky` },
-      mainEntity: { "@id": `${WEB}${u}#produkt` },
-    },
-    {
-      "@type": "Product",
-      "@id": `${WEB}${u}#produkt`,
-      name: p.nazev,
-      description: p.popis.slice(0, 2).join(" "),
-      url: `${WEB}${u}`,
-      ...(p.overit || !f.length ? {} : { image: f.map((x) => absolutni(x.src)) }),
-      sku: p.slug,
-      category: kat.nazev,
-      ...stav,
-      additionalProperty: p.parametry.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+      ...(p.overit || !f.length ? {} : { primaryImageOfPage: absolutni(f[0].src) }),
     },
     drobecky(u, [...cesta, [p.k ?? p.nazev]]),
   ];

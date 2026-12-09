@@ -7,8 +7,8 @@ import { skryt } from "@/lib/indexace";
 
 /* Dokud blog nemá zveřejněný článek, do vyhledávání nepatří (prázdná stránka). */
 export const metadata: Metadata = stranka("uvod", "/blog/", {
-  title: "Blog o paletách",
-  description: "Rady k paletám pro firmy: třídy EUR palet, výkup, opravy, doprava a export.",
+  title: "Blog o paletách: rady pro firmy",
+  description: "Rady k paletám pro firmy: rozměry a třídy EUR palet, výkup, opravy, ohrádky, doprava a export s ošetřením ISPM 15. Píšeme z provozu v Lomničce.",
   ...(verejne().length ? {} : { robots: skryt }),
 });
 
