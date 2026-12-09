@@ -14,7 +14,7 @@ export function Kroky({ kroky }: { kroky: Krok[] }) {
       {kroky.map((k, i) => (
         <li key={k.t} className="beat flex flex-col overflow-hidden rounded-[8px] border border-black/10 bg-white">
           <div className="aspect-[4/3] overflow-hidden bg-sand">
-            <img src={`${B}/foto/3d/${k.img}.jpg`} alt={k.alt} className="h-full w-full object-cover" loading="lazy" />
+            <img src={`${B}/foto/3d/${k.img}.webp`} alt={k.alt} className="h-full w-full object-cover" loading="lazy" />
           </div>
           <div className={`flex flex-1 flex-col ${uzke ? "p-5" : "p-6"}`}>
             <p className="font-mono text-[13px] text-grey">

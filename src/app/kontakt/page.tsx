@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { stranka } from "@/lib/sdileni";
 import { H2, WRAP } from "@/components/blocks";
 import { PoptavkaForm } from "@/components/poptavka-form";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
 import { MapaGoogle } from "@/components/mapa-google";
 
 export const metadata: Metadata = stranka("kontakt", "/kontakt/", {
@@ -34,8 +34,8 @@ const FIRMA: [string, string][] = [
 
 /* Lidé (podle dosavadního webu paletyvit.cz, 8. 12. 2026). Fotky: profi focení 2024 (portréty Lukáše a Ondřeje). */
 const LIDE = [
-  { jmeno: "Bc. Lukáš Vít", role: "jednatel", co: "Nabídky pro firmy, prodej i výkup palet.", tel: "+420 730 154 501", mail: "lukas.vit@paletyvit.cz", foto: "lukas.jpg" },
-  { jmeno: "Ondřej Vít", role: "obchodní manažer", co: "Obchod a výkup palet od soukromníků, i přes WhatsApp.", tel: "+420 777 501 656", mail: "ondrej.vit@paletyvit.cz", foto: "ondrej.jpg" },
+  { jmeno: "Bc. Lukáš Vít", role: "jednatel", co: "Nabídky pro firmy, prodej i výkup palet.", tel: "+420 730 154 501", mail: "lukas.vit@paletyvit.cz", foto: "lukas.webp" },
+  { jmeno: "Ondřej Vít", role: "obchodní manažer", co: "Obchod a výkup palet od soukromníků, i přes WhatsApp.", tel: "+420 777 501 656", mail: "ondrej.vit@paletyvit.cz", foto: "ondrej.webp" },
 ];
 
 export default function Kontakt() {
@@ -87,7 +87,7 @@ export default function Kontakt() {
       <section className="grid bg-sand md:grid-cols-2" data-anchor="kde" id="kde">
         <div className="relative min-h-[300px] md:order-2">
           {/* asset: brand-assets — dron, areál v Lomničce 17. 10. 2026 */}
-          <img src={B + "/foto/dji-0160.jpg"} alt="Areál Palety Vít v Lomničce u Tišnova z dronu: haly, stohy palet a příjezdová cesta" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img {...velka(B + "/foto/dji-0160.webp", "(min-width: 768px) 50vw, 100vw")} alt="Areál Palety Vít v Lomničce u Tišnova z dronu: haly, stohy palet a příjezdová cesta" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         </div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
           <h2 className={H2}>Kde nás najdete</h2>

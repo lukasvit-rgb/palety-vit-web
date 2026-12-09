@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { stranka } from "@/lib/sdileni";
 import { CtaBand, H2, WRAP, PageHero } from "@/components/blocks";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
 
 export const metadata: Metadata = stranka("kdo-jsme", "/kdo-jsme/", {
   title: "Kdo jsme",
@@ -25,14 +25,14 @@ export default function KdoJsme() {
         eyebrow="Kdo jsme"
         title="Jsme Lukáš a Ondřej, bráchové od palet"
         text="Palety Vít jsme založili na konci roku 2019 v Lomničce u Tišnova. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme."
-        img={B + "/foto/dji-0002.jpg"}
+        img={B + "/foto/dji-0002.webp"}
         alt="Areál Palety Vít v Lomničce z dronu"
         variant="photo"
       />
 
       <section className={`${WRAP} grid items-center gap-10 py-20 md:grid-cols-[1fr_1.2fr] md:py-28`} data-anchor="slovo">
         <div className="aspect-[4/3] overflow-hidden rounded-[8px]">
-          <img src={B + "/foto/lv-58.jpg"} alt="Lukáš a Ondřej Vítovi mezi paletami v hale" className="h-full w-full object-cover object-[50%_30%]" loading="lazy" />
+          <img {...velka(B + "/foto/lv-58.webp", "(min-width: 768px) 50vw, 100vw")} alt="Lukáš a Ondřej Vítovi mezi paletami v hale" className="h-full w-full object-cover object-[50%_30%]" loading="lazy" />
         </div>
         <div className="beat">
         <h2 className={H2}>Co řekneme, platí</h2>
@@ -57,7 +57,7 @@ export default function KdoJsme() {
       </section>
 
       <section className="grid md:grid-cols-2" data-anchor="areal">
-        <div className="relative min-h-[320px]"><img src={B + "/foto/dji-0004.jpg"} alt="Sklad palet v areálu Palety Vít z dronu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
+        <div className="relative min-h-[320px]"><img {...velka(B + "/foto/dji-0004.webp", "(min-width: 768px) 50vw, 100vw")} alt="Sklad palet v areálu Palety Vít z dronu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
           <h2 className={H2}>Vlastní areál se skladem a halou</h2>
           <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Díky němu máme skoro vždy dost palet skladem. Kolem 30 000 kusů.</p>

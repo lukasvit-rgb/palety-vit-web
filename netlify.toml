@@ -1,0 +1,8 @@
+# Nastavení pro Netlify (ostrý web). Zkušební web na GitHubu ho nepoužívá.
+# Indexaci zapíná až spuštění: viz SPUSTENI.md (NEXT_PUBLIC_INDEXOVAT a NEXT_PUBLIC_WEB).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[functions]
+  directory = "netlify/functions"

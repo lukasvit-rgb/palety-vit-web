@@ -6,12 +6,12 @@ import { AKTUALITY } from "@/content/aktuality";
 
 /* Mapa webu pro Google a Seznam (sitemap.xml). Jen stránky, které mají být ve vyhledávání:
    bez děkovací stránky, bez pomocného katalogu a bez ukázkových (koncept) článků a aktualit.
-   Aktuality a blog přibudou samy, až v nich bude první zveřejněný text. */
+   Aktuality a blog přibudou samy, až v nich bude první zveřejněný text.
+   Datum změny se neuvádí: datum sestavení by bylo nepravdivé a vyhledávače by mu přestaly věřit. */
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const ted = new Date();
-  const s = (cesta: string, priority: number): MetadataRoute.Sitemap[number] => ({ url: `${WEB}${cesta}`, lastModified: ted, priority });
+  const s = (cesta: string, priority: number): MetadataRoute.Sitemap[number] => ({ url: `${WEB}${cesta}`, priority });
   const clanky = verejne();
   const aktuality = AKTUALITY.filter((a) => !a.koncept);
   return [

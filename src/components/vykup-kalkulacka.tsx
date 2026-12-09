@@ -104,7 +104,7 @@ export function VykupKalkulacka() {
                 const v = q[r.id] || 0;
                 return (
                   <li key={r.id} className={`flex items-center gap-3 rounded-[6px] px-2 py-2.5 transition-colors sm:gap-4 ${v ? "bg-sand" : ""}`}>
-                    <img src={`${B}/foto/3d/m/${r.img}.jpg`} alt="" width={72} height={54} className="h-[39px] w-[52px] shrink-0 rounded-[4px] border border-black/10 bg-sand object-cover sm:h-[54px] sm:w-[72px]" loading="lazy" />
+                    <img src={`${B}/foto/3d/m/${r.img}.webp`} alt="" width={72} height={54} className="h-[39px] w-[52px] shrink-0 rounded-[4px] border border-black/10 bg-sand object-cover sm:h-[54px] sm:w-[72px]" loading="lazy" />
                     <div className="min-w-0 flex-1">
                       <b className="block text-[17px] font-semibold leading-snug">{r.n}</b>
                       {r.h && <span className="block text-[15px] leading-snug text-grey">{r.h}</span>}

@@ -11,7 +11,8 @@ import { Predmet3D } from "@/components/predmet-3d";
 import { PRODUKTY, KATEGORIE, DOSTUPNOST, produkt, podprodukty, fotky, type Produkt } from "@/content/katalog";
 import { TYPY } from "@/content/typy";
 import { B, fotoTrida } from "@/lib/base";
-import { stranka } from "@/lib/sdileni";
+import { stranka, WEB } from "@/lib/sdileni";
+import { JsonLd, drobecky, absolutni } from "@/lib/jsonld";
 
 /* Dvě podoby stránky (rozhodnutí Lukáše 8. 12. 2026):
    – stránka typu (EUR palety, jednorázové, 1200 × 1000) je lehký rozcestník na tři karty produktů,
@@ -88,8 +89,26 @@ function TypStranka({ p }: { p: Produkt }) {
   const kat = KATEGORIE.find((k) => k.id === p.kat)!;
   const karty = podprodukty(p);
   const dalsiTypy = TYPY.filter((t) => t.id !== p.kat);
+  const u = `/katalog/${p.slug}/`;
+  const ld = [
+    {
+      "@type": "CollectionPage",
+      "@id": `${WEB}${u}#stranka`,
+      url: `${WEB}${u}`,
+      name: p.titulek ?? p.nazev,
+      inLanguage: "cs",
+      isPartOf: { "@id": `${WEB}/#web` },
+      breadcrumb: { "@id": `${WEB}${u}#drobecky` },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: karty.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${WEB}/katalog/${x.slug}/`, name: x.nazev })),
+      },
+    },
+    drobecky(u, [["Prodej palet", "/prodej-palet/"], [kat.nazev]]),
+  ];
   return (
     <>
+      <JsonLd data={ld} />
       {/* úvod stejný jako u Atypických palet a karet produktů: text vlevo, otočný 3D model vpravo (Lukáš 8. 12. 2026) */}
       <section className="bg-ink text-white" data-anchor="uvod-typ">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-6 pb-14 pt-10 md:grid-cols-[1fr_1fr] md:px-12 md:pb-20 md:pt-14">
@@ -144,7 +163,7 @@ function TypStranka({ p }: { p: Produkt }) {
             {dalsiTypy.map((t) => (
               <Link key={t.id} href={t.href} className="group overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/40">
                 <div className="aspect-[16/9] overflow-hidden bg-sand">
-                  <img src={`${B}/foto/3d/${t.m}.jpg`} alt={`${t.t}: 3D model`} className="h-full w-full object-cover" loading="lazy" />
+                  <img src={`${B}/foto/3d/${t.m}.webp`} alt={`${t.t}: 3D model`} className="h-full w-full object-cover" loading="lazy" />
                 </div>
                 <div className="p-5">
                   <h3 className="text-[18px] font-semibold">{t.t}</h3>
@@ -175,9 +194,38 @@ function KartaStranka({ p }: { p: Produkt }) {
   const sourozenci = (typ ? podprodukty(typ) : PRODUKTY.filter((x) => x.kat === p.kat && !x.pod)).filter((x) => x.slug !== p.slug).slice(0, 3);
   const zpet = typ ? `/katalog/${typ.slug}/` : p.kat === "rozmery" ? "/atypicke-palety/" : p.kat === "prislusenstvi" ? "/paletove-ohradky/" : "/prodej-palet/";
   const f = fotky(p);
+  const u = `/katalog/${p.slug}/`;
+  /* Produkt bez ceny (ceny na webu nejsou). Neověřené fotky a stav u stránek s více variantami vynechat. */
+  const stav = p.varianty || p.slug === "paletove-viko" ? {} : { itemCondition: `https://schema.org/${p.slug.endsWith("-nova") ? "NewCondition" : "UsedCondition"}` };
+  const ld = [
+    {
+      "@type": "WebPage",
+      "@id": `${WEB}${u}#stranka`,
+      url: `${WEB}${u}`,
+      name: p.titulek ?? p.nazev,
+      inLanguage: "cs",
+      isPartOf: { "@id": `${WEB}/#web` },
+      breadcrumb: { "@id": `${WEB}${u}#drobecky` },
+      mainEntity: { "@id": `${WEB}${u}#produkt` },
+    },
+    {
+      "@type": "Product",
+      "@id": `${WEB}${u}#produkt`,
+      name: p.nazev,
+      description: p.popis.slice(0, 2).join(" "),
+      url: `${WEB}${u}`,
+      ...(p.overit || !f.length ? {} : { image: f.map((x) => absolutni(x.src)) }),
+      sku: p.slug,
+      category: kat.nazev,
+      ...stav,
+      additionalProperty: p.parametry.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+    },
+    drobecky(u, [...cesta, [p.k ?? p.nazev]]),
+  ];
 
   return (
     <>
+      <JsonLd data={ld} />
       <section className="bg-ink text-white" data-anchor="uvod-produkt">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-6 pb-14 pt-10 md:grid-cols-[1fr_1fr] md:px-12 md:pb-20 md:pt-14">
           <div className="beat">

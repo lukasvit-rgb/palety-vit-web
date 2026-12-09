@@ -39,7 +39,7 @@ export function ZProvozu({ novinky = [] }: { novinky?: Novinka[] }) {
                     <video
                       className="absolute inset-0 h-full w-full object-cover"
                       src={`${B}/video/provoz/${v.slug}.mp4`}
-                      poster={`${B}/foto/provoz/${v.slug}.jpg`}
+                      poster={`${B}/foto/provoz/${v.slug}.webp`}
                       autoPlay
                       muted
                       loop
@@ -49,7 +49,7 @@ export function ZProvozu({ novinky = [] }: { novinky?: Novinka[] }) {
                     />
                   ) : (
                     <button type="button" onClick={() => setHraje(v.slug)} aria-label={`Přehrát video: ${v.t}`} className="group absolute inset-0 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
-                      <img src={`${B}/foto/provoz/${v.slug}.jpg`} alt={v.alt} width={540} height={960} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                      <img src={`${B}/foto/provoz/${v.slug}.webp`} alt={v.alt} width={540} height={960} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                       <span className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink transition-colors group-hover:bg-ink group-hover:text-white" aria-hidden>
                         <Play size={18} strokeWidth={1.5} className="translate-x-[1px] fill-current" />
                       </span>

@@ -72,7 +72,7 @@ export default function Ohradky() {
           ))}
         </dl>
         <figure className="mt-8 flex items-center gap-5 rounded-[8px] border border-black/10 bg-white p-4">
-          <img src={`${B}/foto/produkty/ohradky-balik.jpg`} alt="Balík složených paletových ohrádek" className="h-32 w-32 shrink-0 object-contain" loading="lazy" />
+          <img src={`${B}/foto/produkty/ohradky-balik.webp`} alt="Balík složených paletových ohrádek" className="h-32 w-32 shrink-0 object-contain" loading="lazy" />
           <figcaption className="text-[16px] leading-relaxed text-grey">Složené ohrádky vozíme v balících. Do kamionu jich naložíme až 2 500.</figcaption>
         </figure>
         </div>
@@ -85,7 +85,7 @@ export default function Ohradky() {
             {VARIANTY.map((v) => (
               <div key={v.t} className="overflow-hidden rounded-[8px] border border-black/10 bg-white">
                 <div className="aspect-[4/3] border-b border-black/10">
-                  <img src={`${B}/foto/produkty/${v.img}.jpg`} alt={v.alt} className="h-full w-full object-contain p-3" loading="lazy" />
+                  <img src={`${B}/foto/produkty/${v.img}.webp`} alt={v.alt} className="h-full w-full object-contain p-3" loading="lazy" />
                 </div>
                 <div className="p-7">
                   <h3 className="text-[22px] font-semibold">{v.t}</h3>

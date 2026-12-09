@@ -3,10 +3,13 @@ import { stranka } from "@/lib/sdileni";
 import Link from "next/link";
 import { CtaBand, WRAP } from "@/components/blocks";
 import { verejne, datumCZ } from "@/content/blog";
+import { skryt } from "@/lib/indexace";
 
+/* Dokud blog nemá zveřejněný článek, do vyhledávání nepatří (prázdná stránka). */
 export const metadata: Metadata = stranka("uvod", "/blog/", {
   title: "Blog o paletách",
   description: "Rady k paletám pro firmy: třídy EUR palet, výkup, opravy, doprava a export.",
+  ...(verejne().length ? {} : { robots: skryt }),
 });
 
 export default function Blog() {

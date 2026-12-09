@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { WRAP } from "@/components/blocks";
+
+export const metadata: Metadata = { title: "Stránka nenalezena", robots: { index: false } };
 
 export default function NotFound() {
   return (

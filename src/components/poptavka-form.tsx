@@ -173,7 +173,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
                     <input type="checkbox" checked={druhy.includes(v.t)} onChange={() => prepni(v.t)} className="peer sr-only" />
                     <span className="flex h-full flex-col gap-2 rounded-[6px] border border-black/25 p-1.5 pb-2.5 text-[15px] font-medium leading-tight transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pink">
                       {v.m ? (
-                        <img src={`${B}/foto/3d/m/${v.m}.jpg`} alt="" width={288} height={216} loading="lazy" className="aspect-[4/3] w-full rounded-[4px] bg-sand object-cover" />
+                        <img src={`${B}/foto/3d/m/${v.m}.webp`} alt="" width={288} height={216} loading="lazy" className="aspect-[4/3] w-full rounded-[4px] bg-sand object-cover" />
                       ) : (
                         <span className="flex aspect-[4/3] w-full items-center justify-center rounded-[4px] bg-sand font-mono text-[22px] text-grey" aria-hidden>?</span>
                       )}

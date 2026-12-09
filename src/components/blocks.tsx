@@ -5,7 +5,7 @@ import { Vykres, type Model } from "./vykres";
 import { Predmet3D, type Predmet } from "./predmet-3d";
 import type { Kind } from "@/content/katalog";
 import { PoptavkaForm, type Co } from "./poptavka-form";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
 
 /* Sdílené bloky podstránek ve stylu úvodu: černý úvod, výzva na konci. */
 
@@ -38,7 +38,7 @@ export function PageHero({
       <section className="relative overflow-hidden bg-ink text-white" data-anchor="uvod-fotka">
         <div className="absolute inset-x-0 top-0 h-[360px] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[62%]">
           {/* asset: brand-assets — profi focení 2024 */}
-          <img src={img} alt={alt} className="h-full w-full object-cover" />
+          <img {...velka(img, "(min-width: 768px) 62vw, 100vw")} alt={alt} fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#161314_0%,rgba(22,19,20,.55)_45%,rgba(22,19,20,.1)_100%)] md:bg-[linear-gradient(90deg,#161314_0%,rgba(22,19,20,.78)_28%,rgba(22,19,20,.2)_62%,rgba(22,19,20,0)_100%)]" />
         </div>
         <div className="beat relative mx-auto max-w-[1280px] px-6 pb-16 pt-[230px] md:px-12 md:pb-28 md:pt-28">
@@ -111,7 +111,7 @@ export function PageHero({
         </div>
         <div className="relative min-h-[300px] md:min-h-[460px]">
           {/* asset: brand-assets — profi focení 2024 */}
-          <img src={img} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
+          <img {...velka(img, "(min-width: 768px) 50vw, 100vw")} alt={alt} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </div>
       </div>
     </section>
@@ -149,7 +149,7 @@ export function PoptavkaSekce({ co, paleta, osoba, title = "Co potřebujete?", t
           <p className="mt-4 text-[18px] leading-relaxed text-grey">{text}</p>
           {osoba && (
             <div className="mt-8 flex items-center gap-4">
-              <img src={B + "/foto/lukas.jpg"} alt="Lukáš Vít" width={64} height={64} className="h-16 w-16 rounded-full object-cover" loading="lazy" />
+              <img src={B + "/foto/lukas.webp"} alt="Lukáš Vít" width={64} height={64} className="h-16 w-16 rounded-full object-cover" loading="lazy" />
               <div className="text-[16px] leading-snug"><b className="block text-[18px] font-semibold">Lukáš Vít</b><span className="text-grey">Nabídku, termín i platbu řešíte s ním.</span></div>
             </div>
           )}

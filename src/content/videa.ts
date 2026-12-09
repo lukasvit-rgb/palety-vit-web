@@ -1,5 +1,5 @@
 /* Videa z provozu na úvodní stránce a odkazy na sítě.
-   Nové video: soubor do public/video/provoz/<slug>.mp4 (na výšku, bez zvuku), úvodní snímek do public/foto/provoz/<slug>.jpg
+   Nové video: soubor do public/video/provoz/<slug>.mp4 (na výšku, bez zvuku), úvodní snímek do public/foto/provoz/<slug>.webp
    a jeden řádek sem nahoru. Ukazují se první čtyři.
    Pravidlo: obličej smí být vidět jen Lukášův a Ondřejův, zaměstnanci jen bez obličeje. */
 

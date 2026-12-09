@@ -3,7 +3,7 @@ import { stranka } from "@/lib/sdileni";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
 import { TYPY } from "@/content/typy";
 
 export const metadata: Metadata = stranka("prodej-palet", "/prodej-palet/", {
@@ -30,7 +30,7 @@ export default function Prodej() {
         mark="skladem"
         text="EUR palety, jednorázové, 1200 × 1000 i atypické rozměry pro výrobu, sklady a expedici. Vyberte typ a řekněte nám, kolik jich potřebujete a kam. Nabídku pošleme nejpozději další pracovní den."
         cta={{ label: "Vybrat typ palety", href: "#typy" }}
-        img={B + "/foto/lv-56.jpg"}
+        img={B + "/foto/lv-56.webp"}
         alt="Vysokozdvižný vozík mezi stohy použitých EUR palet ve skladu Palety Vít"
         variant="photo"
       />
@@ -57,7 +57,7 @@ export default function Prodej() {
                     <li key={s.href}>
                       <Link href={s.href} className="group block rounded-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
                         <div className="aspect-[4/3] overflow-hidden rounded-[6px] border border-black/10 bg-sand transition-colors group-hover:border-black/50">
-                          <img src={`${B}/foto/3d/${s.m}.jpg`} alt={`${x.t}, ${s.t}: 3D model`} className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100" loading="lazy" />
+                          <img src={`${B}/foto/3d/${s.m}.webp`} alt={`${x.t}, ${s.t}: 3D model`} className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100" loading="lazy" />
                         </div>
                         <span className="mt-2.5 block text-[15px] font-semibold leading-snug underline-offset-4 group-hover:underline md:text-[16px]">{s.t}</span>
                         <span className="mt-0.5 block font-mono text-[12px] leading-snug text-grey">{s.s}</span>
@@ -113,7 +113,7 @@ export default function Prodej() {
       </section>
 
       <section className="grid bg-sand md:grid-cols-2" data-anchor="doprava">
-        <div className="relative min-h-[300px]"><img src={B + "/foto/lv-38.jpg"} alt="Palety naložené v kamionu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
+        <div className="relative min-h-[300px]"><img {...velka(B + "/foto/lv-38.webp", "(min-width: 768px) 50vw, 100vw")} alt="Palety naložené v kamionu" className="absolute inset-0 h-full w-full object-cover" loading="lazy" /></div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
           <h2 className={H2}>Dovezeme je, nebo si pro ně přijeďte</h2>
           <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-grey">Vozíme po celé ČR, ideálně plný kamion. Menší množství domluvíme podle vzdálenosti. Termín dodání vám napíšeme v nabídce a ten platí.</p>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TYPY } from "@/content/typy";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
 import { HeroVideo } from "@/components/hero-video";
 import { Predmet3D, type Predmet } from "@/components/predmet-3d";
 import { Kroky, type Krok } from "@/components/kroky";
@@ -11,7 +11,7 @@ import { datumCZ } from "@/content/blog";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
-  { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/katalog/" } },
+  { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/prodej-palet/#typy" } },
   { title: "Prodat palety", text: "Vykoupíme i rozbité. V okolí Lomničky přijedeme i pro menší množství.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
   { title: "Paletové ohrádky", text: "Skládací ohrádky 1200 × 800 na europaletu a víka. Použité světlé i tmavé máme skladem.", href: "/paletove-ohradky/", predmet: { typ: "ohradka", rozmer: [1200, 800] as [number, number], ton: "svetla", tonOhradky: "svetla", koty: false, zpozdeni: 300 } as Predmet, label: "Paletová ohrádka nasazená na europaletě", sub: { t: "Paletová víka", href: "/katalog/paletove-viko/" } },
 ];
@@ -162,7 +162,7 @@ export default function Home() {
       {/* POŠKOZENÉ PALETY */}
       <section className="grid bg-sand md:grid-cols-2" data-anchor="vykup">
         <div className="relative min-h-[320px]">
-          <img src={B + "/foto/lv-86.jpg"} alt="Poškozená EUR paleta" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img {...velka(B + "/foto/lv-86.webp", "(min-width: 768px) 50vw, 100vw")} alt="Poškozená EUR paleta" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
           <span className="stamp absolute bottom-10 right-10 text-[30px]">VYKOUPÍME</span>
         </div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
@@ -199,7 +199,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1280px] px-6 pb-24 md:px-12" data-anchor="kdo-za-tim-stoji">
         <div className="grid items-center gap-10 md:grid-cols-[420px_1fr]">
           <div className="aspect-[4/3] overflow-hidden rounded-[8px]">
-            <img src={B + "/foto/lv-55.jpg"} alt="Lukáš a Ondřej Vítovi v hale mezi paletami" className="h-full w-full object-cover object-[50%_25%]" loading="lazy" />
+            <img {...velka(B + "/foto/lv-55.webp", "(min-width: 768px) 50vw, 100vw")} alt="Lukáš a Ondřej Vítovi v hale mezi paletami" className="h-full w-full object-cover object-[50%_25%]" loading="lazy" />
           </div>
           <div className="beat">
             <p className="text-[16px] text-grey">Kdo za tím stojí</p>

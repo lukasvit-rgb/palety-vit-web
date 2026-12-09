@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { stranka } from "@/lib/sdileni";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { Kroky, type Krok } from "@/components/kroky";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
+import { JsonLd, FIRMA, CR, drobecky } from "@/lib/jsonld";
+import { WEB } from "@/lib/sdileni";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -25,9 +27,23 @@ const KROKY: Krok[] = [
   { kdy: "po opravě", t: "Zařadíme do třídy A nebo B", d: "Opravenou paletu roztřídíme podle stavu stejně jako ostatní použité EUR palety.", img: "oprava-hotove", alt: "Stoh opravených EUR palet s vyměněnými prkny, 3D model" },
 ];
 
+/* Služba pro vyhledávače a AI asistenty. */
+const LD = {
+  "@type": "Service",
+  "@id": `${WEB}/opravene-palety/#sluzba`,
+  name: "Opravy EUR palet s licencí EPAL a UIC",
+  serviceType: "Oprava palet",
+  url: `${WEB}/opravene-palety/`,
+  description: "Licencovaný opravce EUR palet v systémech EPAL (CZ-326) i UIC (008/2024). Poškozené palety vykoupíme, opravíme a zařadíme do třídy A nebo B. Kvalitu oprav každý měsíc kontroluje nezávislý inspektor.",
+  provider: FIRMA,
+  areaServed: CR,
+  audience: { "@type": "BusinessAudience", name: "Firmy" },
+};
+
 export default function Opravy() {
   return (
     <>
+      <JsonLd data={LD} />
       <PageHero
         eyebrow="Licence EPAL a UIC"
         title="Palety opravujeme s licencí"
@@ -68,7 +84,7 @@ export default function Opravy() {
         </div>
         <div className="aspect-[4/3] overflow-hidden rounded-[8px]">
           {/* asset: brand-assets — profi focení 2024 */}
-          <img src={B + "/foto/lv-27.jpg"} alt="Špalíky palet se značkou CZ-0753 HT" className="h-full w-full object-cover" loading="lazy" />
+          <img {...velka(B + "/foto/lv-27.webp", "(min-width: 768px) 50vw, 100vw")} alt="Špalíky palet se značkou CZ-0753 HT" className="h-full w-full object-cover" loading="lazy" />
         </div>
       </section>
 

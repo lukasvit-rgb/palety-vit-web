@@ -1,10 +1,10 @@
 import { WEB } from "@/lib/sdileni";
+import { JsonLd, CR } from "@/lib/jsonld";
 
 /* Strojově čitelné údaje o firmě (schema.org, JSON-LD) pro Google, Seznam, mapy a AI asistenty.
    Jen ověřené údaje z webu a rejstříku (ARES 8. 12. 2026). Adresa v podobě, kterou schválil Lukáš 9. 12. 2026.
    Ceny ani výkupní podmínky sem nepatří. */
-const DATA = {
-  "@context": "https://schema.org",
+const FIRMA = {
   "@type": "LocalBusiness",
   "@id": `${WEB}/#firma`,
   name: "Palety Vít",
@@ -33,11 +33,11 @@ const DATA = {
       closes: "15:30",
     },
   ],
-  areaServed: { "@type": "Country", name: "Česko" },
+  areaServed: CR,
   foundingDate: "2019",
   numberOfEmployees: { "@type": "QuantitativeValue", value: 10 },
   vatID: "CZ17811422",
-  taxID: "17811422",
+  identifier: { "@type": "PropertyValue", propertyID: "IČO", value: "17811422" },
   founder: [
     { "@type": "Person", name: "Lukáš Vít", jobTitle: "jednatel", sameAs: ["https://www.linkedin.com/in/lukasvit/"] },
     { "@type": "Person", name: "Ondřej Vít", jobTitle: "obchodní manažer" },
@@ -57,14 +57,25 @@ const DATA = {
     "Paletové ohrádky",
     "Ošetření palet podle ISPM 15",
   ],
-  hasCredential: [
-    { "@type": "EducationalOccupationalCredential", name: "Licence EPAL", identifier: "CZ-326" },
-    { "@type": "EducationalOccupationalCredential", name: "Licence EUR/UIC", identifier: "008/2024" },
-    { "@type": "EducationalOccupationalCredential", name: "ISPM 15", identifier: "CZ-0753 HT" },
+  hasCertification: [
+    { "@type": "Certification", name: "Licence EPAL k opravám EUR palet", certificationIdentification: "CZ-326", issuedBy: { "@type": "Organization", name: "EPAL" } },
+    { "@type": "Certification", name: "Licence EUR/UIC k opravám palet podle UIC 435-4", certificationIdentification: "008/2024" },
+    { "@type": "Certification", name: "ISPM 15: ošetření a značení dřevěných obalů", certificationIdentification: "CZ-0753 HT" },
   ],
   sameAs: ["https://www.instagram.com/palety_vit/", "https://www.facebook.com/PaletyVit", "https://www.tiktok.com/@palety_vit"],
 };
 
+/* Web: název webu ve výsledcích vyhledávání. */
+const WEBSITE = {
+  "@type": "WebSite",
+  "@id": `${WEB}/#web`,
+  url: `${WEB}/`,
+  name: "Palety Vít",
+  alternateName: "Palety Vít s.r.o.",
+  inLanguage: "cs",
+  publisher: { "@id": `${WEB}/#firma` },
+};
+
 export function UdajeFirmy() {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(DATA) }} />;
+  return <JsonLd data={[FIRMA, WEBSITE]} />;
 }

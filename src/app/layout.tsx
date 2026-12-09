@@ -9,6 +9,7 @@ import { OdeslaniFormulare } from "@/components/odeslani-formulare";
 import { B } from "@/lib/base";
 import { WEB, sdileni } from "@/lib/sdileni";
 import { UdajeFirmy } from "@/components/udaje-firmy";
+import { INDEXOVAT } from "@/lib/indexace";
 
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-archivo" });
 const plex = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono" });
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   title: { default: TITULEK, template: "%s | Palety Vít" },
   description: POPIS,
   ...sdileni(TITULEK, POPIS, "uvod", "/"),
-  robots: { index: false, follow: false },
+  robots: INDEXOVAT ? { index: true, follow: true } : { index: false, follow: false },
   icons: { icon: B + "/brand/palety_logo_black.svg" },
 };
 

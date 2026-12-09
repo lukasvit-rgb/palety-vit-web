@@ -2,13 +2,13 @@ import type { Produkt } from "@/content/katalog";
 import { PalletSketch } from "./pallet-sketch";
 import { B, fotoTrida } from "@/lib/base";
 
-/* Obrázek produktu na kartě: 3D předmět (obrázek vyrobený z public/3d/predmet3d.js, foto/3d/<slug>.jpg),
+/* Obrázek produktu na kartě: 3D předmět (obrázek vyrobený z public/3d/predmet3d.js, foto/3d/<slug>.webp),
    ať jsou karty v jednom stylu. Skutečné fotky jsou na detailu produktu. Bez modelu fotka, jinak kresba. */
 export function ProduktObraz({ p, className = "" }: { p: Produkt; className?: string }) {
   if (p.model) {
     return (
       <div className={`overflow-hidden bg-sand ${className}`}>
-        <img src={`${B}/foto/3d/${p.slug}.jpg`} alt={`${p.nazev}, 3D model`} className="h-full w-full object-cover" loading="lazy" />
+        <img src={`${B}/foto/3d/${p.slug}.webp`} alt={`${p.nazev}, 3D model`} className="h-full w-full object-cover" loading="lazy" />
       </div>
     );
   }

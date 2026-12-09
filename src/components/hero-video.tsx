@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
 
 /* Úvodní video z profi natáčení 2024, Full HD, jen záběry ze skladu (vozíky, stohy, nakládka) a řezání špalku.
    Na mobilu a při vypnutých animacích zůstává fotka, video se vůbec nestahuje.
@@ -13,7 +13,8 @@ export function HeroVideo() {
   useEffect(() => {
     setVideo(matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches);
   }, []);
-  const poster = B + "/foto/lv-03.jpg";
+  /* Fotka i plakát videa jsou stejný soubor: stahuje se jen jednou. */
+  const foto = velka(B + "/foto/lv-03.webp");
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
@@ -21,19 +22,19 @@ export function HeroVideo() {
   };
   return (
     <>
-      <img src={poster} alt="Vozík převáží stoh palet v areálu Palety Vít" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[40%_50%]" />
+      <img {...foto} alt="Vozík převáží stoh palet v areálu Palety Vít" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[40%_50%]" />
       {video && (
         <>
           <video
             ref={ref}
             className="absolute inset-0 h-full w-full object-cover"
             src={B + "/video/palety-vit-sklad.mp4"}
-            poster={B + "/foto/hero-sklad.jpg"}
+            poster={foto.src}
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-label="Záběry ze skladu Palety Vít: vozíky, stohy palet a nakládka kamionu"
           />
           <button

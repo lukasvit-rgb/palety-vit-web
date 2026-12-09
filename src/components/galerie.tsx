@@ -11,7 +11,7 @@ export function Galerie({ fotky }: { fotky: { src: string; alt: string }[] }) {
   return (
     <figure className="m-0">
       <div className="aspect-[4/3] overflow-hidden rounded-[8px] border border-black/10 bg-white">
-        <img key={f.src} src={f.src} alt={f.alt} className={naBilem(f.src) ? "h-full w-full scale-[1.35] object-contain" : "h-full w-full object-cover"} />
+        <img key={f.src} src={f.src} alt={f.alt} loading="lazy" decoding="async" className={naBilem(f.src) ? "h-full w-full scale-[1.35] object-contain" : "h-full w-full object-cover"} />
       </div>
       {fotky.length > 1 && (
         <div className="mt-3 grid grid-cols-4 gap-3">

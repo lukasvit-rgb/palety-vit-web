@@ -3,7 +3,8 @@ import { B } from "./base";
 
 /* Plná adresa webu. Na zkušebním webu GitHub, při spuštění se nastaví
    NEXT_PUBLIC_WEB=https://paletyvit.cz (nebo s www), podle domény. */
-export const WEB = (process.env.NEXT_PUBLIC_WEB || "https://lukasvit-rgb.github.io") + B;
+export const ORIGIN = process.env.NEXT_PUBLIC_WEB || "https://lukasvit-rgb.github.io";
+export const WEB = ORIGIN + B;
 
 /* Náhled odkazu při sdílení (WhatsApp, Facebook, LinkedIn, e-mail):
    titulek, popis a obrázek 1200 × 630 z public/og/<obrazek>.jpg. */

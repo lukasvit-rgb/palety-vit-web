@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { PageHero, H2, WRAP } from "@/components/blocks";
 import { Kroky, Otazky, type Krok } from "@/components/kroky";
 import { VykupKalkulacka } from "@/components/vykup-kalkulacka";
+import { JsonLd, FIRMA, CR, drobecky } from "@/lib/jsonld";
+import { WEB } from "@/lib/sdileni";
 
 /* Výkupna pro každého ve stejných blocích jako zbytek webu (přestavba 8. 12. 2026, dřív vložená stránka s animací).
    Fakta z Product DNA výkupu: jakékoli množství, bez ohlášení, Po–Pá 7:00–15:30, platba hotově po vytřídění,
@@ -29,9 +31,31 @@ const FAQ: [string, string][] = [
   ["Co nevykupujete?", "Shnilé palety, čínské palety a nic z plastu."],
 ];
 
+/* Služba pro vyhledávače a AI asistenty. Otevírací doba musí sedět s udaje-firmy.tsx. */
+const LD = [
+  {
+    "@type": "Service",
+    "@id": `${WEB}/vykup-palet/soukromnici/#sluzba`,
+    name: "Výkup palet pro soukromníky",
+    serviceType: "Výkup palet",
+    url: `${WEB}/vykup-palet/soukromnici/`,
+    description: "Přivezte palety do Lomničky u Tišnova. Vykoupíme jakékoli množství a zaplatíme hotově. Bez ohlášení, pondělí až pátek 7:00–15:30.",
+    provider: FIRMA,
+    audience: { "@type": "PeopleAudience", name: "Soukromníci" },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      servicePhone: { "@type": "ContactPoint", telephone: "+420777501656" },
+      serviceLocation: { "@type": "Place", name: "Areál Palety Vít", address: { "@type": "PostalAddress", streetAddress: "Lomnička 187", postalCode: "666 01", addressLocality: "Tišnov", addressCountry: "CZ" } },
+    },
+    hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "15:30" },
+  },
+  drobecky("/vykup-palet/soukromnici/", [["Výkup palet", "/vykup-palet/"], ["Výkup palet pro soukromníky"]]),
+];
+
 export default function Soukromnici() {
   return (
     <>
+      <JsonLd data={LD} />
       <PageHero
         eyebrow="Výkup palet · mám pár palet"
         title="Z palet za garáží"

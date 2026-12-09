@@ -3,7 +3,9 @@ import { stranka } from "@/lib/sdileni";
 import type { Metadata } from "next";
 import { PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { Kroky, Otazky, type Krok } from "@/components/kroky";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
+import { JsonLd, FIRMA, CR, drobecky } from "@/lib/jsonld";
+import { WEB } from "@/lib/sdileni";
 
 /* Výkup palet pro firmy ve stejných blocích jako Prodej (přestavba 8. 12. 2026, dřív vložená samostatná stránka s animací).
    Fakta z Product DNA výkupu verze 3 (schválil Lukáš 7. 12. 2026): jedna konečná cena u vás, protokol do 5 pracovních dnů,
@@ -40,9 +42,9 @@ const CISLA = [
 ];
 
 const FOTKY = [
-  { src: "/foto/dji-0002.jpg", alt: "Areál Palety Vít v Lomničce u Tišnova z dronu", t: "Náš areál v Lomničce u Tišnova", velka: true },
-  { src: "/foto/lv-38.jpg", alt: "Palety naložené v kamionu", t: "Naložený kamion" },
-  { src: "/foto/lv-27.jpg", alt: "Nové špalíky se značkou CZ-0753 HT připravené na opravy palet", t: "Co jde opravit, opravíme" },
+  { src: "/foto/dji-0002.webp", alt: "Areál Palety Vít v Lomničce u Tišnova z dronu", t: "Náš areál v Lomničce u Tišnova", velka: true },
+  { src: "/foto/lv-38.webp", alt: "Palety naložené v kamionu", t: "Naložený kamion" },
+  { src: "/foto/lv-27.webp", alt: "Nové špalíky se značkou CZ-0753 HT připravené na opravy palet", t: "Co jde opravit, opravíme" },
 ];
 
 const DUVODY = [
@@ -61,14 +63,28 @@ const FAQ: [string, string][] = [
   ["Máme jich jen pár desítek.", "V okolí Lomničky přijedeme i pro menší množství, domluvíme se. Nebo je přivezte k nám, pondělí až pátek 7:00–15:30."],
 ];
 
+/* Služba pro vyhledávače a AI asistenty. Bez cen a bez interního dojezdu. */
+const LD = {
+  "@type": "Service",
+  "@id": `${WEB}/vykup-palet/#sluzba`,
+  name: "Výkup použitých a poškozených palet pro firmy",
+  serviceType: "Výkup palet",
+  url: `${WEB}/vykup-palet/`,
+  description: "Vykoupíme použité i poškozené dřevěné palety, gitterboxy a MARS bedny. Nabídku s jednou konečnou cenou u vás pošleme nejpozději další pracovní den, odvezeme kamionem a do 5 pracovních dnů dostanete třídicí protokol.",
+  provider: FIRMA,
+  areaServed: CR,
+  audience: { "@type": "BusinessAudience", name: "Firmy" },
+};
+
 export default function Vykup() {
   return (
     <>
+      <JsonLd data={LD} />
       {/* ROZCESTNÍK – černý rám, palety v hlavní roli */}
       <section className="relative overflow-hidden bg-ink text-white" data-anchor="rozcestnik">
         <div className="absolute inset-y-0 right-0 w-full md:w-[56%]">
           {/* asset: brand-assets — profi focení 2024 */}
-          <img src={B + "/foto/lv-80.jpg"} alt="Vykoupené palety v areálu Palety Vít" className="h-full w-full object-cover" />
+          <img {...velka(B + "/foto/lv-80.webp", "(min-width: 768px) 56vw, 100vw")} alt="Vykoupené palety v areálu Palety Vít" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,#161314_0%,rgba(22,19,20,.55)_35%,rgba(22,19,20,.1)_75%)] md:bg-[linear-gradient(90deg,#161314_0%,rgba(22,19,20,0)_35%)]" />
         </div>
         <div className="relative mx-auto max-w-[1280px] px-6 pb-14 pt-16 md:px-12 md:pb-16 md:pt-24">
@@ -127,7 +143,7 @@ export default function Vykup() {
         </div>
         <div className="aspect-[4/3] overflow-hidden rounded-[8px] md:aspect-auto">
           {/* asset: brand-assets — profi focení 2024 */}
-          <img src={B + "/foto/lv-73.jpg"} alt="Stohy použitých palet na dvoře Palety Vít" className="h-full w-full object-cover" loading="lazy" />
+          <img {...velka(B + "/foto/lv-73.webp", "(min-width: 768px) 50vw, 100vw")} alt="Stohy použitých palet na dvoře Palety Vít" className="h-full w-full object-cover" loading="lazy" />
         </div>
       </section>
 

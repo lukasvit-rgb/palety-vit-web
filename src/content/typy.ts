@@ -4,7 +4,7 @@
    Atypy jsou na objednávku podle zásob z výkupu: nikdy nepsat „skladem“. */
 import { produkt } from "./katalog";
 
-/* podprodukt na dlaždici: t = název, s = krátký údaj pod ním, m = obrázek 3D (foto/3d/<m>.jpg) */
+/* podprodukt na dlaždici: t = název, s = krátký údaj pod ním, m = obrázek 3D (foto/3d/<m>.webp) */
 export type Pod = { t: string; s: string; m: string; href: string };
 export type Typ = { id: string; t: string; rozmer: string; d: string; kvalita: string; dostupnost: string; m: string; href: string; vse: string; pod: Pod[] };
 

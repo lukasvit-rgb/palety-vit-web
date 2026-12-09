@@ -3,13 +3,16 @@ import { stranka } from "@/lib/sdileni";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CtaBand, WRAP } from "@/components/blocks";
-import { aktualityVerejne } from "@/content/aktuality";
+import { AKTUALITY, aktualityVerejne } from "@/content/aktuality";
 import { datumCZ } from "@/content/blog";
 import { B } from "@/lib/base";
+import { skryt } from "@/lib/indexace";
 
 export const metadata: Metadata = stranka("uvod", "/aktuality/", {
   title: "Aktuality z provozu",
   description: "Krátké zprávy z areálu Palety Vít v Lomničce u Tišnova: co je nového ve skladu, ve výkupu a v dílně.",
+  /* Dokud nejsou zveřejněné aktuality, do vyhledávání nepatří (prázdná stránka). */
+  ...(AKTUALITY.some((x) => !x.koncept) ? {} : { robots: skryt }),
 });
 
 export default function Aktuality() {
