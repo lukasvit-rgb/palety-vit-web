@@ -35,16 +35,16 @@
 /cart/  /prodej-palet/  301
 /checkout/  /prodej-palet/  301
 
-# Staré články. Dočasně na nejbližší stránku; až budou převedené do blogu, přesměrovat 1:1.
-/l/mezinarodni-standardy-pro-palety-co-musi-kazdy-exporter-vedet-o-ispm-15/  /opravene-palety/  301
-/l/evoluce-euro-palet-od-druhe-svetove-valky-po-soucasnost/  /katalog/eur-paleta/  301
-/l/zaciname-s-paletami-jak-si-vybrat-ty-prave-a-proc-je-dulezite-myslet-na-jejich-dalsi-zivot/  /prodej-palet/  301
-/l/v-dnesni-uspechane-dobe-kdy-se-kazda-sekunda-na-vaze-zlatych-hodin-vahou-presnosti-naklani-je-klicove-hledat-cesty-jak-skladovani-zefektivnit-jako-bychom-hledali-prameny-reky-ktere-vyzivuji-urodnou-krajinu-logistiky-zamerime-se-na-pribeh-jednoho-skl/  /paletove-ohradky/  301
-/l/preklizkove-palety-versus-plastove-palety-kompletni-srovnani-pro-podnikatele/  /atypicke-palety/  301
-/l/globalni-trendy-v-cenach-reziva-a-jejich-dopad-na-ceske-podnikatele/  /prodej-palet/  301
-/l/drevene-palety-ve-sluzbach-event-managementu-kreativni-vyuziti-na-firemnich-akcich-a-veletrzich/  /prodej-palet/  301
-/l/jak-vybrat-a-pripravit-palety-pro-vyrobu-nabytku-kompletni-pruvodce-pro-kutily/  /vykup-palet/soukromnici/  301
-/l/ekologicky-zahradni-trend-zahony-z-palet-a-jejich-vyhody/  /vykup-palet/soukromnici/  301
+# Staré články převedené do blogu 1:1 (9. 12. 2026).
+/l/mezinarodni-standardy-pro-palety-co-musi-kazdy-exporter-vedet-o-ispm-15/  /blog/ispm-15-palety-export/  301
+/l/evoluce-euro-palet-od-druhe-svetove-valky-po-soucasnost/  /blog/eur-paleta-rozmery-vaha-nosnost-znacky/  301
+/l/zaciname-s-paletami-jak-si-vybrat-ty-prave-a-proc-je-dulezite-myslet-na-jejich-dalsi-zivot/  /blog/jakou-paletu-vybrat/  301
+/l/v-dnesni-uspechane-dobe-kdy-se-kazda-sekunda-na-vaze-zlatych-hodin-vahou-presnosti-naklani-je-klicove-hledat-cesty-jak-skladovani-zefektivnit-jako-bychom-hledali-prameny-reky-ktere-vyzivuji-urodnou-krajinu-logistiky-zamerime-se-na-pribeh-jednoho-skl/  /blog/paletove-ohradky-a-nastavce/  301
+/l/preklizkove-palety-versus-plastove-palety-kompletni-srovnani-pro-podnikatele/  /blog/drevene-preklizkove-plastove-palety/  301
+/l/globalni-trendy-v-cenach-reziva-a-jejich-dopad-na-ceske-podnikatele/  /blog/co-ovlivnuje-cenu-palet/  301
+/l/drevene-palety-ve-sluzbach-event-managementu-kreativni-vyuziti-na-firemnich-akcich-a-veletrzich/  /blog/palety-na-firemni-akce-a-veletrhy/  301
+/l/jak-vybrat-a-pripravit-palety-pro-vyrobu-nabytku-kompletni-pruvodce-pro-kutily/  /blog/nabytek-z-palet/  301
+/l/ekologicky-zahradni-trend-zahony-z-palet-a-jejich-vyhody/  /blog/vyvyseny-zahon-z-palet/  301
 
 # Záchranná síť pro další staré články a produkty mimo mapu webu.
 /l/*  /prodej-palet/  301

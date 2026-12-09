@@ -36,7 +36,7 @@ export default function Blog() {
           <div className="border-t border-ink">
             {clanky.map((c) => (
               <Link key={c.slug} href={`/blog/${c.slug}/`} className="beat group grid gap-2 border-b border-black/10 py-8 md:grid-cols-[200px_1fr]">
-                <div className="font-mono text-[13px] text-grey">{datumCZ(c.datum)} · {c.tema}</div>
+                <div className="font-mono text-[13px] text-grey">{datumCZ(c.aktualizovano ?? c.datum)} · {c.tema}</div>
                 <div>
                   <h2 className="text-[26px] font-semibold leading-tight group-hover:underline">{c.nazev}</h2>
                   <p className="mt-2 max-w-2xl text-[18px] text-grey">{c.perex}</p>
