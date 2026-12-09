@@ -60,8 +60,8 @@ export default function Soukromnici() {
         eyebrow="Výkup palet pro soukromníky"
         title="Z palet za garáží"
         mark="hotovost"
-        text="Naložíte, přivezete, my je před vámi přebereme a peníze dostanete na ruku. Naklikejte, co máte, a cenu vám řekneme."
-        cta={{ label: "Naklikat moje palety", href: "#palety" }}
+        text="Naložíte, přivezete, my je před vámi přebereme a peníze dostanete na ruku. Vyberte, co vezete, seznam pošlete přes WhatsApp a cenu vám řekneme."
+        cta={{ label: "Vybrat palety a poslat přes WhatsApp", href: "#palety" }}
         img=""
         alt="Dvě použité palety na sobě, horní chybí prkno"
         variant="drawing"

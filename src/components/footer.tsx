@@ -8,7 +8,7 @@ import { IkonaSite } from "./ikony-siti";
 
 const MENU: { t: string; odkazy: [string, string][] }[] = [
   { t: "Palety", odkazy: [["Prodej palet", "/prodej-palet/"], ["EUR palety", "/katalog/eur-paleta/"], ["Atypické palety", "/atypicke-palety/"], ["Paletové ohrádky", "/paletove-ohradky/"], ["Zakázková výroba", "/zakazkova-vyroba/"]] },
-  { t: "Služby", odkazy: [["Výkup palet", "/vykup-palet/"], ["Výkup od soukromníků", "/vykup-palet/soukromnici/"], ["Licence EPAL a UIC", "/opravene-palety/"]] },
+  { t: "Služby", odkazy: [["Výkup palet", "/vykup-palet/"], ["Výkup od soukromníků", "/vykup-palet/soukromnici/"], ["Licence EPAL a UIC", "/opravene-palety/"], ["Prohlášení o shodě (PPWR)", "/prohlaseni-o-shode/"]] },
   { t: "Firma", odkazy: [["Kdo jsme", "/kdo-jsme/"], ["Aktuality", "/aktuality/"], ["Blog", "/blog/"], ["Kontakt", "/kontakt/"]] },
 ];
 

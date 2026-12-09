@@ -15,6 +15,52 @@ export type Aktualita = {
 
 export const AKTUALITY: Aktualita[] = [
   {
+    id: "prohlaseni-o-shode",
+    datum: "2026-12-09",
+    nadpis: "Prohlášení o shodě pro EPAL palety ke stažení",
+    text: "Na webu je nově EU prohlášení o shodě podle nařízení o obalech (PPWR) pro EPAL europalety a QR kód EPAL, který si můžete vytisknout na dodací list.",
+    odkaz: { t: "Stáhnout prohlášení", href: "/prohlaseni-o-shode/" },
+  },
+  {
+    id: "navrhar-palety",
+    datum: "2026-12-09",
+    nadpis: "Paletu na míru si navrhnete na webu",
+    text: "Zadáte rozměr a nosnost a hned uvidíte 3D paletu s orientační konstrukcí. K návrhu si stáhnete orientační výkresovou dokumentaci.",
+    odkaz: { t: "Navrhnout paletu", href: "/zakazkova-vyroba/#navrhar" },
+  },
+  {
+    id: "licence-epal",
+    datum: "2024-11-15",
+    nadpis: "Jsme licencovaný opravce EPAL",
+    text: "Získali jsme licenci EPAL CZ-326 na opravy EUR palet. Kvalitu oprav každý měsíc kontroluje nezávislý inspektor.",
+    foto: "lv-86.webp",
+    alt: "Poškozená EUR paleta",
+    odkaz: { t: "Naše licence", href: "/opravene-palety/" },
+  },
+  {
+    id: "licence-uic",
+    datum: "2024-08-23",
+    nadpis: "Opravujeme EUR palety i v systému UIC",
+    text: "Máme sublicenci UIC na opravy EUR palet podle normy UIC 435-4. Opravené palety značíme EUR v oválu a UIC.",
+    odkaz: { t: "Naše licence", href: "/opravene-palety/" },
+  },
+  {
+    id: "licence-ispm-15",
+    datum: "2023-08-23",
+    nadpis: "Máme licenci ISPM 15",
+    text: "Od Ústředního kontrolního a zkušebního ústavu zemědělského máme oprávnění k ISPM 15 se značkou CZ-0753 HT. Palety pro export vám dodáme ošetřené a označené.",
+    foto: "lv-27.webp",
+    alt: "Špalíky palet se značkou CZ-0753 HT",
+  },
+  {
+    id: "vznik-sro",
+    datum: "2022-12-07",
+    nadpis: "Vzniká Palety Vít s.r.o.",
+    text: "Z živnosti, se kterou jsme na konci roku 2019 začínali, je společnost s ručením omezeným. Ročně už u nás projde přes 300 000 palet.",
+    foto: "lv-55.webp",
+    alt: "Lukáš a Ondřej Vítovi v hale mezi paletami",
+  },
+  {
     id: "videa-z-provozu",
     datum: "2026-12-08",
     nadpis: "Videa z provozu jsou nově i na webu",

@@ -179,18 +179,21 @@ export function mount(canvas, svg, opts = {}) {
     // cp = chemická paleta CP1 podle EPAL: 9 horních prken 18 mm (3 × 100 a 6 × 80 mm), 3 příčná prkna 100 × 22 mm,
     //      špalíky 100 × 145 × 78 mm, 3 ližiny 18 mm; horní prkna a ližiny přesahují špalíky na koncích (40 mm).
     // navrhar: slaky (počet příčných prken = řad špalíků po délce), spalik [délka, šířka] v 1 = 100 mm, tlHorni (síla horních prken)
-    // tlSlak, tlLizina: síla svlaků a ližin; lizin: počet ližin (řad špalíků); spalik[2]: výška špalíku
+    // tlSlak, tlLizina: síla svlaků a ližin; sirkaSlak, sirkaLizina: jejich šířka; lizin: počet ližin (řad špalíků); spalik[2]: výška špalíku
     const hS = o.tlLizina ?? o.tl ?? (cp ? 0.18 : H_B), hP = o.tlSlak ?? o.tl ?? H_B, hT = o.tlHorni ?? o.tl ?? (cp ? 0.18 : H_B);
     const hK = o.spalik?.[2] ?? (cp ? 0.8 : H_K); // špalík CP1 je vysoký 80 mm, celá paleta 138 mm
-    const bx = o.spalik ? o.spalik[0] : cp3 ? 0.8 : cp ? 1.0 : 1.45, wP = o.spalik ? o.spalik[0] : cp ? 1.0 : 1.45, pres = o.presah ?? (cp3 ? 0.5 : cp ? 0.4 : 0);
+    const bx = o.spalik ? o.spalik[0] : cp3 ? 0.8 : cp ? 1.0 : 1.45, wP = o.sirkaSlak ?? (o.spalik ? o.spalik[0] : cp ? 1.0 : 1.45), pres = o.presah ?? (cp3 ? 0.5 : cp ? 0.4 : 0);
     const g = new THREE.Group(), prev = cur; cur = g; g.userData.horni = []; bezSrazu = !!o.jednorazova && !cp; tonPrken = o.ton || null;
     g.userData.vyska = hS + hK + hP + hT;
-    const xk = PL / 2 - bx / 2 - pres;
+    // návrhář: krajní svlak i špalík lícují s čelem palety, rozhoduje ten širší
+    const xk = PL / 2 - (o.sirkaSlak ? Math.max(bx, wP) : bx) / 2 - pres;
     const xs = o.slaky ? Array.from({ length: o.slaky }, (_, i) => -xk + (2 * xk * i) / (o.slaky - 1)) : o.sloupce === 2 ? [-xk, xk] : [-xk, 0, xk];
     const sd = o.spalik?.[1];
     const nL = o.lizin ?? 3;
-    const ROWS = sd ? Array.from({ length: nL }, (_, i) => [-(PW / 2 - sd / 2) + (i * (PW - sd)) / (nL - 1), sd]) : cp3 ? [[-(PW / 2 - 0.675), 1.35], [0, 1.35], [PW / 2 - 0.675, 1.35]] : cp ? [[-(PW / 2 - 0.725), 1.45], [0, 1.45], [PW / 2 - 0.725, 1.45]] : [[-(PW / 2 - 0.5), 1.0], [0, 1.45], [PW / 2 - 0.5, 1.0]];
-    ROWS.forEach(([z, w], i) => board(PL, w, hS, true, i === 1 ? T.a : T.b, new THREE.Vector3(0, hS / 2, z), z ? [[-1, sg(z)], [1, sg(z)]] : []));
+    // návrhář: šířka ližin zvlášť (sirkaLizina), krajní ližina i špalík lícují s bokem palety
+    const wLiz = o.sirkaLizina ?? sd, kraj = sd ? Math.max(sd, wLiz) : 0;
+    const ROWS = sd ? Array.from({ length: nL }, (_, i) => [-(PW / 2 - kraj / 2) + (i * (PW - kraj)) / (nL - 1), sd, wLiz]) : cp3 ? [[-(PW / 2 - 0.675), 1.35], [0, 1.35], [PW / 2 - 0.675, 1.35]] : cp ? [[-(PW / 2 - 0.725), 1.45], [0, 1.45], [PW / 2 - 0.725, 1.45]] : [[-(PW / 2 - 0.5), 1.0], [0, 1.45], [PW / 2 - 0.5, 1.0]];
+    ROWS.forEach(([z, w, wl], i) => board(PL, wl ?? w, hS, true, i === 1 ? T.a : T.b, new THREE.Vector3(0, hS / 2, z), z ? [[-1, sg(z)], [1, sg(z)]] : []));
     // rámová paleta (CP): spodní prkna i napříč pod sloupci špalíků
     if (o.ram) xs.forEach((x, i) => board(PW, wP, hS, false, i % 2 ? T.a : T.b, new THREE.Vector3(x, hS / 2, 0), x ? [[sg(x), -1], [sg(x), 1]] : []));
     const tonB = vyberTon(o.ton);
