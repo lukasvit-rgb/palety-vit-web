@@ -101,7 +101,7 @@ export default function Ohradky() {
             </div>
             <div className="px-7 pb-7 sm:p-0">
               <h3 className="text-[22px] font-semibold underline-offset-4 group-hover:underline">K ohrádkám i víka</h3>
-              <p className="mt-2 text-[16px] leading-relaxed text-grey">Dřevěné víko 1200 × 800 uzavře plnou ohrádku shora. Dodáme je podle zásob, spolu s ohrádkami.</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-grey">Dřevěné víko 1200 × 800, nové i použité, uzavře plnou ohrádku shora. Dodáme je podle zásob, spolu s ohrádkami.</p>
             </div>
             <ArrowRight size={24} strokeWidth={1.5} className="mx-7 mb-7 transition-transform group-hover:translate-x-1 sm:m-0" aria-hidden />
           </Link>

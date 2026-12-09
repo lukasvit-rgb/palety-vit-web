@@ -493,15 +493,14 @@ export const PRODUKTY: Produkt[] = [
     kat: "prislusenstvi",
     nazev: "Paletové víko 1200 × 800",
     titulek: "Paletové víko 1200 × 800 na ohrádky",
-    popisGoogle: "Dřevěné paletové víko 1200 × 800, které shora uzavře paletu s ohrádkami. Přivezeme ho spolu s ohrádkami a paletami jedním kamionem.",
+    popisGoogle: "Dřevěné paletové víko 1200 × 800, nové i použité, které shora uzavře paletu s ohrádkami. Přivezeme ho spolu s ohrádkami a paletami jedním kamionem.",
     kratce: "Víko na paletu s ohrádkami",
     rozmer: [1200, 800],
     kind: "viko",
     foto: { src: B + "/foto/produkty/viko-1200x800.webp", alt: "Stoh paletových vík 1200 × 800" },
-    parametry: [["Rozměr", "1200 × 800 mm"], ["Stav", "použité"]],
+    parametry: [["Rozměr", "1200 × 800 mm"], ["Stav", "nové i použité"]],
     popis: ["Dřevěné víko, které uzavře paletu s ohrádkami shora."],
     faq: [FAQ_CENA, FAQ_DOPRAVA],
-    overit: "Víka: jaké rozměry a stav?",
   },
 ];
 
