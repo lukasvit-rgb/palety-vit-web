@@ -3,7 +3,7 @@ import { stranka } from "@/lib/sdileni";
 import { WRAP } from "@/components/blocks";
 
 /* NÁVRH k odsouhlasení Lukášem (8. 12. 2026), nejde o právní posouzení.
-   Měření návštěvnosti a cookies se doplní spolu s lištou souhlasu. */
+   Oddíl Cookies doplněn 9. 12. 2026 s lištou souhlasu (src/components/mereni.tsx). */
 
 export const metadata: Metadata = stranka("uvod", "/ochrana-osobnich-udaju/", {
   title: "Ochrana osobních údajů",
@@ -28,6 +28,12 @@ const ODDILY: [string, string[]][] = [
   ["Jak dlouho", [
     "Po dobu jednání a obchodní spolupráce a potom nejdéle 3 roky. Údaje z faktur a smluv tak dlouho, jak ukládá zákon.",
   ]],
+  ["Cookies a měření návštěvnosti", [
+    "Web sám ukládá jen to, co potřebuje k fungování, a vaši volbu v liště cookies (v prohlížeči, ne v cookies).",
+    "Jen když kliknete na „Souhlasím“, spustíme Google Analytics od Google Ireland Ltd. Ukládá cookies _ga (až 2 roky) a z nich vidíme, které stránky lidé čtou a odkud přišli. Do Google Analytics nepředáváme jméno, e-mail ani telefon.",
+    "Mapu Google v kontaktu načteme až po kliknutí na „Zobrazit mapu Google“. Google při tom může ukládat vlastní cookies.",
+    "Souhlas můžete kdykoli změnit nebo odvolat odkazem „Nastavení cookies“ v patičce webu.",
+  ]],
   ["Vaše práva", [
     "Můžete chtít vědět, jaké údaje o vás máme, opravit je, smazat, omezit jejich zpracování nebo je dostat v přenositelné podobě. Souhlas můžete kdykoli odvolat e-mailem na info@paletyvit.cz.",
     "Když nesouhlasíte s tím, jak s údaji zacházíme, můžete se obrátit na Úřad pro ochranu osobních údajů (uoou.gov.cz).",
@@ -45,7 +51,7 @@ export default function Ochrana() {
       </section>
       <section className={`${WRAP} max-w-[56rem] py-16 md:py-24`} data-anchor="text">
         {ODDILY.map(([h, odst]) => (
-          <div key={h} className="border-t border-black/10 py-8">
+          <div key={h} id={h.startsWith("Cookies") ? "cookies" : undefined} className="scroll-mt-24 border-t border-black/10 py-8">
             <h2 className="text-[24px] font-semibold">{h}</h2>
             {odst.map((t) => (
               <p key={t} className="mt-3 text-[18px] leading-relaxed text-grey">{t}</p>
