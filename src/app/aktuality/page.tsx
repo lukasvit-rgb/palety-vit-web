@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CtaBand, WRAP } from "@/components/blocks";
@@ -6,10 +7,10 @@ import { aktualityVerejne } from "@/content/aktuality";
 import { datumCZ } from "@/content/blog";
 import { B } from "@/lib/base";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("uvod", "/aktuality/", {
   title: "Aktuality z provozu",
   description: "Krátké zprávy z areálu Palety Vít v Lomničce u Tišnova: co je nového ve skladu, ve výkupu a v dílně.",
-};
+});
 
 export default function Aktuality() {
   const a = aktualityVerejne();

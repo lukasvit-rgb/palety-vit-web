@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import { WRAP } from "@/components/blocks";
 
 /* NÁVRH k odsouhlasení Lukášem (8. 12. 2026), nejde o právní posouzení.
    Měření návštěvnosti a cookies se doplní spolu s lištou souhlasu. */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("uvod", "/ochrana-osobnich-udaju/", {
   title: "Ochrana osobních údajů",
   description: "Jak Palety Vít s.r.o. zachází s údaji z poptávek a výkupních formulářů.",
-};
+});
 
 const ODDILY: [string, string[]][] = [
   ["Kdo údaje zpracovává", [

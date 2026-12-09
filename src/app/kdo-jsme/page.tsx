@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import { CtaBand, H2, WRAP, PageHero } from "@/components/blocks";
 import { B } from "@/lib/base";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("kdo-jsme", "/kdo-jsme/", {
   title: "Kdo jsme",
   description: "Bráchové Lukáš a Ondřej Vítovi a parta deseti lidí. Palety děláme od roku 2019 v Lomničce u Tišnova.",
-};
+});
 
 const OSA = [
   ["2019", "První kamiony palet v Lomničce."],

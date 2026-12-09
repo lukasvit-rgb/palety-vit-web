@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { stranka } from "@/lib/sdileni";
 import type { Metadata } from "next";
 import { PageHero, H2, WRAP } from "@/components/blocks";
 import { Kroky, Otazky, type Krok } from "@/components/kroky";
@@ -8,10 +9,10 @@ import { VykupKalkulacka } from "@/components/vykup-kalkulacka";
    Fakta z Product DNA výkupu: jakékoli množství, bez ohlášení, Po–Pá 7:00–15:30, platba hotově po vytřídění,
    k soukromníkům pro palety nejezdíme. Kontakt pro soukromníky: Ondřej Vít, WhatsApp i telefon 777 501 656. */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("soukromnici", "/vykup-palet/soukromnici/", {
   title: "Výkup palet pro soukromníky",
   description: "Máte pár palet? Přivezte je do Lomničky u Tišnova, před vámi je přebereme a zaplatíme hotově. Pondělí až pátek 7:00–15:30, bez ohlášení.",
-};
+});
 
 const KROKY: Krok[] = [
   { kdy: "kdykoli", t: "Naklikáte, co máte", d: "Seznam pošlete přes WhatsApp, klidně s fotkou. Cenu vám řekneme předem.", img: "krok-za-garazi", alt: "Několik použitých palet, jedné chybí prkna, 3D model" },

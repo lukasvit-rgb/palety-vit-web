@@ -13,7 +13,7 @@ import { datumCZ } from "@/content/blog";
 const CESTY = [
   { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/katalog/" } },
   { title: "Prodat palety", text: "Vykoupíme i rozbité. V okolí Lomničky přijedeme i pro menší množství.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
-  { title: "Paletové ohrádky", text: "Skládací ohrádky 1200 × 800 na europaletu a víka. Použité světlé i tmavé máme skladem.", href: "/paletove-ohradky/", predmet: { typ: "ohradka", rozmer: [1200, 800] as [number, number], ton: "svetla", tonOhradky: "svetla", koty: false, zpozdeni: 300 } as Predmet, label: "Paletová ohrádka nasazená na europaletě", sub: null },
+  { title: "Paletové ohrádky", text: "Skládací ohrádky 1200 × 800 na europaletu a víka. Použité světlé i tmavé máme skladem.", href: "/paletove-ohradky/", predmet: { typ: "ohradka", rozmer: [1200, 800] as [number, number], ton: "svetla", tonOhradky: "svetla", koty: false, zpozdeni: 300 } as Predmet, label: "Paletová ohrádka nasazená na europaletě", sub: { t: "Paletová víka", href: "/katalog/paletove-viko/" } },
 ];
 
 /* Paletový cyklus: pět zastávek s 3D obrázky ve stylu zbytku webu. Nahrazuje animaci řízenou rolováním

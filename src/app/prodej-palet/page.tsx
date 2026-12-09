@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { B } from "@/lib/base";
 import { TYPY } from "@/content/typy";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("prodej-palet", "/prodej-palet/", {
   title: "Prodej palet: EUR palety, jednorázové, 1200 × 1000 a atypické",
   description: "EUR palety 1200 × 800 nové i použité ve třídě A a B, jednorázové palety, palety 1200 × 1000 a atypické palety. Vyberte typ, nabídku pošleme nejpozději další pracovní den. Lomnička u Tišnova, celá ČR.",
-};
+});
 
 /* Rozcestník: čtyři typy palet, u každého tři podprodukty s vlastní kartou (rozhodnutí Lukáše 8. 12. 2026).
    Třída Top se veřejně neukazuje. Opravené palety nejsou samostatný produkt, patří do tříd A a B. */

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/blocks";
 import { CLANKY, clanek, datumCZ } from "@/content/blog";
+import { stranka } from "@/lib/sdileni";
 
 export function generateStaticParams() {
   return CLANKY.map((c) => ({ slug: c.slug }));
@@ -11,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = clanek((await params).slug);
   if (!c) return {};
-  return { title: c.nazev, description: c.perex, robots: c.koncept ? { index: false, follow: false } : undefined };
+  return stranka("uvod", `/blog/${c.slug}/`, { title: c.nazev, description: c.perex, robots: c.koncept ? { index: false, follow: false } : undefined });
 }
 
 export default async function Clanek({ params }: { params: Promise<{ slug: string }> }) {

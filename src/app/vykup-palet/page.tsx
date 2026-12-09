@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { stranka } from "@/lib/sdileni";
 import type { Metadata } from "next";
 import { PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { Kroky, Otazky, type Krok } from "@/components/kroky";
@@ -9,10 +10,10 @@ import { B } from "@/lib/base";
    první obchod placený ihned. Termín svozu neslibovat napevno (jezdí externí dopravci), slib „vezmeme celý dvůr“ nepoužívat,
    dojezd 40 km / 100 ks je interní údaj. Ukázku protokolu zatím neukazovat, jen popsat, co obsahuje. */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("vykup-palet", "/vykup-palet/", {
   title: "Výkup palet, i poškozených",
   description: "Vykoupíme použité i poškozené dřevěné palety. Firmám pošleme nabídku s jednou konečnou cenou nejpozději další pracovní den, do 5 pracovních dnů mají třídicí protokol. Soukromníkům zaplatíme hotově na místě. Lomnička u Tišnova.",
-};
+});
 
 const KROKY: Krok[] = [
   { kdy: "začínáte vy", t: "Fotka a počet", d: "Vyfotíte palety a napíšete nám druh, počet a místo. Stačí fotka z mobilu.", img: "krok-dvur", alt: "Stohy použitých palet různých druhů, 3D model" },

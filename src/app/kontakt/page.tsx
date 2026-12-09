@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import { H2, WRAP } from "@/components/blocks";
 import { PoptavkaForm } from "@/components/poptavka-form";
 import { B } from "@/lib/base";
 import { MapaGoogle } from "@/components/mapa-google";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("kontakt", "/kontakt/", {
   title: "Kontakt",
   description: "Zavolejte nebo napište. Pondělí až pátek 7:00–15:30. Lomnička 187, 666 01 Tišnov. Palety Vít s.r.o., IČO 17811422.",
-};
+});
 
 /* Kontakt (doplněno 8. 12. 2026 na přání Lukáše): kde nás najdete, otevírací doba a údaje o firmě.
    Údaje o firmě z obchodního rejstříku (ARES, 8. 12. 2026): C 131622 u Krajského soudu v Brně, DIČ CZ17811422.
@@ -24,7 +25,7 @@ const HODINY: [string, string][] = [
 
 const FIRMA: [string, string][] = [
   ["Obchodní firma", "Palety Vít s.r.o."],
-  ["Sídlo a provozovna", "Lomnička 187, 666 01 Lomnička"],
+  ["Sídlo a provozovna", "Lomnička 187, 666 01 Tišnov"],
   ["IČO", "17811422"],
   ["DIČ", "CZ17811422"],
   ["Zápis", "Obchodní rejstřík vedený Krajským soudem v Brně, oddíl C, vložka 131622"],
@@ -67,7 +68,7 @@ export default function Kontakt() {
         <h2 className={`beat ${H2}`}>S kým budete mluvit</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {LIDE.map((l) => (
-            <div key={l.mail} className="flex gap-5 rounded-[8px] border border-black/10 p-6 md:p-7">
+            <div key={l.mail} className="flex flex-col gap-5 rounded-[8px] border border-black/10 p-6 sm:flex-row md:p-7">
               <img src={`${B}/foto/${l.foto}`} alt={l.jmeno} width={88} height={88} className="h-[88px] w-[88px] shrink-0 rounded-full object-cover" loading="lazy" />
               <div className="min-w-0">
                 <p className="text-[22px] font-semibold leading-tight">{l.jmeno}</p>
@@ -75,7 +76,7 @@ export default function Kontakt() {
                 <p className="mt-3 text-[16px] leading-relaxed">{l.co}</p>
                 <div className="mt-4 grid gap-1 text-[17px]">
                   <a href={`tel:${l.tel.replace(/ /g, "")}`} className="tabular font-semibold underline-offset-4 hover:underline">{l.tel}</a>
-                  <a href={`mailto:${l.mail}`} className="break-all underline underline-offset-4">{l.mail}</a>
+                  <a href={`mailto:${l.mail}`} className="break-words underline underline-offset-4">{l.mail}</a>
                 </div>
               </div>
             </div>

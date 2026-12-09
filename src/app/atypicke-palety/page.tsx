@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import Link from "next/link";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { ProduktKarta } from "@/components/produkt-karta";
@@ -7,11 +8,11 @@ import { produkt } from "@/content/katalog";
 /* Použité atypické palety. Fakta z Product DNA verze 1 (schválil Lukáš 7. 12. 2026).
    Atypy jsou na objednávku podle zásob z výkupu: nikdy nepsat „skladem“. Texty se ladí v kroku 3. */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("atypicke", "/atypicke-palety/", {
   title: "Použité atypické palety 1200 × 1000, CP3 1140 × 1140, čtvercové",
   description:
     "Použité atypické palety pro big bagy a zboží, které se nevejde na europaletu: 1200 × 1000, chemické CP1–CP9, čtvercové 1000–1150 mm, půlpalety. Na objednávku, nabídka nejpozději další pracovní den. Lomnička u Tišnova, Brno, celá ČR.",
-};
+});
 
 /* karty produktů: skutečné fotky jsou až na kartě, tady jen lehký rozcestník */
 const KARTY = ["paleta-cp3-1140x1140", "paleta-1100x1100", "paleta-1000x1000", "pulpaleta-800x600"].map((x) => produkt(x)!);

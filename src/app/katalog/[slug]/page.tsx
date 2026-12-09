@@ -11,6 +11,7 @@ import { Predmet3D } from "@/components/predmet-3d";
 import { PRODUKTY, KATEGORIE, DOSTUPNOST, produkt, podprodukty, fotky, type Produkt } from "@/content/katalog";
 import { TYPY } from "@/content/typy";
 import { B, fotoTrida } from "@/lib/base";
+import { stranka } from "@/lib/sdileni";
 
 /* Dvě podoby stránky (rozhodnutí Lukáše 8. 12. 2026):
    – stránka typu (EUR palety, jednorázové, 1200 × 1000) je lehký rozcestník na tři karty produktů,
@@ -23,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = produkt((await params).slug);
   if (!p) return {};
-  return { title: p.titulek ?? p.nazev, description: `${p.nazev}. ${p.kratce}. ${p.popis[0]} Nabídka nejpozději další pracovní den.` };
+  return stranka(`k-${p.slug}`, `/katalog/${p.slug}/`, { title: p.titulek ?? p.nazev, description: `${p.nazev}. ${p.kratce}. ${p.popis[0]} Nabídka nejpozději další pracovní den.` });
 }
 
 /* co u nás platí u každé dodávky (Product DNA: garance a termíny) */

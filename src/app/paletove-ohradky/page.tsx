@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import Link from "next/link";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { B } from "@/lib/base";
@@ -6,11 +7,11 @@ import { B } from "@/lib/base";
 /* Paletové ohrádky 1200 × 800, nabídka „Bedna z palety“.
    Fakta z Product DNA verze 2 (schválil Lukáš 7. 12. 2026). Texty se ladí v kroku 3. */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("ohradky", "/paletove-ohradky/", {
   title: "Paletové ohrádky 1200 × 800 použité i nové",
   description:
     "Dřevěné paletové ohrádky (nástavce) 1200 × 800 pro kovovýrobu, slévárny a výrobu. Použité světlé i tmavé skladem, nové na objednávku. Až 2 500 ks na kamion. Lomnička u Tišnova, Brno, celá ČR.",
-};
+});
 
 const VARIANTY = [
   { t: "Použité světlé", d: "Světlé dřevo, menší známky použití. Skladem.", img: "ohradka-svetla", alt: "Použitá světlá paletová ohrádka na europaletě" },

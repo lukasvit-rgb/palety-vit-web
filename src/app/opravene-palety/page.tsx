@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { Kroky, type Krok } from "@/components/kroky";
 import { B } from "@/lib/base";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("licence", "/opravene-palety/", {
   title: "Licence EPAL a UIC: EUR palety opravujeme sami",
   description: "Palety Vít je licencovaný opravce EUR palet v systémech EPAL (CZ-326) i UIC. Poškozené palety vykoupíme, opravíme a zařadíme do třídy A nebo B. Kvalitu oprav každý měsíc kontroluje nezávislý inspektor.",
-};
+});
 
 const LIC = [
   ["EPAL", "CZ-326", "Opravy EPAL 1, 1200 × 800"],

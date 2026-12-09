@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { stranka } from "@/lib/sdileni";
 import Link from "next/link";
 import { CtaBand, WRAP } from "@/components/blocks";
 import { verejne, datumCZ } from "@/content/blog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = stranka("uvod", "/blog/", {
   title: "Blog o paletách",
   description: "Rady k paletám pro firmy: třídy EUR palet, výkup, opravy, doprava a export.",
-};
+});
 
 export default function Blog() {
   const clanky = verejne();

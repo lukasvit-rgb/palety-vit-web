@@ -7,14 +7,21 @@ import { TextMotion } from "@/components/text-motion";
 import { Signature } from "@/components/signature";
 import { OdeslaniFormulare } from "@/components/odeslani-formulare";
 import { B } from "@/lib/base";
+import { WEB, sdileni } from "@/lib/sdileni";
+import { UdajeFirmy } from "@/components/udaje-firmy";
 
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-archivo" });
 const plex = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
+const TITULEK = "Prodej a výkup použitých palet | Palety Vít, Tišnov – Brno";
+const POPIS =
+  "Použité dřevěné palety pro firmy. Prodej a výkup palet, třídění do tříd A a B. Opravujeme s licencí EPAL a UIC. Nabídka nejpozději další pracovní den. Lomnička u Tišnova, celá ČR.";
+
 export const metadata: Metadata = {
-  title: { default: "Prodej a výkup použitých palet | Palety Vít, Tišnov – Brno", template: "%s | Palety Vít" },
-  description:
-    "Použité dřevěné palety pro firmy. Prodej a výkup palet, třídění do tříd A a B. Opravujeme s licencí EPAL a UIC. Nabídka nejpozději další pracovní den. Lomnička u Tišnova, celá ČR.",
+  metadataBase: new URL(WEB + "/"),
+  title: { default: TITULEK, template: "%s | Palety Vít" },
+  description: POPIS,
+  ...sdileni(TITULEK, POPIS, "uvod", "/"),
   robots: { index: false, follow: false },
   icons: { icon: B + "/brand/palety_logo_black.svg" },
 };
@@ -28,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.mp="1"` }} />
       </head>
       <body>
+        <UdajeFirmy />
         <a href="#obsah" className="sr-only z-[100] rounded-[3px] bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Přeskočit na obsah</a>
         <Header />
         <main id="obsah">{children}</main>

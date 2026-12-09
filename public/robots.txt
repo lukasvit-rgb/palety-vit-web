@@ -1,2 +1,3 @@
+# Zkušební web: skrytý před vyhledávači. Při spuštění na paletyvit.cz viz SPUSTENI.md.
 User-agent: *
 Disallow: /

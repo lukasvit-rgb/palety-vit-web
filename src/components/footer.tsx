@@ -55,7 +55,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 text-[13px] text-grey-light md:flex-row md:justify-between">
-          <span>Palety Vít s.r.o. · Lomnička 187, 666 01 Lomnička · IČO 17811422 · DIČ CZ17811422 · C 131622 vedená u Krajského soudu v Brně · <Link href="/kontakt/#firma" className="underline underline-offset-4 hover:text-white">Údaje o firmě</Link> · <Link href="/ochrana-osobnich-udaju/" className="underline underline-offset-4 hover:text-white">Ochrana osobních údajů</Link></span>
+          <span>Palety Vít s.r.o. · Lomnička 187, 666 01 Tišnov · IČO 17811422 · DIČ CZ17811422 · C 131622 vedená u Krajského soudu v Brně · <Link href="/kontakt/#firma" className="underline underline-offset-4 hover:text-white">Údaje o firmě</Link> · <Link href="/ochrana-osobnich-udaju/" className="underline underline-offset-4 hover:text-white">Ochrana osobních údajů</Link></span>
           <details className="md:max-w-[50%] md:text-right">
             <summary className="cursor-pointer list-none hover:text-white">Autoři textur</summary>
             <p className="mt-2 leading-relaxed">Textury 3D palety: Oliver Eltinger, Wikimedia Commons, CC BY-SA 4.0. Bankovka: Wikimedia Commons, public domain. Obloha a povrchy: Poly Haven, CC0.</p>
