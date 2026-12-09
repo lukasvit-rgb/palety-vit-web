@@ -82,8 +82,9 @@ export function Mereni() {
     else if (predtim === "ano") { smazatCookiesGoogle(); location.reload(); }
   };
 
+  /* Lišta je nad štítkem „Powered by Netlify“ (bezplatný tarif ho vkládá vpravo dole). Po přechodu na placený tarif vrátit bottom-3 / md:bottom-6. */
   return (
-    <div role="region" aria-label="Cookies" className="fixed inset-x-3 bottom-3 z-[90] md:inset-x-auto md:right-6 md:bottom-6 md:max-w-[26rem]">
+    <div role="region" aria-label="Cookies" className="fixed inset-x-3 bottom-[76px] z-[90] md:inset-x-auto md:right-6 md:bottom-[84px] md:max-w-[26rem]">
       <div className="rounded-[8px] border border-black/10 bg-white p-5 text-ink shadow-[0_8px_32px_rgba(22,19,20,.16)]">
         <p className="text-[16px] font-semibold">Můžeme měřit návštěvnost?</p>
         <p className="mt-2 text-[15px] leading-relaxed text-grey">
