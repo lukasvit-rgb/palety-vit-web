@@ -96,7 +96,8 @@ export function heroWords(target: Target, o: Opts = {}) {
     type: unit === "lines" ? "lines" : `${unit}`,
     mask: SIG.verb === "clipUp" ? unit : undefined,
     autoSplit: true,
-    aria: "auto",
+    // nadpis s vlastním aria-label (Nadpis1): popisek už nese h1, span nesmí mít aria-label
+    aria: el.parentElement?.closest("[aria-label]") ? "hidden" : "auto",
     onSplit(self) {
       guardMask(self);
       const parts = unit === "lines" ? self.lines : self.words;
