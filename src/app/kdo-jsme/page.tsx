@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { stranka } from "@/lib/sdileni";
 import { CtaBand, H2, WRAP, PageHero } from "@/components/blocks";
 import { B, velka } from "@/lib/base";
@@ -15,6 +17,8 @@ const OSA = [
   ["2022", "Přes 300 000 palet ročně. Nová podlaha v hale. Vzniká Palety Vít s.r.o."],
   ["2023", "Licence ISPM 15. Do firmy přichází Ondřej."],
   ["2024", "Licence EUR/UIC a EPAL CZ-326. Pásová pila na recyklaci. Nový pozemek a nový vjezd."],
+  // 2025 se navenek neuvádí (rozhodnutí Lukáše); osa končí letoškem, ať nepůsobí neaktuálně (bod 14 Ondřeje)
+  ["2026", "Nový web: palety na výkup si vyberete předem, paletu na míru si navrhnete sami."],
 ];
 
 export default function KdoJsme() {
@@ -54,6 +58,7 @@ export default function KdoJsme() {
               </li>
             ))}
           </ol>
+          <Link href="/aktuality/" className="mt-8 inline-flex items-center gap-2 text-[18px] font-semibold underline underline-offset-4">Co je u nás nového <ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link>
         </div>
       </section>
 

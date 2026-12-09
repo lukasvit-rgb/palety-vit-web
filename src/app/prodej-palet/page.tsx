@@ -14,11 +14,17 @@ export const metadata: Metadata = stranka("prodej-palet", "/prodej-palet/", {
 /* Rozcestník: čtyři typy palet, u každého tři podprodukty s vlastní kartou (rozhodnutí Lukáše 8. 12. 2026).
    Třída Top se veřejně neukazuje. Opravené palety nejsou samostatný produkt, patří do tříd A a B. */
 
-const KAMION = [
-  ["Na sobě", "561", "17 ks ve sloupci, 33 míst"],
-  ["Na sobě", "594", "18 ks ve sloupci, 33 míst"],
-  ["V zámku", "700", "25 ks ve sloupci, 28 míst"],
-  ["V zámku", "756", "27 ks ve sloupci, 28 míst"],
+// naložení kamionu podle typu palety (1200 × 1000: 22 sloupců po 27 ks v zámku, Lukáš 9. 12. 2026)
+const KAMION: [string, [string, string, string][]][] = [
+  ["EUR palety 1200 × 800", [
+    ["Na sobě", "561", "17 ks ve sloupci, 33 míst"],
+    ["Na sobě", "594", "18 ks ve sloupci, 33 míst"],
+    ["V zámku", "700", "25 ks ve sloupci, 28 míst"],
+    ["V zámku", "756", "27 ks ve sloupci, 28 míst"],
+  ]],
+  ["Palety 1200 × 1000", [
+    ["V zámku", "594", "27 ks ve sloupci, 22 míst"],
+  ]],
 ];
 
 export default function Prodej() {
@@ -104,14 +110,21 @@ export default function Prodej() {
             <p className="mt-4 text-[18px] leading-relaxed text-grey">V zámku se jich vejde víc, takže doprava na kus vyjde levněji. Na sobě je ale chce většina firem, protože jdou rovnou do automatického zakladače.</p>
             <p className="mt-6 text-[18px] font-semibold">Používáte automatický zakladač? Pak vám palety naložíme na sobě.</p>
           </div>
-          <div className="border-t border-ink">
-            {KAMION.map(([z, n, d]) => (
-              <div key={n} className="grid grid-cols-[1fr_auto] items-baseline border-b border-black/10 py-4">
-                <div>
-                  <div className="text-[18px] font-semibold">{z}</div>
-                  <div className="font-mono text-[13px] text-grey">{d}</div>
+          <div className="grid gap-10">
+            {KAMION.map(([typ, radky]) => (
+              <div key={typ}>
+                <h3 className="pb-3 text-[16px] text-grey">{typ}</h3>
+                <div className="border-t border-ink">
+                  {radky.map(([z, n, d]) => (
+                    <div key={n + z} className="grid grid-cols-[1fr_auto] items-baseline border-b border-black/10 py-4">
+                      <div>
+                        <div className="text-[18px] font-semibold">{z}</div>
+                        <div className="font-mono text-[13px] text-grey">{d}</div>
+                      </div>
+                      <div className="tabular text-[34px] font-semibold">{n}<span className="ml-1 text-[16px] font-normal text-grey">ks</span></div>
+                    </div>
+                  ))}
                 </div>
-                <div className="tabular text-[34px] font-semibold">{n}<span className="ml-1 text-[16px] font-normal text-grey">ks</span></div>
               </div>
             ))}
           </div>

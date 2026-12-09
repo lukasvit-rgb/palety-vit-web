@@ -84,12 +84,13 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
   };
   const popisek = (t: string, x: number, y: number) => text(t.toUpperCase(), x, y, 34, { w: 500, color: GREY, mono: true });
 
-  const { L, W, tl, tlSlak: tS, tlLizina: tL, horni, sirkaPrkna: bw, slaky, lizin, spalik } = n;
+  const { L, W, tl, tlSlak: tS, tlLizina: tL, sirkaSlak: sS, sirkaLizina: sL, horni, sirkaPrkna: bw, slaky, lizin, spalik } = n;
   const [bx, sd, hk] = spalik;
   const mez = (W - horni * bw) / (horni - 1);
-  const xk = L / 2 - bx / 2;
+  // krajní svlak i špalík lícují s čelem palety, krajní ližina i špalík s bokem; rozhoduje ten širší
+  const xk = L / 2 - Math.max(bx, sS) / 2, kL = Math.max(sd, sL);
   const xs = Array.from({ length: slaky }, (_, i) => -xk + (2 * xk * i) / (slaky - 1)); // středy svlaků od středu palety
-  const zl = Array.from({ length: lizin }, (_, i) => -(W / 2 - sd / 2) + (i * (W - sd)) / (lizin - 1)); // středy ližin
+  const zl = Array.from({ length: lizin }, (_, i) => -(W / 2 - kL / 2) + (i * (W - kL)) / (lizin - 1)); // středy ližin
   const zh = Array.from({ length: horni }, (_, i) => -W / 2 + bw / 2 + i * (bw + mez)); // středy horních prken
   const H = n.vyska;
   const datum = new Date();
@@ -137,7 +138,7 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
       const a = hr[i], b = hr[i + 1], st = (a + b) / 2, tw = g.measureText(t).width;
       if (!svisla) {
         const uzky = b - a < tw + 10;
-        posun = uzky ? (posun === -1 ? 1 : -1) : 0;
+        posun = uzky ? (posun === 1 ? -1 : 1) : 0; // úzký úsek: popisek pod čáru, další úzký zase nad
         text(t, st, poz - 12 + (posun === 1 ? 46 : 0), 32, { mono: true, align: "center", w: 500, color: INK });
       } else {
         const uzky = b - a < 40;
@@ -147,8 +148,16 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
     });
   };
   const d = (x: number) => (Math.round(x * 10) / 10).toLocaleString("cs-CZ");
-  const mezSlak = slaky > 1 ? (L - slaky * bx) / (slaky - 1) : 0;
-  const mezLiz = lizin > 1 ? (W - lizin * sd) / (lizin - 1) : 0;
+  // řetěz kót z úseků v mm (od kraje palety): díly i mezery mezi nimi, u kraje i odsazení, když je díl užší než špalík
+  const useky = (stredy: number[], sirka: number, celk: number, o: number, s: number) => {
+    const hr: number[] = [], p: string[] = [];
+    const a = stredy.map((c) => c + celk / 2 - sirka / 2);
+    if (a[0] > 0.5) { hr.push(o); p.push(d(a[0])); }
+    a.forEach((x, i) => { hr.push(o + x * s, o + (x + sirka) * s); p.push(`${sirka}`); if (i < a.length - 1) p.push(d(a[i + 1] - x - sirka)); });
+    const konec = celk - a[a.length - 1] - sirka;
+    if (konec > 0.5) { hr.push(o + celk * s); p.push(d(konec)); }
+    return [hr, p] as const;
+  };
 
   // --- vlevo pohled shora (svlaky prosvítají mezerami mezi prkny), vpravo z boku a z čela ---
   popisek("Pohled shora", 150, YC + 70);
@@ -160,7 +169,7 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
   const T = { x: 640, y: YC + 150, w: XV - 640 - 140, h: YD - YC - 150 - 190 };
   const s1 = Math.min(T.w / L, T.h / W);
   const ox = T.x + (T.w - L * s1) / 2, oy = T.y + (T.h - W * s1) / 2;
-  xs.forEach((x) => obd(ox + (x + L / 2 - bx / 2) * s1, oy, bx * s1, W * s1, BARVA.slak));
+  xs.forEach((x) => obd(ox + (x + L / 2 - sS / 2) * s1, oy, sS * s1, W * s1, BARVA.slak));
   zh.forEach((zc) => obd(ox, oy + (zc + W / 2 - bw / 2) * s1, L * s1, bw * s1, BARVA.horni));
   if (horni <= 14) {
     const hrH: number[] = [], pH: string[] = [];
@@ -168,8 +177,7 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
     retez(hrH, pH, ox - 60, true, ox - 8);
   }
   kota(oy, oy + W * s1, ox - 300, cislo(W), true, ox - 70);
-  const hrT: number[] = [], pT: string[] = [];
-  xs.forEach((x, i) => { const x0 = ox + (x + L / 2 - bx / 2) * s1; hrT.push(x0, x0 + bx * s1); pT.push(`${bx}`); if (i < slaky - 1) pT.push(d(mezSlak)); });
+  const [hrT, pT] = useky(xs, sS, L, ox, s1);
   retez(hrT, pT, oy + W * s1 + 60, false, oy + W * s1 + 8);
   kota(ox, ox + L * s1, oy + W * s1 + 160, cislo(L), false, oy + W * s1 + 70);
   cara(XV, YC, XV, YD);
@@ -181,14 +189,12 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
   const bx0 = XV + 120 + (X1 - XV - 300 - L * s2) / 2, by0 = YC + 130 + H * s2;
   obd(bx0, by0 - tL * s2, L * s2, tL * s2, BARVA.lizina);
   xs.forEach((x) => {
-    const x0 = bx0 + (x + L / 2 - bx / 2) * s2;
-    obd(x0, by0 - (tL + hk) * s2, bx * s2, hk * s2, BARVA.spalik);
-    obd(x0, by0 - (tL + hk + tS) * s2, bx * s2, tS * s2, BARVA.slak);
+    obd(bx0 + (x + L / 2 - bx / 2) * s2, by0 - (tL + hk) * s2, bx * s2, hk * s2, BARVA.spalik);
+    obd(bx0 + (x + L / 2 - sS / 2) * s2, by0 - (tL + hk + tS) * s2, sS * s2, tS * s2, BARVA.slak);
   });
   obd(bx0, by0 - H * s2, L * s2, tl * s2, BARVA.horni);
   kota(by0 - H * s2, by0, bx0 + L * s2 + 70, cislo(H), true, bx0 + L * s2 + 10);
-  const hrS: number[] = [], pS: string[] = [];
-  xs.forEach((x, i) => { const x0 = bx0 + (x + L / 2 - bx / 2) * s2; hrS.push(x0, x0 + bx * s2); pS.push(`${bx}`); if (i < slaky - 1) pS.push(d(mezSlak)); });
+  const [hrS, pS] = useky(xs, bx, L, bx0, s2);
   retez(hrS, pS, by0 + 60, false, by0 + 8);
   kota(bx0, bx0 + L * s2, by0 + 160, cislo(L), false, by0 + 70);
   cara(XV, YM, X1, YM);
@@ -198,15 +204,13 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
   text(`Výška ${cislo(H)} = prkna ${tl} + svlaky ${tS} + špalíky ${hk} + ližiny ${tL} mm`, XV + 60, YM + 120, 32, { color: GREY, mono: true, max: X1 - XV - 120 });
   const cx0 = XV + 220 + (X1 - XV - 320 - W * s2) / 2, cy0 = YM + 160 + H * s2;
   zl.forEach((zc) => {
-    const x0 = cx0 + (zc + W / 2 - sd / 2) * s2;
-    obd(x0, cy0 - tL * s2, sd * s2, tL * s2, BARVA.lizina);
-    obd(x0, cy0 - (tL + hk) * s2, sd * s2, hk * s2, BARVA.spalik);
+    obd(cx0 + (zc + W / 2 - sL / 2) * s2, cy0 - tL * s2, sL * s2, tL * s2, BARVA.lizina);
+    obd(cx0 + (zc + W / 2 - sd / 2) * s2, cy0 - (tL + hk) * s2, sd * s2, hk * s2, BARVA.spalik);
   });
   obd(cx0, cy0 - (tL + hk + tS) * s2, W * s2, tS * s2, BARVA.slak);
   zh.forEach((zc) => obd(cx0 + (zc + W / 2 - bw / 2) * s2, cy0 - H * s2, bw * s2, tl * s2, BARVA.horni));
   kota(cy0 - H * s2, cy0, cx0 - 70, cislo(H), true, cx0 - 10);
-  const hrL: number[] = [], pL: string[] = [];
-  zl.forEach((zc, i) => { const x0 = cx0 + (zc + W / 2 - sd / 2) * s2; hrL.push(x0, x0 + sd * s2); pL.push(`${sd}`); if (i < lizin - 1) pL.push(d(mezLiz)); });
+  const [hrL, pL] = useky(zl, sL, W, cx0, s2);
   retez(hrL, pL, cy0 + 60, false, cy0 + 8);
   kota(cx0, cx0 + W * s2, cy0 + 160, cislo(W), false, cy0 + 70);
   cara(X0, YD, X1, YD, 5);
@@ -226,8 +230,8 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
   };
   tabulka(XA, XB, "Rozpis materiálu (mm)", [
     ["Horní prkna", `${horni} ks · ${cislo(L)} × ${bw} × ${tl}`],
-    ["Svlaky", `${slaky} ks · ${cislo(W)} × ${bx} × ${tS}`],
-    ["Ližiny", `${lizin} ks · ${cislo(L)} × ${sd} × ${tL}`],
+    ["Svlaky", `${slaky} ks · ${cislo(W)} × ${sS} × ${tS}`],
+    ["Ližiny", `${lizin} ks · ${cislo(L)} × ${sL} × ${tL}`],
     ["Špalíky", `${n.spaliku} ks · ${bx} × ${sd} × ${hk}`],
   ], 300);
   tabulka(XB, XC, "Parametry", [

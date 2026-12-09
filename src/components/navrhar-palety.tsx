@@ -32,7 +32,7 @@ const VODOZNAK = `url("data:image/svg+xml,${encodeURIComponent(
 /* ukázka výkresu u nabídky: obecná europaleta 1200 × 800, ne návrh zákazníka (přání Lukáše 9. 12.).
    Zjednodušeno: horní prkna stejně široká (skutečná europaleta má 145 a 100 mm). */
 const VZOR_ZADANI = { delka: 1200, sirka: 800, nosnost: 1500 as Nosnost };
-const VZOR = zVlastniho(navrhni(VZOR_ZADANI), { horni: 5, sirkaPrkna: 120, tl: 22, slaky: 3, tlSlak: 22, lizin: 3, tlLizina: 22, spalik: [145, 100, 78] });
+const VZOR = zVlastniho(navrhni(VZOR_ZADANI), { horni: 5, sirkaPrkna: 120, tl: 22, slaky: 3, sirkaSlak: 145, tlSlak: 22, lizin: 3, sirkaLizina: 100, tlLizina: 22, spalik: [145, 100, 78] });
 
 /* výkresová dokumentace v PDF výměnou za kontakt (lead magnet, přání Lukáše 9. 12.). Údaje zákazníka jsou přímo v listu:
    firma (podle IČO z ARES), sídlo, jméno a příjmení, e-mail, telefon. Kontakt jde do poptávek a CRM jako poptávka,
@@ -179,8 +179,8 @@ export function NavrharPalety() {
   const [otevreno, setOtevreno] = useState(false);
   const cisloZ = (k: string) => { const [a, b] = MEZE[k]; const x = Math.round(Number(presne?.[k])); return Math.min(b, Math.max(a, x || a)); };
   const vlastni: Vlastni | null = otevreno && presne ? {
-    horni: cisloZ("horni"), sirkaPrkna: cisloZ("sirkaPrkna"), tl: cisloZ("tl"), slaky: cisloZ("slaky"), tlSlak: cisloZ("tlSlak"),
-    lizin: cisloZ("lizin"), tlLizina: cisloZ("tlLizina"), spalik: [cisloZ("spalikD"), cisloZ("spalikS"), cisloZ("spalikV")],
+    horni: cisloZ("horni"), sirkaPrkna: cisloZ("sirkaPrkna"), tl: cisloZ("tl"), slaky: cisloZ("slaky"), sirkaSlak: cisloZ("sirkaSlak"), tlSlak: cisloZ("tlSlak"),
+    lizin: cisloZ("lizin"), sirkaLizina: cisloZ("sirkaLizina"), tlLizina: cisloZ("tlLizina"), spalik: [cisloZ("spalikD"), cisloZ("spalikS"), cisloZ("spalikV")],
   } : null;
   // „podle vašeho zadání“ jen tehdy, když zákazník opravdu něco změnil
   const zmeneno = !!vlastni && JSON.stringify(vlastni) !== JSON.stringify(vlastniZ(zakladni));
@@ -189,7 +189,7 @@ export function NavrharPalety() {
     setOtevreno(true);
     if (presne) return;
     const v = vlastniZ(zakladni);
-    setPresne({ horni: `${v.horni}`, sirkaPrkna: `${v.sirkaPrkna}`, tl: `${v.tl}`, slaky: `${v.slaky}`, tlSlak: `${v.tlSlak}`, lizin: `${v.lizin}`, tlLizina: `${v.tlLizina}`, spalikD: `${v.spalik[0]}`, spalikS: `${v.spalik[1]}`, spalikV: `${v.spalik[2]}` });
+    setPresne({ horni: `${v.horni}`, sirkaPrkna: `${v.sirkaPrkna}`, tl: `${v.tl}`, slaky: `${v.slaky}`, sirkaSlak: `${v.sirkaSlak}`, tlSlak: `${v.tlSlak}`, lizin: `${v.lizin}`, sirkaLizina: `${v.sirkaLizina}`, tlLizina: `${v.tlLizina}`, spalikD: `${v.spalik[0]}`, spalikS: `${v.spalik[1]}`, spalikV: `${v.spalik[2]}` });
   };
   const malePole = (k: string, popisek: string) => {
     const v = presne?.[k] ?? "", [a, b] = MEZE[k], x = Number(v), spatne = v !== "" && (x < a || x > b);
@@ -273,11 +273,11 @@ export function NavrharPalety() {
           {!otevreno && <p className="mt-1 text-[14px] text-grey">Zadejte prkna, svlaky, ližiny a špalíky po svém.</p>}
           {otevreno && (
             <div id="presne-zadani" className="mt-3 grid gap-2.5">
-              <p className="text-[13px] text-grey">Rozměry v mm. Svlaky jsou široké jako délka špalíku, ližiny jako jeho šířka.</p>
+              <p className="text-[13px] text-grey">Rozměry v mm. Délku svlaků a ližin dává rozměr palety.</p>
               {[
                 ["Horní prkna", [["horni", "ks"], ["sirkaPrkna", "šířka"], ["tl", "síla"]]],
-                ["Svlaky", [["slaky", "ks"], ["tlSlak", "síla"]]],
-                ["Ližiny", [["lizin", "ks"], ["tlLizina", "síla"]]],
+                ["Svlaky", [["slaky", "ks"], ["sirkaSlak", "šířka"], ["tlSlak", "síla"]]],
+                ["Ližiny", [["lizin", "ks"], ["sirkaLizina", "šířka"], ["tlLizina", "síla"]]],
                 ["Špalíky", [["spalikD", "délka"], ["spalikS", "šířka"], ["spalikV", "výška"]]],
               ].map(([nazev, pole]) => (
                 <div key={nazev as string} className="grid grid-cols-[84px_1fr] items-end gap-2 sm:grid-cols-[96px_1fr]">
@@ -310,14 +310,14 @@ export function NavrharPalety() {
               key={vykres.klic}
               rozmer="aspect-[4/3]"
               label={`3D návrh palety ${cislo(m.L)} × ${cislo(m.W)} mm`}
-              predmet={{ typ: "paleta", rozmer: [m.L, m.W], jednorazova: true, epal: false, ton: "top", slaky: m.slaky, lizin: m.lizin, spalik: [m.spalik[0] / 100, m.spalik[1] / 100, m.spalik[2] / 100], tlHorni: m.tl / 100, tlSlak: m.tlSlak / 100, tlLizina: m.tlLizina / 100, horni: m.horni, sirka: m.sirkaPrkna / 100, vyskaKota: false }}
+              predmet={{ typ: "paleta", rozmer: [m.L, m.W], jednorazova: true, epal: false, ton: "top", slaky: m.slaky, lizin: m.lizin, spalik: [m.spalik[0] / 100, m.spalik[1] / 100, m.spalik[2] / 100], tlHorni: m.tl / 100, tlSlak: m.tlSlak / 100, tlLizina: m.tlLizina / 100, sirkaSlak: m.sirkaSlak / 100, sirkaLizina: m.sirkaLizina / 100, horni: m.horni, sirka: m.sirkaPrkna / 100, vyskaKota: false }}
             />
           </div>
           <dl className="mt-6 border-t border-ink" aria-live="polite">
             {[
               ["Horní prkna", `${n.horni} × ${n.sirkaPrkna} × ${n.tl} mm, mezera ${n.mezera} mm`],
-              ["Svlaky", `${n.slaky} × ${n.spalik[0]} × ${n.tlSlak} mm`],
-              ["Ližiny", `${n.lizin} × ${n.spalik[1]} × ${n.tlLizina} mm`],
+              ["Svlaky", `${n.slaky} × ${n.sirkaSlak} × ${n.tlSlak} mm`],
+              ["Ližiny", `${n.lizin} × ${n.sirkaLizina} × ${n.tlLizina} mm`],
               ["Špalíky", `${n.spaliku} × ${n.spalik.join(" × ")} mm`],
               ["Výška palety", `${n.vyska} mm`],
               ["Hmotnost", `asi ${n.hmotnost} kg`],
