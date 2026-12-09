@@ -11,12 +11,30 @@ export function Predmet3D({ predmet, label, className = "", rozmer = "aspect-[4/
   const cv = useRef<HTMLCanvasElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   useEffect(() => {
-    let konec: (() => void) | undefined, zruseno = false;
+    let konec: (() => void) | undefined, zruseno = false, idle: number | undefined;
+    const el = cv.current;
     const url = B + "/3d/predmet3d.js";
-    import(/* webpackIgnore: true */ url).then((m) => {
-      if (!zruseno && cv.current) konec = m.mount(cv.current, svg.current, predmet);
-    }).catch(() => {});
-    return () => { zruseno = true; konec?.(); };
+    /* Rychlost na mobilu: 3D (three.js, textury) se nahraje až když je předmět blízko obrazovky
+       a prohlížeč má volno. Nad ohybem (karta katalogu) až po načtení stránky. Vzhled stejný. */
+    const spust = () => {
+      if (zruseno) return;
+      import(/* webpackIgnore: true */ url).then((m) => {
+        if (!zruseno && cv.current) konec = m.mount(cv.current, svg.current, predmet);
+      }).catch(() => {});
+    };
+    const volno = () => {
+      const ric = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (ric) idle = ric(spust, { timeout: 1500 }); else idle = window.setTimeout(spust, 200);
+    };
+    const poNacteni = (f: () => void) => (document.readyState === "complete" ? f() : window.addEventListener("load", f, { once: true }));
+    let io: IntersectionObserver | undefined;
+    if (el && "IntersectionObserver" in window) {
+      io = new IntersectionObserver((e) => {
+        if (e.some((x) => x.isIntersecting)) { io?.disconnect(); poNacteni(volno); }
+      }, { rootMargin: "300px 0px" });
+      io.observe(el);
+    } else poNacteni(volno);
+    return () => { zruseno = true; io?.disconnect(); if (idle) { (window as Window & { cancelIdleCallback?: (n: number) => void }).cancelIdleCallback?.(idle); clearTimeout(idle); } konec?.(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(predmet)]);
   return (
