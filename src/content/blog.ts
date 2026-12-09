@@ -1,10 +1,11 @@
 import { B } from "@/lib/base";
 import type { Predmet } from "@/components/predmet-3d";
 
-/* Články blogu (verze 2 návrhu, schválené zadání Lukáše 9. 12. 2026). Autor Lukáš Vít, pod článkem poznámka o AI.
+/* Nábytek a záhon: prodej pár kusů lidem jen výjimečně, nenabízet (Lukáš 9. 12. 2026), na konci jen výkup od soukromníků.
+   Články blogu (verze 2 návrhu, schválené zadání Lukáše 9. 12. 2026). Autor Lukáš Vít, pod článkem poznámka o AI.
    Převedené staré články mají původní datum (datum) a datum přepsání (aktualizovano).
    Položka s koncept: true není v seznamu a vyhledávače ji neindexují. */
-export type Blok = { h2: string } | { p: string } | { li: string[] } | { ol: string[] } | { tab: string[][]; pozn?: string };
+export type Blok = { h2: string } | { p: string; odkaz?: [string, string] } | { li: string[] } | { ol: string[] } | { tab: string[][]; pozn?: string };
 export type Obrazek = { predmet: Predmet; popisek: string; alt: string } | { foto: string; alt: string; popisek?: string };
 export type Clanek = {
   slug: string;
@@ -324,6 +325,8 @@ export const CLANKY: Clanek[] = [
       { ol: ["Očistěte ji kartáčem a vodou.", "Nechte ji dobře vyschnout.", "Obruste plochy a hrany, kterých se budete dotýkat.", "Dotáhněte nebo vytáhněte vyčnívající hřebíky.", "Natřete ji olejem, lakem nebo barvou."] },
       { h2: "Co z palet postavit" },
       { li: ["Postel: palety vedle sebe, na nich matrace.", "Lavice na zahradu: palety na sobě, nahoře podušky.", "Police: paleta na výšku, přišroubovaná ke zdi."] },
+      { h2: "Zbyly vám palety?" },
+      { p: "Palety, které po stavbě zbudou, od vás vykoupíme. Vykupujeme i od soukromníků.", odkaz: ["Výkup palet pro soukromníky", "/vykup-palet/soukromnici/"] },
     ],
   },
   {
@@ -344,6 +347,8 @@ export const CLANKY: Clanek[] = [
       { ol: ["Ze čtyř palet postavených na výšku sestavte obdélník a v rozích je sešroubujte.", "Vnitřní stěny vyložte nopovou fólií nebo geotextilií. Dřevo nebude v přímém kontaktu s vlhkou zeminou.", "Dno nechte otevřené, ať voda odtéká. Proti hrabošům dejte na dno pletivo.", "Spodek vyplňte větvemi a hrubým kompostem, nahoru dejte kvalitní zeminu."] },
       { h2: "Jak dlouho vydrží" },
       { p: "Tepelné ošetření dřevo proti hnilobě nechrání. Bez fólie dřevo ve vlhké zemině časem zetlí. S fólií a nátěrem zvenku vydrží záhon déle." },
+      { h2: "Zbyly vám palety?" },
+      { p: "Palety, které po stavbě zbudou, od vás vykoupíme. Vykupujeme i od soukromníků.", odkaz: ["Výkup palet pro soukromníky", "/vykup-palet/soukromnici/"] },
     ],
   },
 ];

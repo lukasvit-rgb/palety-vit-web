@@ -105,7 +105,7 @@ export default async function Clanek({ params }: { params: Promise<{ slug: strin
             ) : "tab" in b ? (
               <Tabulka key={i} b={b} />
             ) : (
-              <p key={i} className="mt-5 text-[18px] leading-[1.7]">{b.p}</p>
+              <p key={i} className="mt-5 text-[18px] leading-[1.7]">{b.p}{b.odkaz && <> <Link href={b.odkaz[1]} className="font-medium underline underline-offset-4">{b.odkaz[0]}</Link></>}</p>
             ),
           )}
           <p className="mt-14 border-t border-black/10 pt-6 text-[15px] text-grey">
