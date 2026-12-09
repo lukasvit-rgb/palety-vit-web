@@ -57,7 +57,7 @@ export default function Prodej() {
                     <li key={s.href}>
                       <Link href={s.href} className="group block rounded-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
                         <div className="aspect-[4/3] overflow-hidden rounded-[6px] border border-black/10 bg-sand transition-colors group-hover:border-black/50">
-                          <img {...obraz3d(s.m)} alt={`${x.t}, ${s.t}: 3D model`} className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100" loading="lazy" />
+                          <img {...obraz3d(s.m, "(min-width: 768px) 15vw, 48vw")} alt={`${x.t}, ${s.t}: 3D model`} className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100" loading="lazy" />
                         </div>
                         <span className="mt-2.5 block text-[15px] font-semibold leading-snug underline-offset-4 group-hover:underline md:text-[16px]">{s.t}</span>
                         <span className="mt-0.5 block font-mono text-[12px] leading-snug text-grey">{s.s}</span>
