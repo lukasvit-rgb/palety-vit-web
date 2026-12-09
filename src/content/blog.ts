@@ -353,7 +353,7 @@ export const CLANKY: Clanek[] = [
   },
 ];
 
-/* Pořadí v seznamu = pořadí v poli: podle toho, kolik lidí téma hledá (analýza klíčových slov 9. 12. 2026). */
-export const verejne = () => CLANKY.filter((c) => !c.koncept);
+/* Seznam od nejnovějšího podle data zveřejnění (přání Lukáše 9. 12. 2026); při shodě rozhoduje pořadí v poli (hledanost). */
+export const verejne = () => CLANKY.filter((c) => !c.koncept).sort((a, b) => b.datum.localeCompare(a.datum));
 export const clanek = (slug: string) => CLANKY.find((c) => c.slug === slug);
 export const datumCZ = (d: string) => new Date(d).toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
