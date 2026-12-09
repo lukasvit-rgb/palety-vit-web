@@ -6,7 +6,7 @@ import { readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const KOREN = new URL("../public/foto/", import.meta.url).pathname;
-const SIRKY = [800, 1200, 1600]; // menší verze pro telefony, jen u fotek širších než 1400 px
+const SIRKY = [600, 800, 1200, 1600]; // menší verze pro telefony, jen u fotek širších než 1400 px
 const KVALITA = 78;
 let n = 0, pred = 0, po = 0;
 

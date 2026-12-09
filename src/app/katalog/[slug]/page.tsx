@@ -10,7 +10,7 @@ import { Galerie } from "@/components/galerie";
 import { Predmet3D } from "@/components/predmet-3d";
 import { PRODUKTY, KATEGORIE, DOSTUPNOST, produkt, podprodukty, fotky, type Produkt } from "@/content/katalog";
 import { TYPY } from "@/content/typy";
-import { B, fotoTrida } from "@/lib/base";
+import { B, fotoTrida, obraz3d } from "@/lib/base";
 import { stranka, WEB } from "@/lib/sdileni";
 import { JsonLd, drobecky, absolutni } from "@/lib/jsonld";
 
@@ -217,7 +217,7 @@ function TypStranka({ p }: { p: Produkt }) {
             {dalsiTypy.map((t) => (
               <Link key={t.id} href={t.href} className="group overflow-hidden rounded-[8px] border border-black/10 transition-colors hover:border-black/40">
                 <div className="aspect-[16/9] overflow-hidden bg-sand">
-                  <img src={`${B}/foto/3d/${t.m}.webp`} alt={`${t.t}: 3D model`} className="h-full w-full object-cover" loading="lazy" />
+                  <img {...obraz3d(t.m)} alt={`${t.t}: 3D model`} className="h-full w-full object-cover" loading="lazy" />
                 </div>
                 <div className="p-5">
                   <h3 className="text-[18px] font-semibold">{t.t}</h3>

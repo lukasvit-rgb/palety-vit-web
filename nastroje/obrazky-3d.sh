@@ -67,3 +67,4 @@ for s in ${@:-${(k)J}}; do
   [[ $(stat -f%z kat/r/$s.png) -gt 120000 ]] || { echo "CHYBA: $s se nevykreslil"; continue; }
   sips -s format jpeg -s formatOptions 82 kat/r/$s.png --out $D/$s.jpg >/dev/null && sips -Z 600 kat/r/$s.png --out kat/r/m_$s.png >/dev/null && echo $s
 done
+node "$(dirname "$0")/zmensi-fotky.mjs" "$(dirname "$0")/../public/foto"  # malé 3D obrázky pro karty

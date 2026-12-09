@@ -10,5 +10,13 @@ export const fotoTrida = (src: string) =>
 export const velka = (src: string, sizes = "100vw") => {
   if (!/\/foto\/[^/]+\.webp$/.test(src)) return { src };
   const z = src.replace(/\.webp$/, "");
-  return { src: `${z}-1600.webp`, srcSet: `${z}-800.webp 800w, ${z}-1200.webp 1200w, ${z}-1600.webp 1600w`, sizes };
+  return { src: `${z}-1600.webp`, srcSet: `${z}-600.webp 600w, ${z}-800.webp 800w, ${z}-1200.webp 1200w, ${z}-1600.webp 1600w`, sizes };
 };
+
+/* 3D obrázek palety: malá verze 600 px (foto/3d/s/) pro karty, plná 1200 px pro velké displeje.
+   Malé verze dělá scripts-zmensi-fotky.mjs. */
+export const obraz3d = (jmeno: string, sizes = "(min-width: 768px) 30vw, 90vw") => ({
+  src: `${B}/foto/3d/s/${jmeno}.webp`,
+  srcSet: `${B}/foto/3d/s/${jmeno}.webp 600w, ${B}/foto/3d/${jmeno}.webp 1200w`,
+  sizes,
+});

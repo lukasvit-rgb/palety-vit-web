@@ -198,7 +198,7 @@ export default function Vykup() {
             {FOTKY.map((f) => (
               <figure key={f.src} className="beat relative m-0 aspect-[4/3] overflow-hidden rounded-[8px] md:aspect-auto md:h-[300px]">
                 {/* asset: brand-assets — profi focení 2024 */}
-                <img src={B + f.src} alt={f.alt} className="h-full w-full object-cover" loading="lazy" />
+                <img {...velka(B + f.src, f.velka ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 30vw, 100vw")} alt={f.alt} className="h-full w-full object-cover" loading="lazy" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(22,19,20,.78),rgba(22,19,20,0))] px-4 pb-3 pt-10 text-[15px] text-white">{f.t}</figcaption>
               </figure>
             ))}

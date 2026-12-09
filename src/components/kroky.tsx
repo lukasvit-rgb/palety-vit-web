@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { B } from "@/lib/base";
+import { obraz3d } from "@/lib/base";
 
 /* Postup krok za krokem: číslo, kdy, nadpis, jedna až dvě věty a obrázek 3D předmětů ve stylu karet produktů.
    Nahrazuje animace řízené rolováním (rozhodnutí Lukáše 8. 12. 2026). Obrázky vyrábí nastroje/obrazky-3d.sh. */
@@ -14,7 +14,7 @@ export function Kroky({ kroky }: { kroky: Krok[] }) {
       {kroky.map((k, i) => (
         <li key={k.t} className="beat flex flex-col overflow-hidden rounded-[8px] border border-black/10 bg-white">
           <div className="aspect-[4/3] overflow-hidden bg-sand">
-            <img src={`${B}/foto/3d/${k.img}.webp`} alt={k.alt} className="h-full w-full object-cover" loading="lazy" />
+            <img {...obraz3d(k.img)} alt={k.alt} className="h-full w-full object-cover" loading="lazy" />
           </div>
           <div className={`flex flex-1 flex-col ${uzke ? "p-5" : "p-6"}`}>
             <p className="font-mono text-[13px] text-grey">
