@@ -23,7 +23,7 @@ export default function Aktuality() {
         <div className="beat mx-auto max-w-[1280px] px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
           <p className="text-[16px] text-grey-light">Aktuality</p>
           <h1 data-motion="words" className="mt-5 max-w-[46rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-            Co je u nás nového
+            Co je u nás <span className="mark">nového</span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">Krátké zprávy ze skladu, z výkupu a z dílny v Lomničce.</p>
         </div>

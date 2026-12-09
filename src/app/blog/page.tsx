@@ -20,7 +20,7 @@ export default function Blog() {
         <div className="beat mx-auto max-w-[1280px] px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
           <p className="text-[16px] text-grey-light">Blog</p>
           <h1 data-motion="words" className="mt-5 max-w-[46rem] text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-            O paletách bez vaty
+            O paletách <span className="mark">bez vaty</span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">Co se hodí vědět, když palety kupujete, prodáváte nebo posíláte za hranice.</p>
         </div>

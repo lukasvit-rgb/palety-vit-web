@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { stranka } from "@/lib/sdileni";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PageHero, PoptavkaSekce, H2, WRAP } from "@/components/blocks";
 import { B } from "@/lib/base";
 
@@ -42,7 +43,7 @@ export default function Ohradky() {
         eyebrow="Paletové ohrádky 1200 × 800"
         title="Z palety bedna"
         mark="na díly"
-        text="Skládací dřevěné ohrádky na europaletu. Použité světlé i tmavé máme skladem, nové dovezeme na objednávku. Přivezeme je i spolu s paletami, jedním kamionem."
+        text="Skládací dřevěné ohrádky na europaletu. Použité světlé i tmavé máme skladem, nové dovezeme na objednávku. Přivezeme je samostatně, nebo spolu s paletami jedním kamionem."
         cta={{ label: "Poptat ohrádky", href: "#poptavka" }}
         img=""
         alt="Výkres paletové ohrádky 1200 × 800 nasazené na europaletě"
@@ -94,6 +95,16 @@ export default function Ohradky() {
               </div>
             ))}
           </div>
+          <Link href="/katalog/paletove-viko/" className="group mt-5 grid items-center gap-5 overflow-hidden rounded-[8px] border border-black/10 bg-white transition-colors hover:border-black/40 sm:grid-cols-[200px_1fr_auto] sm:pr-7">
+            <div className="aspect-[4/3] border-b border-black/10 sm:border-b-0 sm:border-r">
+              <img src={`${B}/foto/produkty/viko-1200x800.webp`} alt="Stoh paletových vík 1200 × 800" className="h-full w-full object-contain p-3" loading="lazy" />
+            </div>
+            <div className="px-7 pb-7 sm:p-0">
+              <h3 className="text-[22px] font-semibold underline-offset-4 group-hover:underline">K ohrádkám i víka</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-grey">Dřevěné víko 1200 × 800 uzavře plnou ohrádku shora. Dodáme je podle zásob, spolu s ohrádkami.</p>
+            </div>
+            <ArrowRight size={24} strokeWidth={1.5} className="mx-7 mb-7 transition-transform group-hover:translate-x-1 sm:m-0" aria-hidden />
+          </Link>
         </div>
       </section>
 
@@ -133,7 +144,7 @@ export default function Ohradky() {
             ))}
           </div>
           <p className="mt-8 text-[16px] text-grey">
-            K ohrádkám nabízíme i <Link href="/katalog/paletove-viko/" className="underline underline-offset-4">paletové víko 1200 × 800</Link> a <Link href="/katalog/paletovy-nastavec-800x600/" className="underline underline-offset-4">ohrádku 800 × 600 na půlpaletu</Link>.
+            Podle zásob dodáme i <Link href="/katalog/paletovy-nastavec-800x600/" className="underline underline-offset-4">ohrádku 800 × 600 na půlpaletu</Link>.
           </p>
         </div>
       </section>

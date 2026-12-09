@@ -8,7 +8,7 @@ import { TYPY } from "@/content/typy";
 
 /* Pod „Prodej palet“ jsou čtyři typy palet: vracející se zákazník se ke svému dostane jedním klikem. */
 const LINKS: { href: string; label: string; sub?: { href: string; label: string }[] }[] = [
-  { href: "/prodej-palet/", label: "Prodej palet", sub: TYPY.map((t) => ({ href: t.href, label: t.t })) },
+  { href: "/prodej-palet/", label: "Prodej palet", sub: [...TYPY.map((t) => ({ href: t.href, label: t.t })), { href: "/zakazkova-vyroba/", label: "Zakázková výroba" }] },
   { href: "/paletove-ohradky/", label: "Ohrádky" },
   { href: "/vykup-palet/", label: "Výkup" },
   { href: "/kdo-jsme/", label: "Kdo jsme" },

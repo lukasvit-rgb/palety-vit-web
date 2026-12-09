@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     s("/vykup-palet/", 0.9),
     s("/vykup-palet/soukromnici/", 0.8),
     s("/paletove-ohradky/", 0.8),
+    s("/zakazkova-vyroba/", 0.6),
     s("/atypicke-palety/", 0.7),
     s("/opravene-palety/", 0.6),
     s("/kdo-jsme/", 0.5),

@@ -23,7 +23,8 @@ export default function KdoJsme() {
       {/* areál z dronu; bratři až níž (prodáváme palety, ne bratry) */}
       <PageHero
         eyebrow="Kdo stojí za Palety Vít"
-        title="Jsme Lukáš a Ondřej, bráchové od palet"
+        title="Jsme Lukáš a Ondřej, bráchové"
+        mark="od palet"
         text="Palety Vít jsme založili na konci roku 2019 v Lomničce u Tišnova. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme."
         img={B + "/foto/dji-0002.webp"}
         alt="Areál Palety Vít v Lomničce z dronu"

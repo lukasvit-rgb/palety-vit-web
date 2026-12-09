@@ -35,7 +35,7 @@ const FIRMA: [string, string][] = [
 /* Lidé (podle dosavadního webu paletyvit.cz, 8. 12. 2026). Fotky: profi focení 2024 (portréty Lukáše a Ondřeje). */
 const LIDE = [
   { jmeno: "Bc. Lukáš Vít", role: "jednatel", co: "Nabídky pro firmy, prodej i výkup palet.", tel: "+420 730 154 501", mail: "lukas.vit@paletyvit.cz", foto: "lukas.webp" },
-  { jmeno: "Ondřej Vít", role: "obchodní manažer", co: "Obchod a výkup palet od soukromníků, i přes WhatsApp.", tel: "+420 777 501 656", mail: "ondrej.vit@paletyvit.cz", foto: "ondrej.webp" },
+  { jmeno: "Ondřej Vít", role: "obchodní manažer", co: "Prodej a výkup palet. Soukromníci mu můžou psát i přes WhatsApp.", tel: "+420 777 501 656", mail: "ondrej.vit@paletyvit.cz", foto: "ondrej.webp" },
 ];
 
 export default function Kontakt() {
@@ -45,7 +45,7 @@ export default function Kontakt() {
         <div className="beat mx-auto max-w-[1280px] px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
           <p className="text-[16px] text-grey-light">Kontakt</p>
           <h1 data-motion="words" className="mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.022em]">
-            Zavolejte, nebo napište
+            Zavolejte, nebo <span className="mark">napište</span>
           </h1>
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             <a href="tel:+420730154501" className="border-t border-line-dark pt-4">

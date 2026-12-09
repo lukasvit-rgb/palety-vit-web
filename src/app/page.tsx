@@ -12,7 +12,7 @@ import { Nadpis1 } from "@/components/blocks";
 
 /* Rozcestník: tři cesty s živým výkresem (obnoveno podle verze z Macu mini, 3. 12. 2026). */
 const CESTY = [
-  { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, 30 000 skladem. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/prodej-palet/#typy" } },
+  { title: "Koupit palety", text: "EUR palety nové i použité ve třídě A a B, jednorázové, 1200 × 1000 i atypické rozměry. Nabídku pošleme nejpozději další pracovní den.", href: "/prodej-palet/", predmet: { typ: "stoh", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 0, tony: ["tmava", "svetla", "top"] } as Predmet, label: "Stoh tří EUR palet: třída B, třída A a top kvalita", sub: { t: "Katalog palet", href: "/prodej-palet/#typy" } },
   { title: "Prodat palety", text: "Vykoupíme i rozbité. V okolí Lomničky přijedeme i pro menší množství.", href: "/vykup-palet/", predmet: { typ: "vykup", rozmer: [1200, 800] as [number, number], epal: true, koty: false, zpozdeni: 150 } as Predmet, label: "Použité palety, jedné chybí prkno", sub: { t: "Jste soukromník?", href: "/vykup-palet/soukromnici/" } },
   { title: "Paletové ohrádky", text: "Skládací ohrádky 1200 × 800 na europaletu a víka. Použité světlé i tmavé máme skladem.", href: "/paletove-ohradky/", predmet: { typ: "ohradka", rozmer: [1200, 800] as [number, number], ton: "svetla", tonOhradky: "svetla", koty: false, zpozdeni: 300 } as Predmet, label: "Paletová ohrádka nasazená na europaletě", sub: { t: "Paletová víka", href: "/katalog/paletove-viko/" } },
 ];
@@ -29,13 +29,13 @@ const CYKLUS: Krok[] = [
 
 const STEPS = [
   { n: "01", t: "Zavoláte nebo napíšete", d: "Kolik kusů, jaké palety a kam je vezeme." },
-  { n: "02", t: "Pošleme nabídku", d: "Nejpozději další pracovní den. Cena bez DPH, doprava zvlášť." },
+  { n: "02", t: "Pošleme nabídku", d: "Nejpozději další pracovní den. Cena bez DPH, buď s odběrem u nás, nebo včetně dopravy k vám." },
   { n: "03", t: "Dovezeme, jak jsme se domluvili", d: "Na sobě, nebo v zámku. Termín, který platí." },
 ];
 
 const FAQ = [
   { q: "Máte palety skladem hned?", a: "Ano. Můžete si pro ně i přijet: po domluvě vás naložíme do 30 minut." },
-  { q: "Kolik palet se vejde do kamionu?", a: "EUR palet na sobě 561, v zámku až 756. Na sobě je chce většina firem kvůli automatickým zakladačům." },
+  { q: "Kolik europalet se vejde do kamionu?", a: "EUR palet na sobě 561, v zámku až 756. Na sobě je chce většina firem kvůli automatickým zakladačům." },
   { q: "Odvezete mi 200 poškozených palet?", a: "V okolí Lomničky přijedeme i pro menší množství, dál jezdíme pro plný kamion. Pošlete fotky a místo, nabídku máte nejpozději další pracovní den." },
   { q: "Proč na webu nejsou ceny?", a: "Cena záleží na druhu, stavu, množství a dopravě. Napište nám a nabídku pošleme nejpozději další pracovní den." },
   { q: "Vykupujete i plastové palety?", a: "Ne. Věnujeme se jen dřevěným paletám." },
@@ -56,7 +56,7 @@ export default function Home() {
               Co řekneme, <span className="mark">platí.</span>
             </Nadpis1>
             <p className="mt-7 max-w-[34rem] text-[18px] leading-[1.6] text-grey-soft">
-              Palety vám přivezeme a vykoupíme. Bereme i poškozené, opravíme je sami s licencí EPAL a UIC. Nabídku pošleme nejpozději další pracovní den a palety dovezeme tak, jak jsme se domluvili.
+              Prodáváme použité palety a dovezeme je po celé ČR. Nabídku pošleme nejpozději další pracovní den a palety přivezeme, jak jsme se domluvili. Palety, které vám přebývají, od vás vykoupíme, i poškozené.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/kontakt/" className="rounded-[3px] bg-pink px-6 py-4 font-semibold text-ink transition-colors hover:bg-pink-dark">Poptat palety</Link>

@@ -147,7 +147,8 @@ export default function Vykup() {
           </ul>
           <h3 className="mt-8 text-[22px] font-semibold">Gitterboxy a MARS bedny</h3>
           <p className="mt-2 text-[18px] leading-relaxed text-grey">Vykoupíme je i poškozené. Odvezeme je jedním svozem spolu s paletami.</p>
-          <p className="mt-6 text-[18px] leading-relaxed text-grey"><b className="font-semibold text-ink">Nebereme:</b> shnilé palety, čínské palety a nic z plastu. Překližkové palety jen po dohodě.</p>
+          <p className="mt-6 text-[18px] leading-relaxed text-grey">Poškozené vykoupíme u všech typů palet, nejen u europalet.</p>
+          <p className="mt-4 text-[18px] leading-relaxed text-grey"><b className="font-semibold text-ink">Nebereme:</b> shnilé palety, čínské palety a nic z plastu. Překližkové palety jen po dohodě.</p>
         </div>
         <div className="aspect-[4/3] overflow-hidden rounded-[8px] md:aspect-auto">
           {/* asset: brand-assets — profi focení 2024 */}

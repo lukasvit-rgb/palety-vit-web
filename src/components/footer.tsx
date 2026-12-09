@@ -7,7 +7,7 @@ import { IkonaSite } from "./ikony-siti";
    Všechno v plné bílé, ať se na černé neztrácí (připomínka Lukáše 8. 12. 2026). */
 
 const MENU: { t: string; odkazy: [string, string][] }[] = [
-  { t: "Palety", odkazy: [["Prodej palet", "/prodej-palet/"], ["EUR palety", "/katalog/eur-paleta/"], ["Atypické palety", "/atypicke-palety/"], ["Paletové ohrádky", "/paletove-ohradky/"]] },
+  { t: "Palety", odkazy: [["Prodej palet", "/prodej-palet/"], ["EUR palety", "/katalog/eur-paleta/"], ["Atypické palety", "/atypicke-palety/"], ["Paletové ohrádky", "/paletove-ohradky/"], ["Zakázková výroba", "/zakazkova-vyroba/"]] },
   { t: "Služby", odkazy: [["Výkup palet", "/vykup-palet/"], ["Výkup od soukromníků", "/vykup-palet/soukromnici/"], ["Licence EPAL a UIC", "/opravene-palety/"]] },
   { t: "Firma", odkazy: [["Kdo jsme", "/kdo-jsme/"], ["Aktuality", "/aktuality/"], ["Blog", "/blog/"], ["Kontakt", "/kontakt/"]] },
 ];

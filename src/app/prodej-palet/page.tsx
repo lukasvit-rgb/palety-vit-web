@@ -71,13 +71,20 @@ export default function Prodej() {
               </article>
             ))}
           </div>
+          <Link href="/zakazkova-vyroba/" className="group mt-6 flex items-center justify-between gap-6 rounded-[8px] border border-black/10 bg-white p-6 transition-colors hover:border-black/40 md:px-8">
+            <div>
+              <h3 className="text-[22px] font-semibold tracking-[-0.01em] underline-offset-4 group-hover:underline">Zakázková výroba</h3>
+              <p className="mt-1 text-[17px] leading-relaxed text-grey">Nové palety podle vašeho rozměru, nosnosti a konstrukce.</p>
+            </div>
+            <ArrowRight size={24} strokeWidth={1.5} className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
+          </Link>
         </div>
       </section>
 
       <section className={`${WRAP} grid gap-10 py-20 md:grid-cols-[1.3fr_1fr] md:py-24`} data-anchor="dalsi">
         <div className="beat">
           <h2 className={H2}>K paletám dodáme i ohrádky</h2>
-          <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-grey">Skládací dřevěné ohrádky 1200 × 800 na europaletu a víka. Použité světlé i tmavé máme skladem, nové dovezeme na objednávku. Přijedou jedním kamionem s paletami.</p>
+          <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-grey">Skládací dřevěné ohrádky 1200 × 800 na europaletu a víka. Použité světlé i tmavé máme skladem, nové dovezeme na objednávku. Přivezeme je samostatně, nebo jedním kamionem s paletami.</p>
           <Link href="/paletove-ohradky/" className="mt-6 inline-flex items-center gap-1.5 text-[16px] font-medium underline underline-offset-4">Paletové ohrádky <ArrowRight size={16} strokeWidth={1.5} /></Link>
         </div>
         <div className="flex flex-col justify-between rounded-[8px] bg-ink p-8 text-white">

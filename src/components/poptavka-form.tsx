@@ -13,7 +13,10 @@ import { B } from "@/lib/base";
    Klik na odkaz s data-paleta="…" (varianta na stránce produktu) nastaví konkrétní produkt.
    Odeslání řeší OdeslaniFormulare. */
 
-export type Co = "palety" | "ohradky" | "atypy" | "opravy" | "vykup";
+/* zakázková výroba nových palet: volba se ukáže jen na stránce výroby (doplňková služba, Company DNA) */
+const VYROBA = "Nové na míru";
+
+export type Co = "palety" | "ohradky" | "atypy" | "opravy" | "vykup" | "vyroba";
 /* Rozhodnutí Lukáše 8. 12. 2026: formulář má dva směry, koupit a prodat. Opravy jako službu aktivně nenabízíme,
    volba „Opravit palety“ se ukáže jen na stránce oprav. Co (z adresy nebo stránky) jen předvybere směr a druh. */
 type Smer = "koupit" | "prodat" | "opravit";
@@ -22,8 +25,8 @@ const SMERY: { id: Smer; label: string }[] = [
   { id: "prodat", label: "Prodat palety" },
   { id: "opravit", label: "Opravit palety" },
 ];
-const SMER_Z: Record<Co, Smer> = { palety: "koupit", ohradky: "koupit", atypy: "koupit", vykup: "prodat", opravy: "opravit" };
-const DRUH_Z: Partial<Record<Co, string>> = { ohradky: "Ohrádky", atypy: "Atypické" };
+const SMER_Z: Record<Co, Smer> = { palety: "koupit", ohradky: "koupit", atypy: "koupit", vykup: "prodat", opravy: "opravit", vyroba: "koupit" };
+const DRUH_Z: Partial<Record<Co, string>> = { ohradky: "Ohrádky", atypy: "Atypické", vyroba: VYROBA };
 
 /* druhy na výběr: t = popisek, m = náhled z /foto/3d/m/. U prodeje celé palety, stav se volí zvlášť. */
 type Druh = { t: string; m?: string };
@@ -51,7 +54,7 @@ const DRUHY: Record<Smer, { otazka: string; volby: Druh[] }> = {
   opravit: { otazka: "", volby: [] },
 };
 /* dlaždice druhů v jedné řadě, ať žádná nezůstane sama */
-const SLOUPCE: Record<number, string> = { 3: "sm:grid-cols-3", 4: "sm:grid-cols-4", 5: "sm:grid-cols-5" };
+const SLOUPCE: Record<number, string> = { 3: "sm:grid-cols-3", 4: "sm:grid-cols-4", 5: "sm:grid-cols-5", 6: "sm:grid-cols-3" };
 const POCTY = ["Do 100 ks", "100–300 ks", "300–600 ks", "Víc než 600 ks"];
 const STAVY = ["Celé", "Část poškozených", "Rozbité"];
 const KOLIK: Record<Smer, string> = {
@@ -93,7 +96,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
   const [stavPalet, setStavPalet] = useState("");
   const [casto, setCasto] = useState("Jednorázově");
   const [kontakt, setKontakt] = useState({ jmeno: "", email: "" });
-  const [vic, setVic] = useState(false);
+  const [vic, setVic] = useState(vychozi === "vyroba");
   const [soubor, setSoubor] = useState("");
 
   useEffect(() => {
@@ -119,7 +122,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
   };
   const SAMOSTATNE = ["Mix, nevím přesně"];
   const prepni = (t: string) => {
-    if (t === "Atypické") setVic(true);
+    if (t === "Atypické" || t === VYROBA) setVic(true);
     setDruhy((d) => {
       if (d.includes(t)) return d.filter((x) => x !== t);
       if (SAMOSTATNE.includes(t)) return [t];
@@ -127,7 +130,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
     });
   };
 
-  const d = DRUHY[smer];
+  const d = vychozi === "vyroba" && smer === "koupit" ? { ...DRUHY.koupit, volby: [...DRUHY.koupit.volby, { t: VYROBA }] } : DRUHY[smer];
   const nabidka = vychozi === "opravy" ? SMERY : SMERY.filter((x) => x.id !== "opravit");
   const coJe = produkt || druhy.join(" + ");
   const kolik = presne ? `${presne} ks` : pocet;
@@ -255,7 +258,7 @@ export function PoptavkaForm({ co: vychozi = "palety", paleta }: { co?: Co; pale
           </label>
           <label className="grid gap-1.5 text-[16px]">
             <span>Poznámka <span className="text-grey">(nepovinné)</span></span>
-            <textarea className={`${field} min-h-[96px]`} name="poznamka" placeholder={druhy.includes("Atypické") ? "Jaký rozměr? Např. CP3 1140 × 1140 nebo 1000 × 1000 mm." : POZNAMKA[smer]} />
+            <textarea className={`${field} min-h-[96px]`} name="poznamka" placeholder={druhy.includes(VYROBA) ? "Rozměr, nosnost a konstrukce. Např. 1100 × 900 mm, do 1 000 kg, na ližinách." : druhy.includes("Atypické") ? "Jaký rozměr? Např. CP3 1140 × 1140 nebo 1000 × 1000 mm." : POZNAMKA[smer]} />
           </label>
         </div>
       </fieldset>
