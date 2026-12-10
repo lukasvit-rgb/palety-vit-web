@@ -68,7 +68,7 @@ export const AKTUALITY: Aktualita[] = [
   },
   {
     id: "ondrej-ve-firme",
-    datum: "2023",
+    datum: "2023-06",
     nadpis: "Brácha Ondřej je ve firmě naplno",
     text: "Od začátku chodil při škole pomáhat třídit palety. Teď je ve firmě naplno jako obchodní manažer a má na starosti provoz, dopravu i vlastní zákazníky.",
     foto: "lv-58.webp",
