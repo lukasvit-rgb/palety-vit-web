@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(aktuality.length ? [s("/aktuality/", 0.4)] : []),
     ...(clanky.length ? [s("/blog/", 0.4), ...clanky.map((c) => s(`/blog/${c.slug}/`, 0.5))] : []),
     s("/prohlaseni-o-shode/", 0.3),
+    s("/obchodni-podminky/", 0.1),
     s("/ochrana-osobnich-udaju/", 0.1),
   ];
 }
