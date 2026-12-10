@@ -6,7 +6,7 @@ import { B } from "@/lib/base";
 
 /* Nábor (Lukáš 10. 12. 2026): opraváře palet hledáme pořád, další lidi do party průběžně.
    Podle inzerátu na Facebooku z 3. 4. 2025, přepsáno do tónu webu (vykání, bez emoji).
-   Mzdu a výhody před změnou ověřit u Lukáše. */
+   Mzda 25 000 Kč a výhody potvrdil Lukáš 10. 12. 2026. */
 export const metadata: Metadata = stranka("kdo-jsme", "/prace/", {
   title: "Práce: hledáme opraváře palet | Lomnička u Tišnova",
   description: "Hledáme opraváře palet do party v Lomničce u Tišnova. Jedna směna, 25 000 Kč nástupní hrubá mzda, příspěvek na obědy, HPP nebo DPP. Všechno vás naučíme.",
