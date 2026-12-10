@@ -80,7 +80,8 @@ export async function odeslatData(data: FormData) {
         jmeno, email, telefon: String(data.get("telefon") ?? ""), souhlas: true, web: "",
         // cesta poptávky do AI CRM: odkud přišel a co na webu dělal (poznámka a štítek u kontaktu)
         typ, stranka, firma: String(data.get("firma") ?? "").slice(0, 120),
-        poptavka: String(data.get("palety") ?? data.get("co") ?? "").slice(0, 400),
+        poptavka: [data.get("co"), data.get("palety"), data.get("poznamka")]
+          .map((v) => String(v ?? "").trim()).filter(Boolean).join(" · ").slice(0, 400),
         cesta,
       }),
       signal: AbortSignal.timeout(12000),
