@@ -25,7 +25,7 @@ export default function KdoJsme() {
 
       <section className={`${WRAP} grid items-center gap-10 py-20 md:grid-cols-[1fr_1.2fr] md:py-28`} data-anchor="slovo">
         <div className="aspect-[4/3] overflow-hidden rounded-[8px]">
-          <img {...velka(B + "/foto/dji-0002.webp", "(min-width: 768px) 50vw, 100vw")} alt="Areál Palety Vít v Lomničce z dronu" className="h-full w-full object-cover" loading="lazy" />
+          <img {...velka(B + "/foto/lv-01.webp", "(min-width: 768px) 50vw, 100vw")} alt="Vysokozdvižný vozík nakládá palety do kamionu" className="h-full w-full object-cover" loading="lazy" />
         </div>
         <div className="beat">
         <h2 className={H2}>Co řekneme, to platí</h2>
