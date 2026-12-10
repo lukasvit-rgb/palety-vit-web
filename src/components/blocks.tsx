@@ -32,7 +32,6 @@ export function PageHero({
   alt,
   variant = "split",
   sketch,
-  imgPos = "",
 }: {
   eyebrow: string;
   title: string;
@@ -42,8 +41,6 @@ export function PageHero({
   img: string;
   alt: string;
   variant?: "split" | "photo" | "drawing";
-  /* Výřez fotky v úvodu (Tailwind object-*), když hlavní motiv nemá být uprostřed. */
-  imgPos?: string;
   /* Vlastní kresba místo výkresu EUR palety (ohrádky, atypy). */
   sketch?: { rozmer: [number, number]; kind: Kind; popisek: string; model?: Model; predmet?: Predmet };
 }) {
@@ -54,7 +51,7 @@ export function PageHero({
       <section className="relative overflow-hidden bg-ink text-white" data-anchor="uvod-fotka">
         <div className="absolute inset-x-0 top-0 h-[360px] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[62%]">
           {/* asset: brand-assets — profi focení 2024 */}
-          <img {...velka(img, "(min-width: 768px) 62vw, 100vw")} alt={alt} fetchPriority="high" decoding="async" className={`h-full w-full object-cover ${imgPos}`} />
+          <img {...velka(img, "(min-width: 768px) 62vw, 100vw")} alt={alt} fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#161314_0%,rgba(22,19,20,.55)_45%,rgba(22,19,20,.1)_100%)] md:bg-[linear-gradient(90deg,#161314_0%,rgba(22,19,20,.78)_28%,rgba(22,19,20,.2)_62%,rgba(22,19,20,0)_100%)]" />
         </div>
         <div className="beat relative mx-auto max-w-[1280px] px-6 pb-16 pt-[230px] md:px-12 md:pb-28 md:pt-28">

@@ -11,21 +11,20 @@ export const metadata: Metadata = stranka("kdo-jsme", "/kdo-jsme/", {
 export default function KdoJsme() {
   return (
     <>
-      {/* nahoře bráchové, areál z dronu níž (Lukáš 10. 12. 2026: „bráchové od palet je v pohodě“) */}
+      {/* areál z dronu; bratři až níž (prodáváme palety, ne bratry) */}
       <PageHero
         eyebrow="Kdo stojí za Palety Vít"
         title="Jsme Lukáš a Ondřej, bráchové"
         mark="od palet"
         text="Palety Vít založil Lukáš na konci roku 2019 v Lomničce u Tišnova. Brácha Ondřej mu od začátku chodil při škole pomáhat třídit palety, od roku 2023 je ve firmě naplno. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme."
-        img={B + "/foto/lv-58.webp"}
-        alt="Lukáš a Ondřej Vítovi mezi paletami v hale"
+        img={B + "/foto/dji-0002.webp"}
+        alt="Areál Palety Vít v Lomničce z dronu"
         variant="photo"
-        imgPos="object-[50%_25%] md:object-[0%_30%]"
       />
 
       <section className={`${WRAP} grid items-center gap-10 py-20 md:grid-cols-[1fr_1.2fr] md:py-28`} data-anchor="slovo">
         <div className="aspect-[4/3] overflow-hidden rounded-[8px]">
-          <img {...velka(B + "/foto/lv-01.webp", "(min-width: 768px) 50vw, 100vw")} alt="Vysokozdvižný vozík nakládá palety do kamionu" className="h-full w-full object-cover" loading="lazy" />
+          <img {...velka(B + "/foto/lv-58.webp", "(min-width: 768px) 50vw, 100vw")} alt="Lukáš a Ondřej Vítovi mezi paletami v hale" className="h-full w-full object-cover object-[50%_30%]" loading="lazy" />
         </div>
         <div className="beat">
         <h2 className={H2}>Co řekneme, to platí</h2>
