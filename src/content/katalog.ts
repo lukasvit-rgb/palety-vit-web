@@ -116,6 +116,12 @@ export const PRODUKTY: Produkt[] = [
     vyska: 144,
     kind: "paleta",
     foto: { src: B + "/foto/produkty/eur-nova.webp", alt: "Nová EUR paleta" },
+    galerie: [
+      { src: B + "/foto/galerie/eur-paleta-nova-1.webp", alt: "Detail rohových špalků nových EUR palet se značkou EPAL" },
+      { src: B + "/foto/galerie/eur-paleta-nova-2.webp", alt: "Stohy nových EUR palet s ražbou EPAL" },
+      { src: B + "/foto/galerie/eur-paleta-nova-3.webp", alt: "Stohy nových světlých EUR palet ve skladu" },
+      { src: B + "/foto/galerie/eur-paleta-nova-4.webp", alt: "Stoh nových EUR palet s ražbou EUR a UIC" },
+    ],
     parametry: [["Stav", "nová, nepoužitá"], ...PAR_EUR, KAMION_EUR],
     popis: [
       "Nová EUR paleta ještě nevezla žádné zboží. Je z čistého světlého dřeva a na špalících má značku EPAL nebo EUR/UIC.",
@@ -144,8 +150,11 @@ export const PRODUKTY: Produkt[] = [
     kind: "paleta",
     foto: { src: B + "/foto/produkty/eur-a-1.webp", alt: "Použitá EUR paleta třídy A, světlá" },
     galerie: [
-      { src: B + "/foto/produkty/eur-a-1.webp", alt: "Použitá EUR paleta třídy A, světlá" },
-      { src: B + "/foto/produkty/eur-a-2.webp", alt: "Světlá EUR paleta třídy A, pohled na horní plochu" },
+      { src: B + "/foto/produkty/g/eur-paleta-trida-a-1.webp", alt: "Použitá světlá EUR paleta třídy A" },
+      { src: B + "/foto/galerie/eur-paleta-trida-a-2.webp", alt: "Sklad světlých EUR palet třídy A" },
+      { src: B + "/foto/galerie/eur-paleta-trida-a-3.webp", alt: "Stěna ze světlých EUR palet třídy A" },
+      { src: B + "/foto/galerie/eur-paleta-trida-a-4.webp", alt: "Řada světlých EUR palet třídy A" },
+      { src: B + "/foto/galerie/eur-paleta-trida-a-5.webp", alt: "Stoh světlých EUR palet se značkami EUR a EPAL" },
     ],
     parametry: [["Stav", "použitá, menší opotřebení"], ...PAR_EUR, KAMION_EUR],
     popis: [
@@ -172,9 +181,12 @@ export const PRODUKTY: Produkt[] = [
     kind: "paleta",
     foto: { src: B + "/foto/produkty/eur-b-1.webp", alt: "Použitá EUR paleta třídy B, tmavá" },
     galerie: [
-      { src: B + "/foto/produkty/eur-b-1.webp", alt: "Použitá EUR paleta třídy B, tmavá" },
-      { src: B + "/foto/produkty/eur-b-2.webp", alt: "Tmavá EUR paleta třídy B s vyměněným prknem" },
-      { src: B + "/foto/produkty/eur-b-3.webp", alt: "Tmavá EUR paleta třídy B, pohled na horní plochu" },
+      { src: B + "/foto/produkty/g/eur-paleta-trida-b-1.webp", alt: "Použitá tmavá EUR paleta třídy B" },
+      { src: B + "/foto/produkty/g/eur-paleta-trida-b-2.webp", alt: "Tmavá EUR paleta třídy B" },
+      { src: B + "/foto/galerie/eur-paleta-trida-b-3.webp", alt: "Stěna z tmavých EUR palet třídy B" },
+      { src: B + "/foto/galerie/eur-paleta-trida-b-4.webp", alt: "Stohy tmavých EUR palet třídy B na dvoře" },
+      { src: B + "/foto/galerie/eur-paleta-trida-b-5.webp", alt: "Sklad tmavých EUR palet třídy B" },
+      { src: B + "/foto/galerie/eur-paleta-trida-b-6.webp", alt: "Vysoké stohy tmavých EUR palet třídy B" },
     ],
     parametry: [["Stav", "použitá, víc cyklů, plně funkční"], ...PAR_EUR, KAMION_EUR],
     popis: [
@@ -226,8 +238,10 @@ export const PRODUKTY: Produkt[] = [
     kind: "paleta",
     foto: { src: B + "/foto/produkty/1200x800-latova.webp", alt: "Laťová jednorázová paleta 1200 × 800" },
     galerie: [
-      { src: B + "/foto/produkty/1200x800-latova.webp", alt: "Laťová jednorázová paleta 1200 × 800" },
-      { src: B + "/foto/produkty/1200x800-slaba.webp", alt: "Lehká jednorázová paleta 1200 × 800 se sedmi prkny" },
+      { src: B + "/foto/produkty/g/paleta-1200x800-latova-1.webp", alt: "Laťová paleta 1200×800 z tenkých latí" },
+      { src: B + "/foto/produkty/g/paleta-1200x800-latova-2.webp", alt: "Jednorázová laťová paleta 1200×800" },
+      { src: B + "/foto/galerie/paleta-1200x800-latova-3.webp", alt: "Stohy laťových palet 1200×800" },
+      { src: B + "/foto/galerie/paleta-1200x800-latova-4.webp", alt: "Stoh světlých laťových palet 1200×800" },
     ],
     parametry: [["Rozměr", "1200 × 800 mm"], ["Nosnost", "do 500 kg"], ["Prkna", "silná do 15 mm"], ...PAR_JEDNORAZOVA, ["Na kamion", "812 ks v zámku"]],
     popis: [
@@ -251,6 +265,11 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1200, 800],
     kind: "paleta",
     foto: { src: B + "/foto/produkty/1200x800.webp", alt: "Jednorázová paleta 1200 × 800 bez značky" },
+    galerie: [
+      { src: B + "/foto/galerie/paleta-1200x800-tunovka-1.webp", alt: "Stohy tunových palet 1200×800 na dvoře" },
+      { src: B + "/foto/galerie/paleta-1200x800-tunovka-2.webp", alt: "Stohy tunových palet 1200×800" },
+      { src: B + "/foto/galerie/paleta-1200x800-tunovka-3.webp", alt: "Stohy tunových palet 1200×800 v hale" },
+    ],
     parametry: [["Rozměr", "1200 × 800 mm"], ["Nosnost", "do 1 000 kg"], ["Prkna", "silná 17 až 20 mm"], ...PAR_JEDNORAZOVA, ["Na kamion", "756 ks v zámku"]],
     popis: [
       "Jednorázová paleta pro středně těžké zboží. Prkna má silná 17 až 20 mm a unese do 1 000 kg.",
@@ -274,6 +293,12 @@ export const PRODUKTY: Produkt[] = [
     kratce: "Jednorázová paleta pro těžké zboží do 1 300 kg",
     rozmer: [1200, 800],
     kind: "paleta",
+    galerie: [
+      { src: B + "/foto/galerie/paleta-1200x800-silna-1.webp", alt: "Stoh světlých silných palet 1200×800" },
+      { src: B + "/foto/galerie/paleta-1200x800-silna-2.webp", alt: "Stoh silných palet 1200×800 se značkou" },
+      { src: B + "/foto/galerie/paleta-1200x800-silna-3.webp", alt: "Stohy tmavších silných palet 1200×800" },
+      { src: B + "/foto/galerie/paleta-1200x800-silna-4.webp", alt: "Stohy použitých silných palet 1200×800" },
+    ],
     parametry: [["Rozměr", "1200 × 800 mm"], ["Nosnost", "do 1 300 kg"], ["Prkna", "silná 20 až 23 mm"], ...PAR_JEDNORAZOVA, ["Na kamion", "756 ks v zámku"]],
     popis: [
       "Nejsilnější z našich jednorázových palet. Prkna má silná 20 až 23 mm a unese do 1 300 kg.",
@@ -282,7 +307,7 @@ export const PRODUKTY: Produkt[] = [
       "Rozměrem sedí na EUR paletu, takže projde stejnými regály i vozíky.",
     ],
     faq: [FAQ_JEDNORAZOVA, FAQ_ISPM_POUZITE, FAQ_CENA, FAQ_DOPRAVA],
-    overit: "Silná paleta: chybí skutečná fotka, 3D model je bez předlohy.",
+    overit: "Silná paleta: 3D model je bez předlohy (skutečné fotky v galerii doplněny 10. 12. 2026).",
   },
 
   /* ---------- Palety 1200 × 1000: typ a tři karty podle provedení ---------- */
@@ -321,6 +346,11 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1200, 1000],
     vyska: 138,
     kind: "paleta",
+    galerie: [
+      { src: B + "/foto/galerie/paleta-1200x1000-cp1-1.webp", alt: "Stohy světlých palet CP1 1200×1000" },
+      { src: B + "/foto/produkty/g/paleta-1200x1000-cp1-2.webp", alt: "Nová paleta CP1 1200×1000" },
+      { src: B + "/foto/galerie/paleta-1200x1000-cp1-3.webp", alt: "Řada stohů palet CP1" },
+    ],
     parametry: [["Rozměr", "1200 × 1000 × 138 mm"], ["Typ", "CP1"], ["Horní plocha", "9 prken"], ["Spodek", "3 ližiny po délce, 9 špalíků"], ...PAR_1200X1000],
     popis: [
       "Paleta CP1 je chemická paleta s pevně danou skladbou, podobně jako EUR paleta. Na horní ploše má devět prken, pod nimi devět špalíků a tři ližiny po délce.",
@@ -329,7 +359,7 @@ export const PRODUKTY: Produkt[] = [
       "Palety CP1 třídíme zvlášť od ostatních provedení, takže nedostanete směs.",
     ],
     faq: [FAQ_PROVEDENI, FAQ_ISPM_POUZITE, FAQ_CENA, FAQ_DOPRAVA],
-    overit: "CP1: chybí skutečná fotka, 3D model je podle listu EPAL.",
+    overit: "CP1: 3D model je podle listu EPAL (skutečné fotky v galerii doplněny 10. 12. 2026).",
   },
   {
     slug: "paleta-1200x1000-ramova",
@@ -367,6 +397,12 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1200, 1000],
     kind: "paleta",
     foto: { src: B + "/foto/produkty/1200x1000.webp", alt: "Použitá klasická paleta 1200 × 1000" },
+    galerie: [
+      { src: B + "/foto/galerie/paleta-1200x1000-klasicka-1.webp", alt: "Stohy palet 1200×1000 EPAL 3" },
+      { src: B + "/foto/galerie/paleta-1200x1000-klasicka-2.webp", alt: "Řada stohů světlých palet 1200×1000" },
+      { src: B + "/foto/galerie/paleta-1200x1000-klasicka-3.webp", alt: "Stohy palet 1200×1000" },
+      { src: B + "/foto/galerie/paleta-1200x1000-klasicka-4.webp", alt: "Stohy palet 1200×1000 EPAL 3" },
+    ],
     parametry: [["Rozměr", "1200 × 1000 mm"], ["Provedení", "klasická"], ["Spodek", "3 ližiny po délce"], ...PAR_1200X1000],
     popis: [
       "Klasická paleta 1200 × 1000 stojí na třech ližinách po délce, stejně jako EUR paleta. Je o 200 mm širší.",
@@ -390,6 +426,12 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1140, 1140],
     kind: "paleta",
     foto: { src: B + "/foto/produkty/cp3-1140x1140.webp", alt: "Chemická paleta CP3 1140 × 1140" },
+    galerie: [
+      { src: B + "/foto/produkty/g/paleta-cp3-1140x1140-1.webp", alt: "Chemická paleta CP3 1140×1140 s ražbou CP3" },
+      { src: B + "/foto/galerie/paleta-cp3-1140x1140-2.webp", alt: "Paleta 1140×1140 shora" },
+      { src: B + "/foto/galerie/paleta-cp3-1140x1140-3.webp", alt: "Vysoké stohy palet CP3" },
+      { src: B + "/foto/galerie/paleta-cp3-1140x1140-4.webp", alt: "Stohy palet CP3 na dvoře" },
+    ],
     parametry: [["Rozměr", "1140 × 1140 mm"], ["Typ", "CP3"], ["Stav", "použitá"]],
     popis: ["Čtvercová paleta podle norem chemického průmyslu. Nejčastěji pod sudy a IBC kontejnery."],
     faq: [FAQ_CENA, FAQ_DOPRAVA],
@@ -406,6 +448,12 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1000, 1000],
     kind: "paleta",
     foto: { src: B + "/foto/produkty/1000x1000.webp", alt: "Čtvercová paleta 1000 × 1000" },
+    galerie: [
+      { src: B + "/foto/produkty/g/paleta-1000x1000-1.webp", alt: "Paleta 1000×1000" },
+      { src: B + "/foto/galerie/paleta-1000x1000-2.webp", alt: "Stoh palet 1000×1000" },
+      { src: B + "/foto/galerie/paleta-1000x1000-3.webp", alt: "Vysoký stoh palet 1000×1000" },
+      { src: B + "/foto/galerie/paleta-1000x1000-4.webp", alt: "Stoh palet 1000×1000 zepředu" },
+    ],
     parametry: [["Rozměr", "1000 × 1000 mm"], ["Stav", "použitá"]],
     popis: ["Čtvercová paleta pro zboží, které se na EUR paletu nevejde nebo z ní přesahuje."],
     faq: [FAQ_CENA, FAQ_DOPRAVA],
@@ -422,6 +470,12 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1100, 1100],
     kind: "paleta",
     foto: { src: B + "/foto/produkty/1100x1100.webp", alt: "Čtvercová paleta 1100 × 1100" },
+    galerie: [
+      { src: B + "/foto/produkty/g/paleta-1100x1100-1.webp", alt: "Paleta 1100×1100" },
+      { src: B + "/foto/galerie/paleta-1100x1100-2.webp", alt: "Paleta 1100×1100 z boku" },
+      { src: B + "/foto/galerie/paleta-1100x1100-3.webp", alt: "Stohy palet 1100×1100 v hale" },
+      { src: B + "/foto/galerie/paleta-1100x1100-4.webp", alt: "Vysoký stoh palet 1100×1100" },
+    ],
     parametry: [["Rozměr", "1100 × 1100 mm"], ["Stav", "použitá"]],
     popis: ["Čtvercová paleta pro zboží, které potřebuje víc místa než EUR paleta."],
     faq: [FAQ_CENA, FAQ_DOPRAVA],
@@ -438,6 +492,11 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [800, 600],
     kind: "paleta",
     foto: { src: B + "/foto/produkty/pulpaleta-800x600.webp", alt: "Půlpaleta 800 × 600" },
+    galerie: [
+      { src: B + "/foto/produkty/g/pulpaleta-800x600-1.webp", alt: "Půlpaleta 800×600" },
+      { src: B + "/foto/galerie/pulpaleta-800x600-2.webp", alt: "Stohy půlpalet 800×600" },
+      { src: B + "/foto/galerie/pulpaleta-800x600-3.webp", alt: "Stoh půlpalet 800×600" },
+    ],
     parametry: [["Rozměr", "800 × 600 mm"], ["Značení", "bez značky EPAL"], ["Stav", "použitá"]],
     popis: ["Poloviční paleta pro menší zásilky a prodejní plochy. Je bez značky EPAL, takže se nehodí do výměny kus za kus."],
     faq: [FAQ_CENA, FAQ_DOPRAVA],
@@ -454,6 +513,15 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1200, 800],
     kind: "nastavec",
     foto: { src: B + "/foto/produkty/ohradka-svetla.webp", alt: "Použitá světlá paletová ohrádka 1200 × 800 na europaletě" },
+    galerie: [
+      { src: B + "/foto/produkty/g/paletovy-nastavec-1200x800-1.webp", alt: "Světlá paletová ohrádka 1200×800" },
+      { src: B + "/foto/produkty/g/paletovy-nastavec-1200x800-2.webp", alt: "Použitá světlá paletová ohrádka 1200×800" },
+      { src: B + "/foto/produkty/g/paletovy-nastavec-1200x800-3.webp", alt: "Použitá tmavá paletová ohrádka 1200×800" },
+      { src: B + "/foto/produkty/g/paletovy-nastavec-1200x800-4.webp", alt: "Tmavá paletová ohrádka 1200×800 zepředu" },
+      { src: B + "/foto/produkty/g/paletovy-nastavec-1200x800-5.webp", alt: "Paletová ohrádka 1200×800 se složenými díly" },
+      { src: B + "/foto/galerie/paletovy-nastavec-1200x800-6.webp", alt: "Stoh složených paletových ohrádek" },
+      { src: B + "/foto/galerie/paletovy-nastavec-1200x800-7.webp", alt: "Složené nové paletové ohrádky na paletě" },
+    ],
     parametry: [
       ["Rozměr", "1200 × 800 mm"],
       ["Rohy", "kovové panty, skládací"],
@@ -482,6 +550,9 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [800, 600],
     kind: "nastavec",
     foto: { src: B + "/foto/produkty/nastavec-800x600.webp", alt: "Paletová ohrádka 800 × 600 na půlpaletě" },
+    galerie: [
+      { src: B + "/foto/produkty/g/paletovy-nastavec-800x600-1.webp", alt: "Paletová ohrádka 800×600 na paletě" },
+    ],
     parametry: [["Rozměr", "800 × 600 × 200 mm"], ["Rohy", "kovové panty, skládací"], ["Stav", "použitá"]],
     popis: ["Menší ohrádka na půlpaletu 800 × 600."],
     faq: [FAQ_CENA, FAQ_DOPRAVA],
@@ -498,6 +569,12 @@ export const PRODUKTY: Produkt[] = [
     rozmer: [1200, 800],
     kind: "viko",
     foto: { src: B + "/foto/produkty/viko-1200x800.webp", alt: "Stoh paletových vík 1200 × 800" },
+    galerie: [
+      { src: B + "/foto/produkty/g/paletove-viko-1.webp", alt: "Stoh dřevěných paletových vík 1200×800" },
+      { src: B + "/foto/galerie/paletove-viko-2.webp", alt: "Stohy nových paletových vík 1200×800" },
+      { src: B + "/foto/galerie/paletove-viko-3.webp", alt: "Zabalené stohy paletových vík" },
+      { src: B + "/foto/galerie/paletove-viko-4.webp", alt: "Stohy použitých paletových vík" },
+    ],
     parametry: [["Rozměr", "1200 × 800 mm"], ["Stav", "nové i použité"]],
     popis: ["Dřevěné víko, které uzavře paletu s ohrádkami shora."],
     faq: [FAQ_CENA, FAQ_DOPRAVA],
