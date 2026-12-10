@@ -4,7 +4,7 @@
    Text každé aktuality schvaluje Lukáš. */
 export type Aktualita = {
   id: string;
-  datum: string; // RRRR-MM-DD
+  datum: string; // RRRR-MM-DD, nebo RRRR-MM, když známe jen měsíc
   nadpis: string;
   text: string;
   foto?: string; // cesta od /foto/
@@ -59,6 +59,40 @@ export const AKTUALITY: Aktualita[] = [
     text: "Z živnosti, se kterou jsme na konci roku 2019 začínali, je společnost s ručením omezeným. Ročně už u nás projde přes 300 000 palet.",
     foto: "lv-55.webp",
     alt: "Lukáš a Ondřej Vítovi v hale mezi paletami",
+  },
+  {
+    id: "pasova-pila",
+    datum: "2024-11",
+    nadpis: "Máme novou pásovou pilu",
+    text: "Koupili jsme pásovou pilu. Prkna pro opravy palet a zakázkovou výrobu si řežeme sami.",
+  },
+  {
+    id: "podlaha-v-hale",
+    datum: "2022-09",
+    nadpis: "Nová podlaha v hale",
+    text: "V hale jsme udělali novou podlahu. Vozíky s paletami po ní jezdí bez nerovností.",
+    foto: "lv-56.webp",
+    alt: "Vysokozdvižný vozík v kryté hale mezi stohy palet",
+  },
+  {
+    id: "oprava-strechy",
+    datum: "2022-04",
+    nadpis: "Opravili jsme střechu haly",
+    text: "Hala má opravenou střechu. Palety uložené uvnitř zůstávají v suchu.",
+    foto: "dji-0004.webp",
+    alt: "Areál Palety Vít v Lomničce z dronu, uprostřed hala",
+  },
+  {
+    id: "prvni-zamestnanec",
+    datum: "2021-03",
+    nadpis: "Nastoupil první zaměstnanec",
+    text: "Přestali jsme být jen rodinná dvojka. Dnes je nás deset.",
+  },
+  {
+    id: "prvni-palety",
+    datum: "2019-11",
+    nadpis: "Kupujeme první palety",
+    text: "V Lomničce u Tišnova jsme nakoupili první palety. Tím to celé začalo.",
   },
   {
     id: "videa-z-provozu",
