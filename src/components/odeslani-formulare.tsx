@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { B } from "@/lib/base";
+import { udalost } from "@/components/mereni";
 
 /* Odeslání všech formulářů na webu (poptávka i výkup, i ve výkupních stránkách z HTML).
    1) Netlify Forms: celá poptávka včetně fotky, upozornění e-mailem na info@paletyvit.cz.
@@ -36,6 +37,18 @@ async function odeslat(form: HTMLFormElement) {
   return true;
 }
 
+/* typ poptávky pro měření: prodej / vykup / ohradky / vykres / navrhar */
+function typFormulare(data: FormData) {
+  const co = String(data.get("co") ?? "").toLowerCase();
+  const cesta = String(data.get("stranka") ?? location.pathname);
+  if (co.includes("výkres")) return "vykres";
+  // poptávka po práci v návrháři palet (zakázková výroba); příznak nastaví návrhář při první změně
+  try { if (sessionStorage.getItem("pv-navrhar") === "ano" && cesta.includes("zakazkova-vyroba")) return "navrhar"; } catch { /* soukromé okno */ }
+  if (cesta.includes("vykup")) return "vykup";
+  if (cesta.includes("ohradk") || cesta.includes("viko")) return "ohradky";
+  return "prodej";
+}
+
 /* uloží data do poptávek (Netlify Forms „poptavka“) a kontakt do CRM; používá i výkres z návrháře palet */
 export async function odeslatData(data: FormData) {
   if (!data.get("form-name")) data.set("form-name", "poptavka");
@@ -49,6 +62,9 @@ export async function odeslatData(data: FormData) {
     ...(maSoubor ? {} : { headers: { "Content-Type": "application/x-www-form-urlencoded" } }),
   });
   if (!r.ok) throw new Error("netlify-forms " + r.status);
+  const typ = typFormulare(data), stranka = String(data.get("stranka") ?? location.pathname);
+  await udalost("generate_lead", { typ_formulare: typ, stranka });
+  if (typ === "navrhar") await udalost("navrhar_poptavka", { stranka });
 
   // Kontakt do CRM: šablona chce e-mail a souhlas; bez e-mailu poptávka zůstane jen v e-mailu.
   const email = String(data.get("email") ?? "").trim();

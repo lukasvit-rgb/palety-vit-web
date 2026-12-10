@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, CircleAlert, FileDown } from "lucide-react";
 import { odeslatData } from "@/components/odeslani-formulare";
+import { udalost } from "@/components/mereni";
 import { icoPlatne, najdiFirmu } from "@/lib/ares";
 import { Predmet3D } from "@/components/predmet-3d";
 import { navrhni, popis, vRozsahu, zVlastniho, vlastniZ, LIMITY, MEZE, type Nosnost, type Vlastni } from "@/lib/navrhar";
@@ -100,6 +101,7 @@ function VykresZaKontakt({ zadani, n, text }: { zadani: Parameters<typeof navrhn
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       setStav("hotovo");
+      void udalost("navrhar_vykres_stazen", { delka: zadani.delka, sirka: zadani.sirka, nosnost: zadani.nosnost, vlastni: !!n.vlastni });
     } catch {
       setStav(""); setChyba("Výkresovou dokumentaci se nepodařilo připravit. Zkuste to prosím znovu, nebo zavolejte +420 730 154 501.");
     }
@@ -213,6 +215,24 @@ export function NavrharPalety() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [klic]);
   const { m } = vykres;
+
+  /* Měření návrháře (GA4, jen po souhlasu s cookies): první změna = navrhar_otevren,
+     další změny navrhar_zmena nejvýš 1× za 10 s. Výchozí stav po načtení se nepočítá. */
+  const mereni = useRef({ prvni: vykres.klic, otevren: false, posledni: 0 });
+  useEffect(() => {
+    const r = mereni.current;
+    if (vykres.klic === r.prvni && !r.otevren) return;
+    const par = { delka: m.L, sirka: m.W, nosnost, vlastni: !!m.vlastni };
+    if (!r.otevren) {
+      r.otevren = true; r.posledni = Date.now();
+      try { sessionStorage.setItem("pv-navrhar", "ano"); } catch { /* soukromé okno */ }
+      void udalost("navrhar_otevren", par);
+    } else if (Date.now() - r.posledni >= 10000) {
+      r.posledni = Date.now();
+      void udalost("navrhar_zmena", par);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vykres.klic]);
 
   const vyplneno = delka !== "" && sirka !== "";
   const ok = vyplneno && vRozsahu(zadani);
