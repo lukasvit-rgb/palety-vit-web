@@ -23,6 +23,7 @@ const ODDILY: [string, string[]][] = [
   ["Komu je předáváme", [
     "Formuláře běží na hostingu Netlify, poptávka nám přijde e-mailem.",
     "Kontakt si ukládáme do našeho systému pro správu zákazníků (CRM CliqSales).",
+    "Když odešlete poptávku, uložíme k ní i to, odkud jste na web přišli (například z vyhledávání nebo z reklamy) a které stránky jste prošli. Pomáhá nám to poptávku vyřídit. Dokud poptávku neodešlete, zůstávají tyto údaje jen ve vašem prohlížeči.",
     "Dopravcům předáme jen to, co potřebují k doručení (místo a kontakt na místě). Nikomu údaje neprodáváme.",
   ]],
   ["Jak dlouho", [
@@ -30,7 +31,7 @@ const ODDILY: [string, string[]][] = [
   ]],
   ["Cookies a měření návštěvnosti", [
     "Web sám ukládá jen to, co potřebuje k fungování, a vaši volbu v liště cookies (v prohlížeči, ne v cookies).",
-    "Jen když kliknete na „Souhlasím“, spustíme Google Analytics od Google Ireland Ltd. Ukládá cookies _ga (až 2 roky) a z nich vidíme, které stránky lidé čtou a odkud přišli. Do Google Analytics nepředáváme jméno, e-mail ani telefon.",
+    "Jen když kliknete na „Souhlasím“, spustíme Google Analytics a Google Ads od Google Ireland Ltd. Ukládají cookies _ga a _gcl (až 2 roky). Z nich vidíme, které stránky lidé čtou, odkud přišli a které reklamy přivádějí poptávky. Do Googlu nepředáváme jméno, e-mail ani telefon.",
     "Mapu Google v kontaktu načteme až po kliknutí na „Zobrazit mapu Google“. Google při tom může ukládat vlastní cookies.",
     "Souhlas můžete kdykoli změnit nebo odvolat odkazem „Nastavení cookies“ v patičce webu.",
   ]],
