@@ -16,7 +16,7 @@ export default function KdoJsme() {
         eyebrow="Kdo stojí za Palety Vít"
         title="Jsme Lukáš a Ondřej, bráchové"
         mark="od palet"
-        text="Palety Vít jsme založili na konci roku 2019 v Lomničce u Tišnova. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme."
+        text="Palety Vít založil Lukáš na konci roku 2019 v Lomničce u Tišnova. Brácha Ondřej mu od začátku chodil při škole pomáhat třídit palety, od roku 2023 je ve firmě naplno. Dnes je nás deset. Pořád ale jednáme napřímo: zvedneme telefon, řekneme cenu a termín na rovinu a pak to dodržíme."
         img={B + "/foto/dji-0002.webp"}
         alt="Areál Palety Vít v Lomničce z dronu"
         variant="photo"

@@ -4,7 +4,7 @@
    Text každé aktuality schvaluje Lukáš. */
 export type Aktualita = {
   id: string;
-  datum: string; // RRRR-MM-DD, nebo RRRR-MM, když známe jen měsíc
+  datum: string; // RRRR-MM-DD, nebo RRRR-MM / RRRR, když známe jen měsíc nebo rok
   nadpis: string;
   text: string;
   foto?: string; // cesta od /foto/
@@ -57,14 +57,22 @@ export const AKTUALITY: Aktualita[] = [
     datum: "2022-12-07",
     nadpis: "Vzniká Palety Vít s.r.o.",
     text: "Z živnosti, se kterou jsme na konci roku 2019 začínali, je společnost s ručením omezeným. Ročně už u nás projde přes 300 000 palet.",
-    foto: "lv-55.webp",
-    alt: "Lukáš a Ondřej Vítovi v hale mezi paletami",
+    foto: "lv-73.webp",
+    alt: "Ulička mezi stohy palet ve skladu v Lomničce",
   },
   {
     id: "pasova-pila",
     datum: "2024-11",
     nadpis: "Máme novou pásovou pilu",
     text: "Koupili jsme pásovou pilu. Prkna pro opravy palet a zakázkovou výrobu si řežeme sami.",
+  },
+  {
+    id: "ondrej-ve-firme",
+    datum: "2023",
+    nadpis: "Brácha Ondřej je ve firmě naplno",
+    text: "Od začátku chodil při škole pomáhat třídit palety. Teď je ve firmě naplno jako obchodní manažer a má na starosti provoz, dopravu i vlastní zákazníky.",
+    foto: "lv-58.webp",
+    alt: "Lukáš a Ondřej Vítovi mezi paletami v hale",
   },
   {
     id: "podlaha-v-hale",
@@ -86,7 +94,7 @@ export const AKTUALITY: Aktualita[] = [
     id: "prvni-zamestnanec",
     datum: "2021-03",
     nadpis: "Nastoupil první zaměstnanec",
-    text: "Přestali jsme být jen rodinná dvojka. Dnes je nás deset.",
+    text: "Do firmy nastoupil první zaměstnanec. Dnes je nás deset.",
   },
   {
     id: "prvni-palety",
