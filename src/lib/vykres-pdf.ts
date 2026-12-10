@@ -2,7 +2,8 @@
    Stránka A4 na šířku se nakreslí v prohlížeči na plátno (300 dpi) a vloží do PDF jako jeden obrázek,
    takže čeština i písma webu vyjdou přesně a nepotřebujeme žádnou knihovnu.
    Údaje zákazníka (firma, IČO z ARES, sídlo, jméno, e-mail, telefon) jsou přímo v listu.
-   Ochrana: vodoznak „Palety Vít“ přes celou stránku a údaje zákazníka v listu. Vždy jen orientační návrh. */
+   Ochrana: vodoznak „Palety Vít“ jen v ukázce na webu; stažené PDF je bez vodoznaku, zákazník už nám dal kontakt
+   (Lukáš 10. 12. 2026). Údaje zákazníka jsou v listu. Vždy jen orientační návrh. */
 import type { Navrh, Zadani } from "./navrhar";
 import { B } from "./base";
 
@@ -12,7 +13,7 @@ const INK = "#161314", GREY = "#6b6560", PINK = "#ff4fa3", DREVO = "#f3e3c4", DR
 const BARVA = { horni: "#f5e8cc", slak: "#e8c27e", lizina: "#ecd9b2", spalik: "#d6a65c" };
 const cislo = (n: number) => Math.round(n).toLocaleString("cs-CZ");
 
-export type Kdo = { jmeno: string; firma: string; ico?: string; sidlo?: string; email: string; telefon: string };
+export type Kdo = { jmeno: string; firma: string; ico?: string; sidlo?: string; email: string; telefon?: string };
 
 function pisma() {
   const css = getComputedStyle(document.documentElement);
@@ -32,14 +33,15 @@ function nactiObrazek(src: string) {
 
 export async function vykresPdf(z: Zadani, n: Navrh, kdo: Kdo): Promise<Blob> {
   const c = document.createElement("canvas");
-  await kresliVykres(c, z, n, kdo);
+  await kresliVykres(c, z, n, kdo, 1, undefined, false);
   const jpeg = await new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), "image/jpeg", 0.86));
   return jpegDoPdf(new Uint8Array(await jpeg.arrayBuffer()), PX, PY, `Výkresová dokumentace palety ${z.delka} × ${z.sirka} mm`);
 }
 
 /* nakreslí list na plátno; m = měřítko (1 = 300 dpi pro PDF, menší pro náhled na webu) */
 // vzor = text podtitulu místo údajů o paletě (ukázka výkresu na webu, ne návrh zákazníka)
-export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kdo: Kdo, m = 1, vzor?: string) {
+// vodoznak = jen ukázka na webu; stažené PDF ho nemá
+export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kdo: Kdo, m = 1, vzor?: string, vodoznak = true) {
   await document.fonts?.ready;
   const F = pisma();
   c.width = Math.round(PX * m); c.height = Math.round(PY * m);
@@ -120,8 +122,8 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
   cara(2300, YH, 2300, YC);
   popisek("Kontaktní osoba", 2350, YH + 80);
   text(kdo.jmeno, 2350, YH + 140, 54, { w: 600, max: 1020 });
-  text(kdo.telefon, 2350, YH + 192, 38, { max: 1020 });
-  text(kdo.email, 2350, YH + 236, 38, { max: 1020 });
+  // telefon je nepovinný (Lukáš 10. 12.): když chybí, e-mail se posune na jeho řádek
+  [kdo.telefon, kdo.email].filter(Boolean).forEach((t, i) => text(t!, 2350, YH + 192 + i * 44, 38, { max: 1020 }));
   cara(X0, YC, X1, YC, 5);
 
   // řetězová kóta: hranice v px (vzestupně), popisky úseků; svisla = svislá kóta (hranice jsou y)
@@ -254,12 +256,14 @@ export async function kresliVykres(c: HTMLCanvasElement, z: Zadani, n: Navrh, kd
   g.fillStyle = PINK; g.fillRect(150, YF + 60, 14, 74);
   text("Orientační návrh. Konečnou konstrukci a nosnost potvrdíme v nabídce. Nejde o podklad pro výrobu.", 190, YF + 115, 42, { w: 600, max: 3100 });
 
-  // --- vodoznak přes celou stránku ---
+  // --- vodoznak přes celou stránku (jen ukázka na webu) ---
+  if (vodoznak) {
   g.save();
   g.globalAlpha = 0.06; g.fillStyle = INK; g.font = `600 120px ${F.sans}`; g.textAlign = "center";
   g.translate(PX / 2, PY / 2); g.rotate(-Math.PI / 7);
   for (let y = -2000; y <= 2000; y += 420) for (let x = -2600; x <= 2600; x += 1300) g.fillText("PALETY VÍT", x + ((y / 420) % 2 ? 650 : 0), y);
   g.restore();
+  }
 
 }
 

@@ -149,7 +149,7 @@ function VykresZaKontakt({ zadani, n, text }: { zadani: Parameters<typeof navrhn
                 </p>
                 <label className="grid gap-1.5 text-[15px] sm:col-span-2">Jméno a příjmení<input className={field} name="jmeno" required autoComplete="name" value={jmeno} onChange={(e) => setJmeno(e.target.value)} /></label>
                 <label className="grid gap-1.5 text-[15px] sm:col-span-2">E-mail<input className={field} name="email" type="email" required autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-                <label className="grid gap-1.5 text-[15px] sm:col-span-2">Telefon<input className={field} name="telefon" type="tel" required inputMode="tel" autoComplete="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} /></label>
+                <label className="grid gap-1.5 text-[15px] sm:col-span-2"><span>Telefon <span className="text-grey">(nepovinné)</span></span><input className={field} name="telefon" type="tel" inputMode="tel" autoComplete="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} /></label>
               </div>
               <label className="flex items-start gap-3 text-[15px] leading-snug text-grey">
                 <input type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-[#161314]" />
