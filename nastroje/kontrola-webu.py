@@ -147,7 +147,8 @@ for f in sorted(OUT.rglob("*.html")):
             chyby.append(f"{cesta}: {s.h1}× H1 (má být právě jeden)")
         if not s.canonical:
             varovani.append(f"{cesta}: chybí kanonická adresa")
-        if sitemap and cesta not in sitemap:
+        jinde = s.canonical and not s.canonical.rstrip("/").endswith(cesta.rstrip("/"))  # zastupuje ji jiná stránka
+        if sitemap and cesta not in sitemap and not jinde:
             varovani.append(f"{cesta}: není v mapě webu")
 
     # Obrázky

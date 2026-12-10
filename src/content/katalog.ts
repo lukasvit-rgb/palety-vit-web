@@ -509,6 +509,7 @@ export const PRODUKTY: Produkt[] = [
     kat: "prislusenstvi",
     nazev: "Paletová ohrádka 1200 × 800",
     titulek: "Paletová ohrádka (nástavec) 1200 × 800",
+    popisGoogle: "Paletová ohrádka (nástavec) 1200 × 800, nová i použitá, světlá nebo tmavá. Z palety udělá bednu na sypké zboží. Nabídka nejpozději další pracovní den.",
     kratce: "Nová, použitá světlá nebo tmavá",
     rozmer: [1200, 800],
     kind: "nastavec",

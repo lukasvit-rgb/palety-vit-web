@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { CtaBand, WRAP } from "@/components/blocks";
 import { AKTUALITY, aktualityVerejne } from "@/content/aktuality";
 import { datumCZ } from "@/content/blog";
-import { B } from "@/lib/base";
+import { B, velka } from "@/lib/base";
 import { skryt } from "@/lib/indexace";
 
 export const metadata: Metadata = stranka("uvod", "/aktuality/", {
@@ -51,7 +51,7 @@ export default function Aktuality() {
                 </div>
                 {x.foto && (
                   <div className="aspect-[4/3] overflow-hidden rounded-[8px] bg-sand">
-                    <img src={`${B}/foto/${x.foto}`} alt={x.alt ?? ""} className="h-full w-full object-cover" loading="lazy" />
+                    <img {...velka(`${B}/foto/${x.foto}`, "(min-width: 768px) 40vw, 100vw")} alt={x.alt ?? ""} className="h-full w-full object-cover" loading="lazy" decoding="async" />
                   </div>
                 )}
               </article>
