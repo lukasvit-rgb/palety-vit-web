@@ -1,5 +1,7 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { stranka as zapisStranku, cestaKOdeslani, zdrojLidsky } from "@/lib/cesta";
 import { B } from "@/lib/base";
 import { udalost } from "@/components/mereni";
 
@@ -63,7 +65,8 @@ export async function odeslatData(data: FormData) {
   });
   if (!r.ok) throw new Error("netlify-forms " + r.status);
   const typ = typFormulare(data), stranka = String(data.get("stranka") ?? location.pathname);
-  await udalost("generate_lead", { typ_formulare: typ, stranka });
+  const cesta = cestaKOdeslani();
+  await udalost("generate_lead", { typ_formulare: typ, stranka, zdroj_poptavky: zdrojLidsky(cesta) });
   if (typ === "navrhar") await udalost("navrhar_poptavka", { stranka });
 
   // Kontakt do CRM: šablona chce e-mail a souhlas; bez e-mailu poptávka zůstane jen v e-mailu.
@@ -73,13 +76,22 @@ export async function odeslatData(data: FormData) {
     await fetch(B + "/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ jmeno, email, telefon: String(data.get("telefon") ?? ""), souhlas: true, web: "" }),
+      body: JSON.stringify({
+        jmeno, email, telefon: String(data.get("telefon") ?? ""), souhlas: true, web: "",
+        // cesta poptávky do AI CRM: odkud přišel a co na webu dělal (poznámka a štítek u kontaktu)
+        typ, stranka, firma: String(data.get("firma") ?? "").slice(0, 120),
+        poptavka: String(data.get("palety") ?? data.get("co") ?? "").slice(0, 400),
+        cesta,
+      }),
       signal: AbortSignal.timeout(12000),
     }).catch(() => undefined);
   }
 }
 
 export function OdeslaniFormulare() {
+  // cesta návštěvníka: každé zobrazení stránky (i přechod uvnitř webu)
+  const cestaStranky = usePathname();
+  useEffect(() => { zapisStranku(cestaStranky); }, [cestaStranky]);
   useEffect(() => {
     const onSubmit = async (e: Event) => {
       const form = e.target as HTMLFormElement;

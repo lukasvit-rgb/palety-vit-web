@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { INDEXOVAT } from "@/lib/indexace";
+import { akce } from "@/lib/cesta";
 
 /* Měření návštěvnosti (Google Analytics, stejné ID jako na starém webu) a lišta souhlasu.
    Google se načte až po kliknutí na „Souhlasím“. Bez souhlasu web nic neměří a cookies neukládá.
@@ -42,22 +43,37 @@ function spustitGoogle(reklamy = true) {
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
   document.head.appendChild(s);
-  sledovatKontakty();
 }
 
 /* Události pro GA4 (a přes import i pro Google Ads). Bez souhlasu Google neběží a nic se neposílá.
    Názvy domluvené s vláknem Analytics (ranní přehled): generate_lead, click_tel, click_email.
    Vrátí slib, který se splní po odeslání, nejpozději za 800 ms (ať odchod na děkovačku událost neztratí). */
 export function udalost(nazev: string, parametry: Record<string, unknown> = {}): Promise<void> {
-  if (typeof window === "undefined" || !window.gtag) return Promise.resolve();
+  if (typeof window === "undefined") return Promise.resolve();
+  zapsatDoCesty(nazev, parametry);
+  if (!window.gtag) return Promise.resolve();
   return new Promise((hotovo) => {
     const t = window.setTimeout(hotovo, 800);
     window.gtag!("event", nazev, { ...parametry, transport_type: "beacon", event_callback: () => { clearTimeout(t); hotovo(); } });
   });
 }
 
+/* Totéž lidsky do cesty návštěvníka pro AI CRM (src/lib/cesta.ts): zůstává v prohlížeči, odejde jen s poptávkou. */
+function zapsatDoCesty(nazev: string, p: Record<string, unknown>) {
+  const rozmer = `${p.delka} × ${p.sirka} mm, ${p.nosnost} kg${p.vlastni ? ", vlastní konstrukce" : ""}`;
+  const text: Record<string, string> = {
+    navrhar_otevren: `Návrhář: ${rozmer}`, navrhar_zmena: `Návrhář: ${rozmer}`,
+    navrhar_vykres_stazen: `Stáhl výkres ${rozmer}`,
+    click_tel: `Klik na telefon (${p.stranka})`, click_email: `Klik na e-mail (${p.stranka})`,
+  };
+  if (text[nazev]) akce(text[nazev]);
+}
+
 /* Kliky na telefon a e-mail kdekoli na webu. */
+let sleduji = false;
 function sledovatKontakty() {
+  if (sleduji) return;
+  sleduji = true;
   document.addEventListener("click", (e) => {
     const a = (e.target as Element | null)?.closest?.("a[href^='tel:'], a[href^='mailto:']") as HTMLAnchorElement | null;
     if (!a) return;
@@ -89,6 +105,7 @@ export function Mereni() {
   const [otevrena, setOtevrena] = useState(false);
 
   useEffect(() => {
+    sledovatKontakty();
     if (!ZAPNUTO) return;
     const v = cist();
     if (v === "ano") spustitGoogle();

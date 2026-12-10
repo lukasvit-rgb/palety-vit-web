@@ -108,6 +108,76 @@ async function najdiKontakt(email) {
   return data?.contact ?? null;
 }
 
+/* ── cesta poptávky (Lukáš 10. 12. 2026): odkud člověk přišel a co na webu dělal ──
+   Posílá ji prohlížeč jen s odeslanou poptávkou (src/lib/cesta.ts). Do AI CRM jde jako
+   štítek zdroje a poznámka u kontaktu. Pravidla zdroje drží v souladu se zdrojLidsky v src/lib/cesta.ts. */
+const text = (v, max) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
+
+function cistCestu(c) {
+  if (!c || typeof c !== "object") return null;
+  const utm = {};
+  for (const k of ["source", "medium", "campaign", "term", "content"]) if (c.utm?.[k]) utm[k] = text(c.utm[k], 80);
+  const stranky = Array.isArray(c.stranky) ? c.stranky.slice(-20).map((x) => ({ p: text(x?.p, 120), s: Math.max(0, Math.min(86400, Number(x?.s) || 0)) })).filter((x) => x.p.startsWith("/")) : [];
+  const akce = Array.isArray(c.akce) ? c.akce.slice(-12).map((a) => text(a, 120)).filter(Boolean) : [];
+  const t0 = Number(c.t0);
+  return {
+    t0: Number.isFinite(t0) && Math.abs(Date.now() - t0) < 7 * 86400e3 ? t0 : null,
+    vstup: text(c.vstup, 120), ref: text(c.ref, 80).toLowerCase(), utm,
+    gclid: c.gclid === true, fbclid: c.fbclid === true,
+    navstev: Number.isInteger(c.navstev) && c.navstev > 0 && c.navstev < 10000 ? c.navstev : null,
+    stranky, akce,
+  };
+}
+
+function zdrojLidsky(c) {
+  if (!c) return "Neznámý";
+  const s = (c.utm.source ?? "").toLowerCase(), m = (c.utm.medium ?? "").toLowerCase(), r = c.ref;
+  const placene = /cpc|ppc|paid|ads|reklama/.test(m);
+  if (c.gclid || (s.includes("google") && placene)) return "Google reklama";
+  if (s.includes("sklik") || (s.includes("seznam") && placene)) return "Seznam reklama";
+  if (s.includes("instagram") || s === "ig" || r.includes("instagram.")) return placene ? "Instagram reklama" : "Instagram";
+  if (s.includes("facebook") || s === "fb" || c.fbclid || r.includes("facebook.")) return placene ? "Facebook reklama" : "Facebook";
+  if (s.includes("linkedin") || r.includes("linkedin.")) return "LinkedIn";
+  if (s) return `Kampaň: ${c.utm.source}`;
+  if (/(^|\.)google\./.test(r)) return "Google vyhledávání";
+  if (r.includes("firmy.cz")) return "Firmy.cz";
+  if (r.includes("mapy.cz") || r.includes("mapy.com")) return "Mapy.cz";
+  if (r.includes("seznam.cz")) return "Seznam vyhledávání";
+  if (r.includes("bing.") || r.includes("duckduckgo.")) return "Bing";
+  if (/chatgpt|openai|perplexity|gemini|copilot|claude\.ai/.test(r)) return "AI asistent";
+  if (r) return `Jiný web: ${r}`;
+  return "Přímo";
+}
+
+/* štítek pro filtr v CRM: zdroj-google-reklama, zdroj-instagram, zdroj-primo, zdroj-jiny-web… */
+function stitekZdroje(zdroj) {
+  const z = zdroj.startsWith("Jiný web") ? "jiny web" : zdroj.startsWith("Kampaň") ? "kampan" : zdroj;
+  return "zdroj-" + z.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+const TYPY = { prodej: "poptávka prodej palet", vykup: "poptávka výkup palet", ohradky: "poptávka ohrádky", vykres: "výkres z návrháře palet", navrhar: "poptávka z návrháře palet" };
+const cas = (ms) => new Intl.DateTimeFormat("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(ms));
+const trvani = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+function poznamka({ cesta, zdroj, typ, poptavka, firma }) {
+  const r = [];
+  const kampan = cesta?.utm.campaign ? ` (kampaň ${cesta.utm.campaign})` : "";
+  const kdy = cesta?.t0 ? cas(cesta.t0) : cas(Date.now());
+  r.push(`Web: přišel ${kdy}, zdroj ${zdroj}${kampan}${cesta?.vstup ? `, vstup ${cesta.vstup}` : ""}${cesta?.navstev ? `, ${cesta.navstev}. návštěva` : ""}.`);
+  if (cesta?.stranky.length) r.push(`Prošel: ${cesta.stranky.map((x) => `${x.p} ${trvani(x.s)}`).join(" → ")}`);
+  if (cesta?.akce.length) r.push(`Na webu: ${cesta.akce.join("; ")}.`);
+  r.push(`Odeslal: ${TYPY[typ] ?? "poptávka"}${firma ? ` (${firma})` : ""}.`);
+  if (poptavka) r.push(`Poptávka: ${poptavka}`);
+  if (cesta?.utm.source || cesta?.utm.medium) r.push(`UTM: ${Object.entries(cesta.utm).map(([k, v]) => `${k}=${v}`).join(", ")}`);
+  return r.join("\n");
+}
+
+/* Poznámka k vyřízení poptávky; selhání poznámky poptávku nezastaví (je i v e-mailu). */
+async function pridejPoznamku(id, telo) {
+  try { await ghl(`/contacts/${encodeURIComponent(id)}/notes`, { body: telo }); }
+  catch (e) { console.error("[lead] poznámka se neuložila:", e?.message ?? "chyba"); }
+}
+
 /* ── bounded anti-abuse + idempotence v existujících Netlify Blobs ───── */
 
 function identita(typ, hodnota) {
@@ -229,7 +299,7 @@ export default async function (req) {
   let telo;
   try {
     const surove = await req.text();
-    if (surove.length > 4000) return json({ chyba: "Neplatný požadavek." }, 400);
+    if (surove.length > 12000) return json({ chyba: "Neplatný požadavek." }, 400);
     telo = JSON.parse(surove);
     if (!telo || typeof telo !== "object") throw new Error("nesmysl");
   } catch {
@@ -243,6 +313,11 @@ export default async function (req) {
   const email = String(telo.email ?? "").trim().toLowerCase();
   const jmeno = String(telo.jmeno ?? "").trim().slice(0, 120);
   const telefon = String(telo.telefon ?? "").trim().slice(0, 40);
+  const cesta = cistCestu(telo.cesta);
+  const zdroj = zdrojLidsky(cesta);
+  const typ = TYPY[telo.typ] ? telo.typ : "";
+  const stitky = [process.env.MAGNET_TAG, stitekZdroje(zdroj), typ && `poptavka-${typ}`].filter(Boolean);
+  const textPoznamky = poznamka({ cesta, zdroj, typ, poptavka: text(telo.poptavka, 400), firma: text(telo.firma, 120) });
 
   if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return json({ chyba: "Zadejte prosím platný e-mail." }, 400);
@@ -286,8 +361,7 @@ export default async function (req) {
           chyba: "Předchozí odeslání ještě ověřujeme. Zkuste to prosím později; kontakt znovu nezakládáme.",
         }, 503);
       }
-      if (process.env.MAGNET_TAG)
-        await ghl(`/contacts/${encodeURIComponent(nalezeny.id)}/tags`, { tags: [process.env.MAGNET_TAG] });
+      await ghl(`/contacts/${encodeURIComponent(nalezeny.id)}/tags`, { tags: stitky });
       const dokonceno = await dokoncitOdeslani(zabrano.id, zabrano.vlastnik);
       if (dokonceno.stav !== "ok") throw new Error("zastaralý reconcile lease");
       return json({ ok: true });
@@ -309,13 +383,12 @@ export default async function (req) {
     const nalezeny = await najdiKontakt(email);
 
     if (nalezeny) {
-      // Existující kontakt: POUZE štítek. Profil zůstává nedotčený.
-      if (process.env.MAGNET_TAG) {
-        const pripraveno = await zacniVzdaleneOdeslani(zabrano.id, zabrano.vlastnik);
-        if (pripraveno.stav !== "ok") throw new Error("zastaralý idempotency lease");
-        vzdalenaMutaceZajistena = true;
-        await ghl(`/contacts/${encodeURIComponent(nalezeny.id)}/tags`, { tags: [process.env.MAGNET_TAG] });
-      }
+      // Existující kontakt: štítky a poznámka s cestou poptávky. Profil zůstává nedotčený.
+      const pripraveno = await zacniVzdaleneOdeslani(zabrano.id, zabrano.vlastnik);
+      if (pripraveno.stav !== "ok") throw new Error("zastaralý idempotency lease");
+      vzdalenaMutaceZajistena = true;
+      await ghl(`/contacts/${encodeURIComponent(nalezeny.id)}/tags`, { tags: stitky });
+      await pridejPoznamku(nalezeny.id, textPoznamky);
       const dokonceno = await dokoncitOdeslani(zabrano.id, zabrano.vlastnik);
       if (dokonceno.stav !== "ok") throw new Error("idempotency stav se nepodařilo dokončit");
       return json({ ok: true });
@@ -331,7 +404,7 @@ export default async function (req) {
       firstName: krestni ?? "",
       lastName: zbytek.join(" "),
       ...(telefon ? { phone: telefon } : {}),
-      source: process.env.MAGNET_SOURCE ?? "lead magnet",
+      source: `${process.env.MAGNET_SOURCE ?? "lead magnet"} · ${zdroj}`.slice(0, 100),
       // Doklad souhlasu. `fieldValue` je aktuální tvar, `field_value` je
       // zastaralý. Pole musí v location existovat, jinak je vynech.
       ...(process.env.SOUHLAS_FIELD_ID ? {
@@ -342,10 +415,9 @@ export default async function (req) {
       } : {}),
     });
 
-    // 3) Štítek až druhým voláním — `tags` v těle by přepsaly celé pole.
-    if (process.env.MAGNET_TAG) {
-      await ghl(`/contacts/${encodeURIComponent(contact.id)}/tags`, { tags: [process.env.MAGNET_TAG] });
-    }
+    // 3) Štítky až druhým voláním — `tags` v těle by přepsaly celé pole. Pak poznámka s cestou.
+    await ghl(`/contacts/${encodeURIComponent(contact.id)}/tags`, { tags: stitky });
+    await pridejPoznamku(contact.id, textPoznamky);
 
     const dokonceno = await dokoncitOdeslani(zabrano.id, zabrano.vlastnik);
     if (dokonceno.stav !== "ok") throw new Error("idempotency stav se nepodařilo dokončit");
