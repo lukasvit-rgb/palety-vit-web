@@ -22,9 +22,10 @@ OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "out").resolve()
 
 # Rozpočty (KB). Zdůvodnění v PRAVIDLA-WEBU.md, oddíl Fotky.
 ROZPOCET_KB = {
-    "foto-velka": 250,     # varianta -1600 / plná fotka v úvodu stránky
-    "foto-1200": 160,      # -1200 a fotky v galerii
-    "foto-mala": 70,       # -600 / -800 a náhledy
+    "foto-velka": 280,     # varianta -1600 / plná fotka (stahují jen velké obrazovky)
+    "foto-1200": 180,      # -1200 a hlavní fotky galerie
+    "foto-stredni": 100,   # -800 (běžný telefon)
+    "foto-mala": 70,       # -600 a náhledy
     "jine": 300,           # cokoli jiného v public (3D, og, ikony)
 }
 HNED_KB_MAX = 600          # obrázky načtené hned při otevření stránky (bez lazy)
@@ -41,8 +42,10 @@ def kb(p: Path) -> int:
 
 
 def kategorie(rel: str) -> str:
-    if re.search(r"-(600|800)\.webp$", rel) or "/3d/s/" in rel:
+    if re.search(r"-600\.webp$", rel) or "/3d/s/" in rel:
         return "foto-mala"
+    if re.search(r"-800\.webp$", rel):
+        return "foto-stredni"
     if re.search(r"-1200\.webp$", rel) or "/galerie/" in rel or "/produkty/g/" in rel:
         return "foto-1200"
     if rel.startswith("foto/") and rel.endswith(".webp"):

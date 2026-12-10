@@ -12,18 +12,19 @@ Vychází z SEO kontroly 9. 12. 2026 (úvod 5,7 s → 2,7 s, prodej 12,5 s → 4
 **Příprava:**
 1. Originál `.jpg` do `public/foto/` (název malými písmeny bez diakritiky, např. `lv-71.jpg`).
 2. `node nastroje/webp.mjs`: vyrobí `.webp` (kvalita 78) a u fotek širších než 1400 px i `-600/-800/-1200/-1600.webp`.
-3. Galerie: rovnou WebP, nejdelší strana 1200 px, kvalita 72 (`public/foto/galerie/<druh>-N.webp`). Výřezy na bílém do `public/foto/produkty/g/`.
+3. Galerie: WebP z originálu, nejdelší strana 1200 px, kvalita 72 (u detailních fotek až 60), k tomu `-800` (kvalita 66) a `-600` (kvalita 70) pro telefony a náhledy (`public/foto/galerie/<druh>-N.webp`). Výřezy na bílém do `public/foto/produkty/g/`. Komponenta galerie si menší verze bere sama, bez nich se fotka nezobrazí.
 
 **Rozpočet velikosti (hlídá kontrola):**
 
 | Co | Strop |
 |---|---|
-| velká fotka / varianta `-1600` | 250 KB |
-| `-1200` a fotky v galerii | 160 KB |
-| `-600` a `-800`, náhledy | 70 KB |
+| velká fotka / varianta `-1600` (jen velké obrazovky) | 280 KB |
+| `-1200` a hlavní fotka galerie | 180 KB |
+| `-800` (běžný telefon) | 100 KB |
+| `-600` a náhledy | 70 KB |
 | obrázky, které stránka načte hned (bez lazy) | 600 KB celkem |
 
-Když fotka strop přesahuje: zmenšit kvalitu (72, pak 65), nebo ořezat. Kvalita pod 60 už je vidět.
+Když fotka strop přesahuje: znovu z originálu s nižší kvalitou (72, 68, 64, 60), nebo menší rozměr. Kvalita pod 60 už je vidět. Nejdůležitější je, co stáhne telefon (`-600`/`-800`); velké verze stahují jen počítače.
 
 **V kódu:**
 - Velké fotky (úvod stránky, sekce přes celou šířku) přes `velka()` z `src/lib/base.ts`: dá `srcset`, telefon si vezme malou verzi.
