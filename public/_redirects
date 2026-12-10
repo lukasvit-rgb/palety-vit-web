@@ -48,3 +48,4 @@
 # Záchranná síť pro další staré články a produkty mimo mapu webu.
 /l/*  /prodej-palet/  301
 /p/*  /prodej-palet/  301
+/obchodni-podminky/  /kontakt/  301
