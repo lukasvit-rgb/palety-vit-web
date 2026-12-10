@@ -162,7 +162,7 @@ export default function Home() {
       {/* POŠKOZENÉ PALETY */}
       <section className="grid bg-sand md:grid-cols-2" data-anchor="vykup">
         <div className="relative min-h-[320px]">
-          <img {...velka(B + "/foto/lv-86.webp", "(min-width: 768px) 50vw, 100vw")} alt="Poškozená EUR paleta" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img {...velka(B + "/foto/lv-71.webp", "(min-width: 768px) 50vw, 100vw")} alt="Hromady použitých a poškozených palet na dvoře v Lomničce" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
           <span className="stamp absolute bottom-10 right-10 text-[30px]">VYKOUPÍME</span>
         </div>
         <div className="beat px-6 py-16 md:px-12 md:py-20">
