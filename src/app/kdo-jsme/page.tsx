@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { stranka } from "@/lib/sdileni";
 import { CtaBand, H2, WRAP, PageHero } from "@/components/blocks";
 import { B, velka } from "@/lib/base";
@@ -9,17 +7,6 @@ export const metadata: Metadata = stranka("kdo-jsme", "/kdo-jsme/", {
   title: "Kdo jsme | Palety Vít, Lomnička u Tišnova",
   description: "Bráchové Lukáš a Ondřej Vítovi a parta deseti lidí. Palety vykupujeme, třídíme, opravujeme a prodáváme v Lomničce u Tišnova.",
 });
-
-const OSA = [
-  ["2019", "První kamiony palet v Lomničce."],
-  ["2020", "První zaměstnanec."],
-  ["2021", "Nová střecha haly."],
-  ["2022", "Přes 300 000 palet ročně. Nová podlaha v hale. Vzniká Palety Vít s.r.o."],
-  ["2023", "Licence ISPM 15. Do firmy přichází Ondřej."],
-  ["2024", "Licence EUR/UIC a EPAL CZ-326. Pásová pila na recyklaci. Nový pozemek a nový vjezd."],
-  // 2025 se navenek neuvádí (rozhodnutí Lukáše); osa končí letoškem, ať nepůsobí neaktuálně (bod 14 Ondřeje)
-  ["2026", "Nový web: palety na výkup si vyberete předem, paletu na míru si navrhnete sami."],
-];
 
 export default function KdoJsme() {
   return (
@@ -44,21 +31,6 @@ export default function KdoJsme() {
         <p className="mt-6 text-[clamp(1.3rem,2.2vw,1.7rem)] leading-[1.45]">
           V oboru se často slibuje hodně. My radši méně, a to pak platí. Nabídka nejpozději další pracovní den, palety skladem a kamion, který přijede, jak jsme se domluvili.
         </p>
-        </div>
-      </section>
-
-      <section className="bg-sand" data-anchor="casova-osa">
-        <div className={`${WRAP} py-20 md:py-24`}>
-          <h2 className={`beat ${H2}`}>Jak jsme rostli</h2>
-          <ol className="mt-10 border-t border-ink">
-            {OSA.map(([r, t]) => (
-              <li key={r} className="grid grid-cols-[90px_1fr] gap-6 border-b border-black/10 py-5 md:grid-cols-[160px_1fr]">
-                <span className="font-mono text-[18px]">{r}</span>
-                <span className="text-[18px]">{t}</span>
-              </li>
-            ))}
-          </ol>
-          <Link href="/aktuality/" className="mt-8 inline-flex items-center gap-2 text-[18px] font-semibold underline underline-offset-4">Co je u nás nového <ArrowRight size={18} strokeWidth={1.5} aria-hidden /></Link>
         </div>
       </section>
 

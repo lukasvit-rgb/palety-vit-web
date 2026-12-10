@@ -35,7 +35,7 @@ const FIRMA: [string, string][] = [
 /* Lidé (podle dosavadního webu paletyvit.cz, 8. 12. 2026). Fotky: profi focení 2024 (portréty Lukáše a Ondřeje). */
 const LIDE = [
   { jmeno: "Bc. Lukáš Vít", role: "jednatel", co: "Nabídky pro firmy, prodej i výkup palet.", tel: "+420 730 154 501", mail: "lukas.vit@paletyvit.cz", foto: "lukas.webp" },
-  { jmeno: "Ondřej Vít", role: "obchodní manažer", co: "Prodej a výkup palet. Soukromníci mu můžou psát i přes WhatsApp.", tel: "+420 777 501 656", mail: "ondrej.vit@paletyvit.cz", foto: "ondrej.webp" },
+  { jmeno: "Ondřej Vít", role: "obchodní manažer", co: "Prodej a výkup palet.", tel: "+420 777 501 656", mail: "ondrej.vit@paletyvit.cz", foto: "ondrej.webp" },
 ];
 
 export default function Kontakt() {
