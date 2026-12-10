@@ -95,7 +95,9 @@ export function OdeslaniFormulare() {
   useEffect(() => {
     const onSubmit = async (e: Event) => {
       const form = e.target as HTMLFormElement;
-      if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-netlify")) return;
+      // Netlify při nasazení z HTML odstraní data-netlify, proto poznáme formulář i podle skrytého pole form-name.
+      if (!(form instanceof HTMLFormElement)) return;
+      if (!form.hasAttribute("data-netlify") && !form.querySelector('input[name="form-name"]')) return;
       e.preventDefault();
       const tlacitko = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (tlacitko?.disabled) return;
