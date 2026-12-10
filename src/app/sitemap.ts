@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     s("/atypicke-palety/", 0.7),
     s("/opravene-palety/", 0.6),
     s("/kdo-jsme/", 0.5),
+    s("/prace/", 0.5),
     s("/kontakt/", 0.6),
     ...PRODUKTY.filter((p) => !p.hlavni).map((p) => s(`/katalog/${p.slug}/`, 0.7)),
     ...(aktuality.length ? [s("/aktuality/", 0.4)] : []),
