@@ -25,7 +25,14 @@ export const metadata: Metadata = {
   description: POPIS,
   ...sdileni(TITULEK, POPIS, "uvod", "/"),
   robots: INDEXOVAT ? { index: true, follow: true } : { index: false, follow: false },
-  icons: { icon: B + "/brand/palety_logo_black.svg" },
+  icons: {
+    icon: [
+      { url: B + "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: B + "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: B + "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: B + "/apple-touch-icon.png", sizes: "180x180" },
+  },
   /* ověření webu v Seznam Webmasteru (Lukáš 9. 12. 2026) */
   other: { "seznam-wmt": "3XeJ1SI8HxpTnUlUzzKNnqfzLqydkNwJ" },
 };
