@@ -10,7 +10,7 @@ import { udalost } from "@/components/mereni";
    i „palety“ a „paletu“. Synonyma doplňují slova, kterými lidi hledají jinak, než je napsáno na webu. */
 
 type Stranka = { u: string; t: string; d: string; h: string[]; x: string };
-type Pripravena = Stranka & { nt: string; nd: string; nh: string; nx: string };
+type Pripravena = Stranka & { nu: string; nt: string; nd: string; nh: string; nx: string };
 
 const BEZ_VYZNAMU = new Set("a i v ve na s se z ze do pro je jak co kde kdy mate mam chci nejaky nejake jsou u o k od po za by to ten ta".split(" "));
 const SYNONYMA: Record<string, string[]> = {
@@ -28,9 +28,9 @@ const SYNONYMA: Record<string, string[]> = {
 const norm = (s: string) => {
   let o = "";
   for (const c of s) o += (c.normalize("NFD")[0] ?? c).toLowerCase();
-  return o.replace(/[^a-z0-9]/g, " ");
+  return o.replace(/(\d\s*)x(?=\s*\d)/g, "$1 ").replace(/[^a-z0-9]/g, " "); // 1200x1000 = 1200 × 1000
 };
-const kmen = (t: string) => (t.length > 5 ? t.slice(0, t.length - 2) : t.length > 3 ? t.slice(0, t.length - 1) : t);
+const kmen = (t: string) => (/^\d+$/.test(t) ? t : t.length > 5 ? t.slice(0, t.length - 2) : t.length > 3 ? t.slice(0, t.length - 1) : t);
 
 function dotaz(q: string) {
   return norm(q)
@@ -55,7 +55,7 @@ function vyhledej(stranky: Pripravena[], q: string) {
     .map((s) => {
       let shod = 0, skore = 0;
       for (const k of slova) {
-        const v = (najdi(s.nt, k) >= 0 ? 8 : 0) + (najdi(s.nh, k) >= 0 ? 3 : 0) + (najdi(s.nd, k) >= 0 ? 2 : 0) + (najdi(s.nx, k) >= 0 ? 1 : 0);
+        const v = (najdi(s.nu, k) >= 0 ? 6 : 0) + (najdi(s.nt, k) >= 0 ? 8 : 0) + (najdi(s.nh, k) >= 0 ? 3 : 0) + (najdi(s.nd, k) >= 0 ? 2 : 0) + (najdi(s.nx, k) >= 0 ? 1 : 0);
         if (v) { shod++; skore += v; }
       }
       return { s, shod, skore: skore - s.u.split("/").length * 0.1 };
@@ -68,6 +68,7 @@ function vyhledej(stranky: Pripravena[], q: string) {
 
 /* kousek textu kolem prvního nalezeného slova; pozice v normalizovaném textu odpovídají původnímu */
 function ukazka(s: Pripravena, slova: string[][]) {
+  if (s.d && slova.every((k) => najdi(s.nt, k) >= 0)) return s.d; // celé v nadpisu: stačí popis stránky
   let i = -1;
   for (const k of slova) { const j = najdi(s.nx, k); if (j >= 0 && (i < 0 || j < i)) i = j; }
   if (i < 0) return s.d;
@@ -112,7 +113,7 @@ export function Hledani({ tmave = true, zkratka = false }: { tmave?: boolean; zk
     if (!data && !chyba) {
       fetch(B + "/hledani.json")
         .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((d: Stranka[]) => setData(d.map((s) => ({ ...s, nt: norm(s.t), nd: norm(s.d), nh: norm(s.h.join(" ")), nx: norm(s.x) }))))
+        .then((d: Stranka[]) => setData(d.map((s) => ({ ...s, nu: norm(s.u), nt: norm(s.t), nd: norm(s.d), nh: norm(s.h.join(" ")), nx: norm(s.x) }))))
         .catch(() => setChyba(true));
     }
     const esc = (e: KeyboardEvent) => e.key === "Escape" && zavrit();

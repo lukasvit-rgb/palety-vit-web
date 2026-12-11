@@ -28,7 +28,7 @@ function projdi(dir) {
     const t = text((h.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/ \| Palety Vít$/, "");
     const d = text((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
     const nadpisy = [...main.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/g)].map((m) => text(m[1])).filter(Boolean);
-    stranky.push({ u: u.replace(/\/+/g, "/"), t, d, h: [...new Set(nadpisy)], x: text(main).slice(0, 4000) });
+    stranky.push({ u: u.replace(/\/+/g, "/"), t, d, h: [...new Set(nadpisy)], x: text(main.replace(/<nav\b[\s\S]*?<\/nav>/gi, " ")).slice(0, 4000) });
   }
 }
 projdi(OUT.replace(/\/$/, ""));
