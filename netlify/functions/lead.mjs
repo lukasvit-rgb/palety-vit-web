@@ -178,8 +178,8 @@ function poznamka({ cesta, zdroj, typ, poptavka, firma }) {
 /* ── potvrzovací e-mail (Lukáš 11. 12. 2026): oslovení v 5. pádě a shrnutí poptávky ──
    Ukládá se do vlastních polí kontaktu podle klíče; e-mail z AI CRM je vkládá jako {{contact.osloveni}}
    a {{contact.shrnuti_poptavky}}. Když si skloňováním nejsme jistí, oslovení je jen „Dobrý den,“. */
-const POLE_OSLOVENI = "osloveni", POLE_SHRNUTI = "shrnuti_poptavky";
-const ID_OSLOVENI = "iyWdlca9gTJo37NBxASW"; // stejné pole podle ID, ať u známého kontaktu nepřepíšeme ruční oslovení
+// ID polí v AI CRM (Oslovení = {{contact.osloveni}}, Shrnutí poptávky = {{contact.shrnuti_poptavky}}); podle klíče CRM nezapisovalo
+const ID_OSLOVENI = "iyWdlca9gTJo37NBxASW", ID_SHRNUTI = "BITyjCVYsvnn9bkT0Qya";
 const OSLOVENI_OBECNE = "Dobrý den,";
 
 /* „roman julínek“ → „Roman Julínek“; jména psaná normálně nechá být */
@@ -413,8 +413,8 @@ export default async function (req) {
   const jenJmeno = velkaPismena(jmeno.split(",")[0].trim());
   const [krestni, ...zbytek] = jenJmeno.split(/\s+/).filter(Boolean);
   const pole = [
-    { key: POLE_OSLOVENI, field_value: osloveni(krestni, zbytek.join(" "), email) },
-    { key: POLE_SHRNUTI, field_value: shrnuti({
+    { id: ID_OSLOVENI, field_value: osloveni(krestni, zbytek.join(" "), email) },
+    { id: ID_SHRNUTI, field_value: shrnuti({
       typ, palety: text(telo.palety, 200), misto: text(telo.misto, 80),
       frekvence: text(telo.frekvence, 40), poptavka: text(telo.poptavka, 250),
     }) },
@@ -481,7 +481,7 @@ export default async function (req) {
       vzdalenaMutaceZajistena = true;
       // Ruční oslovení u známého kontaktu necháme; shrnutí je vždy k nové poptávce.
       const maOsloveni = (nalezeny.customFields ?? []).some((f) => f?.id === ID_OSLOVENI && String(f.value ?? "").trim());
-      await ulozPole(nalezeny.id, maOsloveni ? pole.filter((p) => p.key !== POLE_OSLOVENI) : pole);
+      await ulozPole(nalezeny.id, maOsloveni ? pole.filter((p) => p.id !== ID_OSLOVENI) : pole);
       if (typ) await sundejStitek(nalezeny.id, `poptavka-${typ}`);
       await ghl(`/contacts/${encodeURIComponent(nalezeny.id)}/tags`, { tags: stitky });
       await pridejPoznamku(nalezeny.id, textPoznamky);
