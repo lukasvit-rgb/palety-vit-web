@@ -6,7 +6,7 @@ import { B } from "@/lib/base";
    Ceny se na webu neukazují, cenu řekneme po zprávě (rozhodnutí Lukáše). Obrázky: 3D předměty z foto/3d/m (malé náhledy).
    QR kód kreslí knihovna public/lib/qrcode.js, načte se až na této stránce. */
 
-const WA = "420777501656"; // Ondřej Vít
+const WA = "420777501656"; // číslo Ondřeje; na webu píšeme „nám“, ne jméno (Lukáš 11. 12. 2026)
 type Radek = { id: string; n: string; h?: string; img: string };
 type Skupina = { t: string; d: string; r: Radek[] };
 const SKUPINY: Skupina[] = [
@@ -139,14 +139,14 @@ export function VykupKalkulacka() {
           <p className="text-[15px] leading-relaxed text-grey-soft"><b className="block text-[17px] font-semibold text-white">Pošlete nám seznam</b>Namiřte na kód foťák v mobilu. Otevře se WhatsApp se zprávou, kterou jen odešlete. Můžete přidat fotku.</p>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <a href={odkaz} target="_blank" rel="noopener" className="rounded-[3px] bg-pink px-5 py-3.5 text-center font-semibold text-ink transition-colors hover:bg-pink-dark">Napsat na WhatsApp</a>
-          <a href="tel:+420777501656" className="flex items-center justify-center gap-2 rounded-[3px] border border-white/70 px-5 py-3.5 font-semibold transition-colors hover:bg-white hover:text-ink"><Telefon />Zavolat Ondřejovi</a>
+          <a href={odkaz} target="_blank" rel="noopener" className="rounded-[3px] bg-pink px-5 py-3.5 text-center font-semibold text-ink transition-colors hover:bg-pink-dark">Napište nám na WhatsApp</a>
+          <a href="tel:+420777501656" className="flex items-center justify-center gap-2 rounded-[3px] border border-white/70 px-5 py-3.5 font-semibold transition-colors hover:bg-white hover:text-ink"><Telefon />Zavolejte nám</a>
         </div>
         <ul className="mt-6 grid gap-2 border-t border-white/20 pt-5 text-[16px] text-[#e3ddd3]">
           <li><a href="https://www.google.com/maps/search/?api=1&query=Palety+V%C3%ADt+Lomni%C4%8Dka+187" target="_blank" rel="noopener" className="underline underline-offset-4">Lomnička 187, Tišnov</a></li>
           <li>Pondělí až pátek 7:00–15:30, bez ohlášení</li>
           <li>Palety roztřídíme a vyplatíme hotově</li>
-          <li>Ondřej Vít, <a href="tel:+420777501656" className="underline underline-offset-4">777 501 656</a></li>
+          <li>Telefon i WhatsApp <a href="tel:+420777501656" className="underline underline-offset-4">777 501 656</a></li>
         </ul>
         <p className="mt-5 text-[14px] leading-relaxed text-grey-light">Cenu vám řekneme. Konečnou částku určí přebrání u nás na místě. Nevíte, jakou paletu máte? Pošlete fotku na WhatsApp.</p>
       </aside>
@@ -156,7 +156,7 @@ export function VykupKalkulacka() {
         <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-white/15 bg-ink px-5 py-3 text-white lg:hidden">
           <div className="leading-tight"><b className="tabular block text-[18px] font-semibold">{kusu(celkem)}</b><span className="text-[13px] text-grey-light">naklikáno</span></div>
           <div className="flex gap-2">
-            <a href="tel:+420777501656" aria-label="Zavolat Ondřejovi" className="flex h-11 w-11 items-center justify-center rounded-[3px] border border-white/70"><Telefon /></a>
+            <a href="tel:+420777501656" aria-label="Zavolejte nám" className="flex h-11 w-11 items-center justify-center rounded-[3px] border border-white/70"><Telefon /></a>
             <a href={odkaz} target="_blank" rel="noopener" className="flex h-11 items-center rounded-[3px] bg-pink px-5 font-semibold text-ink">WhatsApp</a>
           </div>
         </div>

@@ -78,7 +78,7 @@ export default function Prace() {
         title="Hledáme opraváře"
         mark="palet"
         text="Opravujeme a třídíme dřevěné palety. Hledáme dalšího člověka do party, hlavně na opravy a třídění. Když máte dvě zdravé ruce a baví vás, že je za vámi vidět kus práce, ozvěte se."
-        cta={{ label: "Zavolat Lukášovi", href: "tel:+420730154501" }}
+        cta={{ label: "Zavolejte nám", href: "tel:+420730154501" }}
         img={B + "/foto/lv-86.webp"}
         alt="Poškozená EUR paleta čeká na opravu"
         variant="photo"
@@ -121,7 +121,7 @@ export default function Prace() {
           </div>
           <div className="grid gap-3 text-[18px]">
             <a href="tel:+420730154501" className="tabular rounded-[3px] bg-pink px-6 py-4 text-center font-semibold text-ink transition-colors hover:bg-pink-dark">Zavolat +420 730 154 501</a>
-            <a href="mailto:lukas.vit@paletyvit.cz?subject=Pr%C3%A1ce%20oprav%C3%A1%C5%99%20palet" className="rounded-[3px] border border-white/70 px-6 py-4 text-center font-semibold transition-colors hover:bg-white hover:text-ink">Napsat na lukas.vit@paletyvit.cz</a>
+            <a href="mailto:lukas.vit@paletyvit.cz?subject=Pr%C3%A1ce%20oprav%C3%A1%C5%99%20palet" className="rounded-[3px] border border-white/70 px-6 py-4 text-center font-semibold transition-colors hover:bg-white hover:text-ink">Napište nám e-mail</a>
           </div>
         </div>
       </section>
