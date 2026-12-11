@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { B } from "@/lib/base";
 import { TYPY } from "@/content/typy";
+import { Hledani } from "@/components/hledani";
 
 /* Pod „Prodej palet“ jsou čtyři typy palet: vracející se zákazník se ke svému dostane jedním klikem. */
 const LINKS: { href: string; label: string; sub?: { href: string; label: string }[] }[] = [
@@ -59,13 +60,17 @@ export function Header() {
               </Link>
             ),
           )}
+          <Hledani zkratka />
           <Link href="/kontakt/" className="rounded-[3px] bg-white px-4 py-2.5 text-[16px] font-semibold text-ink transition-colors hover:bg-sand">
             Poptat palety
           </Link>
         </nav>
-        <button className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Zavřít menu" : "Otevřít menu"} aria-expanded={open}>
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <Hledani />
+          <button className="p-2" onClick={() => setOpen(!open)} aria-label={open ? "Zavřít menu" : "Otevřít menu"} aria-expanded={open}>
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
       {open && (
         <nav className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line-dark px-6 pb-6 lg:hidden" aria-label="Mobilní menu">
