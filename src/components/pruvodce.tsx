@@ -8,7 +8,7 @@ import { udalost } from "@/components/mereni";
 
 /* Klikací průvodce „Potřebujete poradit?“ (bublina vpravo dole). Bez AI: odpovědi jsou jen věty,
    které už platí jinde na webu (prodej, výkup, ohrádky, výroba, doprava). Když se změní text na
-   stránce, změň ho i tady. Soukromníky posílá na WhatsApp Ondřejovi (stejně jako výkup pro soukromníky),
+   stránce, změň ho i tady. Soukromníky posílá na WhatsApp (číslo Ondřeje, stejně jako výkup pro soukromníky; text „nám“, ne jméno, chce Lukáš),
    ostatní na poptávku nebo telefon Lukášovi. Schválil Lukáš 11. 12. 2026. */
 
 const TEL = { cislo: "+420730154501", text: "+420 730 154 501" };
@@ -34,7 +34,7 @@ const VOLBY: Volba[] = [
     id: "prodat-soukromnik",
     t: "Mám pár palet doma",
     odpoved: "Palety přivezete do Lomničky u Tišnova, Po–Pá 7:00–15:30, klidně jednu. Ohlašovat se nemusíte. Před vámi je přebereme a peníze dostanete na ruku. Cenu vám řekneme předem přes WhatsApp.",
-    akce: [{ t: "Napsat Ondřejovi na WhatsApp", href: WA_ONDREJ, hlavni: true, ven: true }, { t: "Vybrat palety, které vezu", href: "/vykup-palet/soukromnici/" }],
+    akce: [{ t: "Napište nám na WhatsApp", href: WA_ONDREJ, hlavni: true, ven: true }, { t: "Vybrat palety, které vezu", href: "/vykup-palet/soukromnici/" }],
   },
   {
     id: "ohradky",
