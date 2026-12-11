@@ -93,6 +93,7 @@ export function Hledani({ tmave = true, zkratka = false }: { tmave?: boolean; zk
   const [data, setData] = useState<Pripravena[] | null>(null);
   const [chyba, setChyba] = useState(false);
   const pole = useRef<HTMLInputElement>(null);
+  const tlacitko = useRef<HTMLButtonElement>(null);
   const hledano = useRef("");
 
   useEffect(() => {
@@ -105,6 +106,13 @@ export function Hledani({ tmave = true, zkratka = false }: { tmave?: boolean; zk
     window.addEventListener("keydown", klavesa);
     return () => window.removeEventListener("keydown", klavesa);
   }, [zkratka]);
+
+  /* průvodce (bublina) umí otevřít hledání; otevře se ta lupa, která je zrovna vidět */
+  useEffect(() => {
+    const otevri = () => { if (tlacitko.current?.offsetParent) setOtevreno(true); };
+    window.addEventListener("pv-hledani", otevri);
+    return () => window.removeEventListener("pv-hledani", otevri);
+  }, []);
 
   useEffect(() => {
     if (!otevreno) return;
@@ -133,6 +141,7 @@ export function Hledani({ tmave = true, zkratka = false }: { tmave?: boolean; zk
   return (
     <>
       <button
+        ref={tlacitko}
         type="button"
         onClick={() => setOtevreno(true)}
         aria-label="Hledat na webu"

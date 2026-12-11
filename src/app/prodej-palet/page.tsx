@@ -102,7 +102,7 @@ export default function Prodej() {
         </div>
       </section>
 
-      <section className="border-t border-black/10" data-anchor="kamion">
+      <section className="border-t border-black/10" data-anchor="kamion" id="kamion">
         <div className={`${WRAP} py-20 md:py-28`}>
         <div className="beat grid gap-10 md:grid-cols-[1fr_1.2fr]">
           <div>

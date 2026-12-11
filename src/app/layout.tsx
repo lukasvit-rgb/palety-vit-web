@@ -11,6 +11,7 @@ import { WEB, sdileni } from "@/lib/sdileni";
 import { UdajeFirmy } from "@/components/udaje-firmy";
 import { INDEXOVAT } from "@/lib/indexace";
 import { Mereni } from "@/components/mereni";
+import { Pruvodce } from "@/components/pruvodce";
 
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-archivo" });
 const plex = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono" });
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TextMotion />
         <Signature />
         <OdeslaniFormulare />
+        <Pruvodce />
         <Mereni />
       </body>
     </html>
