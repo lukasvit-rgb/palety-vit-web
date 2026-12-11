@@ -3,49 +3,53 @@ import { useEffect, useMemo, useState } from "react";
 import { B } from "@/lib/base";
 
 /* Kalkulačka výkupu pro soukromníky: naklikají kusy a seznam pošlou přes WhatsApp (odkaz nebo QR kód) Ondřejovi.
-   Ceny se na webu neukazují, cenu řekneme po zprávě (rozhodnutí Lukáše). Obrázky: 3D předměty z foto/3d/m (malé náhledy).
+   Ceník za kus (c, Kč) je interní podklad z Product DNA výkupu, platný od 1. 12. 2026 (gitterbox a MARS doplnil Lukáš 11. 12. 2026).
+   Na webu se ukazuje jen orientační celková částka, tabulka cen za kus ne (rozhodnutí Lukáše 1. 12. a 11. 12. 2026).
+   Položky bez c (ohrádky) = cenu řekneme po zprávě. Při změně ceníku změň i CENIK_OD. Obrázky: 3D předměty z foto/3d/m (malé náhledy).
    QR kód kreslí knihovna public/lib/qrcode.js, načte se až na této stránce. */
 
 const WA = "420777501656"; // číslo Ondřeje; na webu píšeme „nám“, ne jméno (Lukáš 11. 12. 2026)
-type Radek = { id: string; n: string; h?: string; img: string };
+type Radek = { id: string; n: string; h?: string; img: string; c?: number };
+const CENIK_OD = "1. 12. 2026";
 type Skupina = { t: string; d: string; r: Radek[] };
 const SKUPINY: Skupina[] = [
   { t: "EUR paleta", d: "1200 × 800 mm, se značkou EUR nebo EPAL", r: [
-    { id: "eur-a", n: "EUR A, světlá", h: "Světlé dřevo, celá a čistá", img: "eur-paleta-trida-a" },
-    { id: "eur-b", n: "EUR B, tmavá", h: "Tmavší dřevo, použitá, ale celá", img: "eur-paleta-trida-b" },
-    { id: "eur-x", n: "EUR poškozená", h: "Prasklé prkno nebo ulomený špalík", img: "vykup-eur-poskozena" },
+    { id: "eur-a", n: "EUR A, světlá", h: "Světlé dřevo, celá a čistá", img: "eur-paleta-trida-a", c: 180 },
+    { id: "eur-b", n: "EUR B, tmavá", h: "Tmavší dřevo, použitá, ale celá", img: "eur-paleta-trida-b", c: 120 },
+    { id: "eur-x", n: "EUR poškozená", h: "Prasklé prkno nebo ulomený špalík", img: "vykup-eur-poskozena", c: 50 },
   ] },
   { t: "Standardní paleta", d: "1200 × 800 mm, bez značky EUR", r: [
-    { id: "std-s", n: "Silná", h: "Nosnost 1 000 kg a víc", img: "paleta-1200x800-silna" },
-    { id: "std-w", n: "Slabá", h: "Nosnost pod 1 000 kg", img: "paleta-1200x800-latova" },
-    { id: "std-x", n: "Poškozená", img: "vykup-jednorazova-poskozena" },
+    { id: "std-s", n: "Silná", h: "Nosnost 1 000 kg a víc", img: "paleta-1200x800-silna", c: 50 },
+    { id: "std-w", n: "Slabá", h: "Nosnost pod 1 000 kg", img: "paleta-1200x800-latova", c: 40 },
+    { id: "std-x", n: "Poškozená", img: "vykup-jednorazova-poskozena", c: 20 },
   ] },
   { t: "Paleta 1200 × 1000", d: "větší, takzvaná anglická", r: [
-    { id: "p1210", n: "Celá", img: "paleta-1200x1000-klasicka" },
-    { id: "p1210-x", n: "Poškozená", img: "vykup-1200x1000-poskozena" },
+    { id: "p1210", n: "Celá", img: "paleta-1200x1000-klasicka", c: 50 },
+    { id: "p1210-x", n: "Poškozená", img: "vykup-1200x1000-poskozena", c: 20 },
   ] },
   { t: "CP3", d: "1140 × 1140 mm", r: [
-    { id: "cp3", n: "Celá", img: "paleta-cp3-1140x1140" },
-    { id: "cp3-x", n: "Poškozená", img: "vykup-cp3-poskozena" },
+    { id: "cp3", n: "Celá", img: "paleta-cp3-1140x1140", c: 50 },
+    { id: "cp3-x", n: "Poškozená", img: "vykup-cp3-poskozena", c: 20 },
   ] },
   { t: "Čtvercové palety", d: "1100 × 1100, 1150 × 1150, 1000 × 1000 mm", r: [
-    { id: "ctv", n: "Celá", img: "paleta-1100x1100" },
-    { id: "ctv-x", n: "Poškozená", img: "vykup-ctvercova-poskozena" },
+    { id: "ctv", n: "Celá", img: "paleta-1100x1100", c: 50 },
+    { id: "ctv-x", n: "Poškozená", img: "vykup-ctvercova-poskozena", c: 20 },
   ] },
   { t: "Paletová ohrádka", d: "dřevěné nástavce na paletu, bereme i poškozené", r: [
     { id: "ohr", n: "1200 × 800", img: "paletovy-nastavec-1200x800" },
     { id: "ohr-m", n: "800 × 600", img: "paletovy-nastavec-800x600" },
   ] },
   { t: "Gitterbox", d: "drátěné bedny 1240 × 835 mm", r: [
-    { id: "gb", n: "Celý", img: "gitterbox" },
-    { id: "gb-x", n: "Poškozený", h: "Rezavý, prohnutý nebo s utrženou klapkou", img: "gitterbox-poskozeny" },
+    { id: "gb", n: "Celý", img: "gitterbox", c: 1100 },
+    { id: "gb-x", n: "Poškozený", h: "Rezavý, prohnutý nebo s utrženou klapkou", img: "gitterbox-poskozeny", c: 800 },
   ] },
   { t: "MARS bedna", d: "plechové bedny, bereme i poškozené", r: [
-    { id: "mars", n: "Velká", img: "mars-bedna-velka" },
-    { id: "mars-m", n: "Malá", img: "mars-bedna-mala" },
+    { id: "mars", n: "Velká", img: "mars-bedna-velka", c: 700 },
+    { id: "mars-m", n: "Malá", img: "mars-bedna-mala", c: 300 },
   ] },
 ];
-const VSE = SKUPINY.flatMap((g) => g.r.map((r) => ({ id: r.id, nazev: g.t === "EUR paleta" ? r.n : `${g.t}, ${r.n.toLowerCase()}` })));
+const VSE = SKUPINY.flatMap((g) => g.r.map((r) => ({ id: r.id, c: r.c, nazev: g.t === "EUR paleta" ? r.n : `${g.t}, ${r.n.toLowerCase()}` })));
+const kc = (n: number) => n.toLocaleString("cs-CZ").replace(/\s/g, "\u00a0") + "\u00a0Kč";
 const kusu = (n: number) => `${n} ${n === 1 ? "kus" : n > 1 && n < 5 ? "kusy" : "kusů"}`;
 
 declare global { interface Window { qrcode?: (typ: number, oprava: string) => { addData: (s: string) => void; make: () => void; createSvgTag: (o: object) => string } } }
@@ -63,9 +67,11 @@ export function VykupKalkulacka() {
 
   const radky = VSE.filter((r) => q[r.id]).map((r) => ({ ...r, ks: q[r.id] }));
   const celkem = radky.reduce((a, r) => a + r.ks, 0);
+  const castka = radky.reduce((a, r) => a + r.ks * (r.c || 0), 0);
+  const bezCeny = radky.filter((r) => !r.c);
   const odkaz = useMemo(() => {
     if (!celkem) return `https://wa.me/${WA}`;
-    const zprava = "Dobrý den, chci prodat:\n" + radky.map((r) => `- ${r.ks}× ${r.nazev}`).join("\n") + `\nCelkem ${kusu(celkem)}. Prosím o cenu.`;
+    const zprava = "Dobrý den, chci prodat:\n" + radky.map((r) => `- ${r.ks}× ${r.nazev}`).join("\n") + `\nCelkem ${kusu(celkem)}.` + (castka ? ` Podle kalkulačky zhruba ${kc(castka)}.` : "") + (bezCeny.length ? ` U ${bezCeny.length === radky.length ? "nich" : "ohrádek"} prosím o cenu.` : "");
     return `https://wa.me/${WA}?text=${encodeURIComponent(zprava)}`;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(q)]);
@@ -123,8 +129,19 @@ export function VykupKalkulacka() {
       </div>
 
       <aside className="self-start rounded-[8px] bg-ink p-7 text-white lg:sticky lg:top-28" aria-live="polite">
-        <p className="font-mono text-[13px] text-grey-light">Naklikáno</p>
-        <p className="tabular mt-1 text-[clamp(2.4rem,4.4vw,3.4rem)] font-semibold leading-none tracking-[-0.02em]">{kusu(celkem)}</p>
+        {castka ? (
+          <>
+            <p className="font-mono text-[13px] text-grey-light">Dostanete zhruba</p>
+            <p className="tabular mt-1 text-[clamp(2.4rem,4.4vw,3.4rem)] font-semibold leading-none tracking-[-0.02em]">{kc(castka)}</p>
+            <p className="tabular mt-2 text-[16px] text-grey-soft">za {kusu(celkem)}{bezCeny.length ? ", u ohrádek řekneme cenu po zprávě" : ""}</p>
+          </>
+        ) : (
+          <>
+            <p className="font-mono text-[13px] text-grey-light">Naklikáno</p>
+            <p className="tabular mt-1 text-[clamp(2.4rem,4.4vw,3.4rem)] font-semibold leading-none tracking-[-0.02em]">{kusu(celkem)}</p>
+            {celkem > 0 && <p className="mt-2 text-[16px] text-grey-soft">Cenu ohrádek řekneme po zprávě.</p>}
+          </>
+        )}
         {celkem ? (
           <ul className="mt-5 border-t border-white/20">
             {radky.map((r) => (
@@ -148,13 +165,13 @@ export function VykupKalkulacka() {
           <li>Palety roztřídíme a vyplatíme hotově</li>
           <li>Telefon i WhatsApp <a href="tel:+420777501656" className="underline underline-offset-4">777 501 656</a></li>
         </ul>
-        <p className="mt-5 text-[14px] leading-relaxed text-grey-light">Cenu vám řekneme. Konečnou částku určí přebrání u nás na místě. Nevíte, jakou paletu máte? Pošlete fotku na WhatsApp.</p>
+        <p className="mt-5 text-[14px] leading-relaxed text-grey-light">Částka je orientační, podle ceníku platného od {CENIK_OD}. Konečnou určí přebrání u nás na místě, před vámi. Nevíte, jakou paletu máte? Pošlete fotku na WhatsApp.</p>
       </aside>
 
       {/* telefon: naklikaný počet a WhatsApp pořád po ruce */}
       {celkem > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-white/15 bg-ink px-5 py-3 text-white lg:hidden">
-          <div className="leading-tight"><b className="tabular block text-[18px] font-semibold">{kusu(celkem)}</b><span className="text-[13px] text-grey-light">naklikáno</span></div>
+          <div className="leading-tight">{castka ? <><b className="tabular block text-[18px] font-semibold">zhruba {kc(castka)}</b><span className="tabular text-[13px] text-grey-light">za {kusu(celkem)}</span></> : <><b className="tabular block text-[18px] font-semibold">{kusu(celkem)}</b><span className="text-[13px] text-grey-light">naklikáno</span></>}</div>
           <div className="flex gap-2">
             <a href="tel:+420777501656" aria-label="Zavolejte nám" className="flex h-11 w-11 items-center justify-center rounded-[3px] border border-white/70"><Telefon /></a>
             <a href={odkaz} target="_blank" rel="noopener" className="flex h-11 items-center rounded-[3px] bg-pink px-5 font-semibold text-ink">WhatsApp</a>

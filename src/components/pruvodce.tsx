@@ -33,8 +33,8 @@ const VOLBY: Volba[] = [
   {
     id: "prodat-soukromnik",
     t: "Mám pár palet doma",
-    odpoved: "Palety přivezete do Lomničky u Tišnova, Po–Pá 7:00–15:30, klidně jednu. Ohlašovat se nemusíte. Před vámi je přebereme a peníze dostanete na ruku. Cenu vám řekneme předem přes WhatsApp.",
-    akce: [{ t: "Napište nám na WhatsApp", href: WA_ONDREJ, hlavni: true, ven: true }, { t: "Vybrat palety, které vezu", href: "/vykup-palet/soukromnici/" }],
+    odpoved: "Palety přivezete do Lomničky u Tišnova, Po–Pá 7:00–15:30, klidně jednu. Ohlašovat se nemusíte. Před vámi je přebereme a peníze dostanete na ruku. Kolik zhruba dostanete, uvidíte hned v kalkulačce na webu.",
+    akce: [{ t: "Napište nám na WhatsApp", href: WA_ONDREJ, hlavni: true, ven: true }, { t: "Spočítat, kolik dostanu", href: "/vykup-palet/soukromnici/#palety" }],
   },
   {
     id: "ohradky",

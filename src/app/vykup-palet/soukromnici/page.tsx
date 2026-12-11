@@ -17,13 +17,13 @@ export const metadata: Metadata = stranka("soukromnici", "/vykup-palet/soukromni
 });
 
 const KROKY: Krok[] = [
-  { kdy: "kdykoli", t: "Naklikáte, co máte", d: "Seznam pošlete přes WhatsApp, klidně s fotkou. Cenu vám řekneme předem.", img: "krok-za-garazi", alt: "Několik použitých palet, jedné chybí prkna, 3D model" },
+  { kdy: "kdykoli", t: "Naklikáte, co máte", d: "Kalkulačka hned ukáže, kolik zhruba dostanete. Seznam pošlete přes WhatsApp, klidně s fotkou.", img: "krok-za-garazi", alt: "Několik použitých palet, jedné chybí prkna, 3D model" },
   { kdy: "Po–Pá 7:00–15:30", t: "Přivezete je do Lomničky", d: "Jakékoli množství, klidně jednu paletu. Ohlašovat se nemusíte, palety vám složí náš vozíčkář.", img: "krok-nalozeno", alt: "Stoh šesti použitých palet, 3D model" },
   { kdy: "hned na místě", t: "Přebereme a zaplatíme hotově", d: "Palety roztřídíme před vámi, takže vidíte, co je co. Peníze dostanete na ruku.", img: "krok-prebrano", alt: "Palety roztříděné na světlé, tmavé a poškozené, 3D model" },
 ];
 
 const FAQ: [string, string][] = [
-  ["Kolik za palety dostanu?", "Naklikejte, jaké palety máte a kolik, a pošlete nám to přes WhatsApp. Cenu vám řekneme. Rozhoduje přebrání na místě."],
+  ["Kolik za palety dostanu?", "Naklikejte v kalkulačce, jaké palety máte a kolik. Hned uvidíte orientační částku podle našeho ceníku. Konečnou částku určí přebrání na místě, před vámi."],
   ["Nevím, jakou paletu mám.", "Vyfoťte ji a pošlete nám fotku na WhatsApp. Napíšeme vám, co to je a kolik za ni dostanete."],
   ["Je to jen pár kusů.", "Vykupujeme jakékoli množství, i jednu paletu. Přivezte je do Lomničky v pondělí až pátek mezi 7:00 a 15:30, ohlašovat se nemusíte."],
   ["Přijedete si pro palety ke mně domů?", "Pro pár kusů nejezdíme, kamionem jezdíme pro větší množství k firmám. Máte toho opravdu hodně? Napište nám, domluvíme se."],
@@ -60,8 +60,8 @@ export default function Soukromnici() {
         eyebrow="Výkup palet pro soukromníky"
         title="Z palet za garáží"
         mark="hotovost"
-        text="Naložíte, přivezete, my je před vámi přebereme a peníze dostanete na ruku. Vyberte, co vezete, seznam pošlete přes WhatsApp a cenu vám řekneme."
-        cta={{ label: "Vybrat palety a poslat přes WhatsApp", href: "#palety" }}
+        text="Naložíte, přivezete, my je před vámi přebereme a peníze dostanete na ruku. Naklikejte, co vezete, a hned uvidíte, kolik zhruba dostanete."
+        cta={{ label: "Spočítat, kolik dostanu", href: "#palety" }}
         img=""
         alt="Dvě použité palety na sobě, horní chybí prkno"
         variant="drawing"
@@ -71,7 +71,7 @@ export default function Soukromnici() {
       <section className={`${WRAP} py-20 md:py-28`} data-anchor="palety" id="palety">
         <div className="beat max-w-3xl">
           <h2 className={H2}>Pošlete nám, co máte</h2>
-          <p className="mt-3 text-[18px] leading-relaxed text-grey">Najděte svoje palety, ohrádky nebo kovové bedny a naklikejte kusy. Seznam nám pošlete přes WhatsApp, klidně s fotkou, a my se ozveme s cenou. Bereme jakékoli množství, klidně jednu.</p>
+          <p className="mt-3 text-[18px] leading-relaxed text-grey">Najděte svoje palety, ohrádky nebo kovové bedny a naklikejte kusy. Hned uvidíte, kolik zhruba dostanete. Seznam nám pak pošlete přes WhatsApp, klidně s fotkou. Bereme jakékoli množství, klidně jednu.</p>
         </div>
         <VykupKalkulacka />
       </section>
