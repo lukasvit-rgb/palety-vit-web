@@ -106,6 +106,9 @@ export function zdrojLidsky(c: Pick<Cesta, "utm" | "ref" | "gclid" | "fbclid"> |
   if (s.includes("instagram") || s === "ig" || r.includes("instagram.")) return placene ? "Instagram reklama" : "Instagram";
   if (s.includes("facebook") || s === "fb" || c.fbclid || r.includes("facebook.")) return placene ? "Facebook reklama" : "Facebook";
   if (s.includes("linkedin") || r.includes("linkedin.")) return "LinkedIn";
+  if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(s)) return "AI asistent";
+  if (s.includes("firmy.cz")) return "Firmy.cz";
+  if (s.includes("mapy.cz") || s.includes("mapy.com")) return "Mapy.cz";
   if (s) return `Kampaň: ${c.utm.source}`;
   if (/(^|\.)google\./.test(r)) return "Google vyhledávání";
   if (r.includes("firmy.cz")) return "Firmy.cz";

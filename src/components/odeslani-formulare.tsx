@@ -72,7 +72,8 @@ export async function odeslatData(data: FormData) {
   // Kontakt do CRM: šablona chce e-mail a souhlas; bez e-mailu poptávka zůstane jen v e-mailu.
   const email = String(data.get("email") ?? "").trim();
   if (email) {
-    const jmeno = [data.get("jmeno"), data.get("firma")].filter(Boolean).join(", ");
+    // jméno zvlášť od firmy: CRM z něj skládá křestní jméno, příjmení a oslovení (Lukáš 11. 12. 2026)
+    const jmeno = String(data.get("jmeno") ?? "").trim();
     await fetch(B + "/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -82,6 +83,10 @@ export async function odeslatData(data: FormData) {
         typ, stranka, firma: String(data.get("firma") ?? "").slice(0, 120),
         poptavka: [data.get("co"), data.get("palety"), data.get("poznamka")]
           .map((v) => String(v ?? "").trim()).filter(Boolean).join(" · ").slice(0, 400),
+        // pro shrnutí v potvrzovacím e-mailu: co, kam a jak často
+        palety: String(data.get("palety") ?? "").slice(0, 200),
+        misto: String(data.get("misto") ?? "").slice(0, 80),
+        frekvence: String(data.get("frekvence") ?? "").slice(0, 40),
         cesta,
       }),
       signal: AbortSignal.timeout(12000),

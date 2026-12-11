@@ -138,6 +138,9 @@ function zdrojLidsky(c) {
   if (s.includes("instagram") || s === "ig" || r.includes("instagram.")) return placene ? "Instagram reklama" : "Instagram";
   if (s.includes("facebook") || s === "fb" || c.fbclid || r.includes("facebook.")) return placene ? "Facebook reklama" : "Facebook";
   if (s.includes("linkedin") || r.includes("linkedin.")) return "LinkedIn";
+  if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(s)) return "AI asistent";
+  if (s.includes("firmy.cz")) return "Firmy.cz";
+  if (s.includes("mapy.cz") || s.includes("mapy.com")) return "Mapy.cz";
   if (s) return `Kampaň: ${c.utm.source}`;
   if (/(^|\.)google\./.test(r)) return "Google vyhledávání";
   if (r.includes("firmy.cz")) return "Firmy.cz";
@@ -170,6 +173,85 @@ function poznamka({ cesta, zdroj, typ, poptavka, firma }) {
   if (poptavka) r.push(`Poptávka: ${poptavka}`);
   if (cesta?.utm.source || cesta?.utm.medium) r.push(`UTM: ${Object.entries(cesta.utm).map(([k, v]) => `${k}=${v}`).join(", ")}`);
   return r.join("\n");
+}
+
+/* ── potvrzovací e-mail (Lukáš 11. 12. 2026): oslovení v 5. pádě a shrnutí poptávky ──
+   Ukládá se do vlastních polí kontaktu podle klíče; e-mail z AI CRM je vkládá jako {{contact.osloveni}}
+   a {{contact.shrnuti_poptavky}}. Když si skloňováním nejsme jistí, oslovení je jen „Dobrý den,“. */
+const POLE_OSLOVENI = "osloveni", POLE_SHRNUTI = "shrnuti_poptavky";
+const ID_OSLOVENI = "iyWdlca9gTJo37NBxASW"; // stejné pole podle ID, ať u známého kontaktu nepřepíšeme ruční oslovení
+const OSLOVENI_OBECNE = "Dobrý den,";
+
+/* „roman julínek“ → „Roman Julínek“; jména psaná normálně nechá být */
+function velkaPismena(s) {
+  if (!s || s !== s.toLowerCase() && s !== s.toUpperCase()) return s;
+  return s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+}
+
+const CESKE_DOMENY = /\.(cz|sk|com|eu|net|org|info|biz)$/i;
+const MEKKE = /[žščřcjťďň]$/;
+
+/* 5. pád příjmení u muže; null = nejisté, raději obecné oslovení */
+function vokativMuz(p) {
+  const m = p.toLowerCase();
+  if (/(ý|í|é|o|u|e|ě|i|y|ec|el)$/.test(m)) return /(ý|í)$/.test(m) ? p : null; // Novotný, Krejčí beze změny; Němec, Havel… radši ne
+  if (/ek$/.test(m)) return p.slice(0, -2) + "ku";                // Julínek → Julínku
+  if (/a$/.test(m)) return p.slice(0, -1) + "o";                  // Svoboda → Svobodo
+  if (/(k|h|g|ch)$/.test(m)) return p + "u";                      // Novák → Nováku
+  if (MEKKE.test(m)) return p + "i";                              // Kovář → Kováři, Bartoš → Bartoši
+  if (/[bcdfghjklmnpqstvwz]r$/.test(m)) return p.slice(0, -1) + "ře"; // Petr → Petře
+  if (/[dtnlrmpbvszf]$/.test(m)) return p + "e";                  // Navrátil → Navrátile, Kocián → Kociáne
+  return null;
+}
+
+function osloveni(krestni, prijmeni, email) {
+  if (!krestni || !prijmeni || prijmeni.includes(" ")) return OSLOVENI_OBECNE;
+  if (!/^\p{L}[\p{L}-]+$/u.test(prijmeni) || !/^\p{L}+$/u.test(krestni)) return OSLOVENI_OBECNE;
+  if (!CESKE_DOMENY.test(email.split("@")[1] ?? "")) return OSLOVENI_OBECNE; // cizinec: česky neskloňovat
+  const P = velkaPismena(prijmeni);
+  if (/á$/i.test(P)) return `Dobrý den, paní ${P},`;               // Nováková, Šejnohová
+  if (/[ae]$/i.test(krestni)) return OSLOVENI_OBECNE;              // žena s mužským příjmením, nebo Nikola, Saša…
+  const v = vokativMuz(P);
+  return v ? `Dobrý den, pane ${v},` : OSLOVENI_OBECNE;
+}
+
+/* „20 ks Čtvercová paleta 1000 × 1000, dodat do Horažďovic, pravidelně“ */
+function shrnuti({ typ, palety, misto, frekvence, poptavka }) {
+  const kde = misto ? (typ === "vykup" ? `místo nakládky: ${misto}` : `místo dodání: ${misto}`) : "";
+  const s = [palety, kde, frekvence.toLowerCase()].filter(Boolean).join(", ");
+  return (s || poptavka || "").slice(0, 250);
+}
+
+/* PUT s vlastními poli; ostatní údaje kontaktu nemění */
+async function ulozPole(id, pole) {
+  try {
+    const odpoved = await fetch(GHL + `/contacts/${encodeURIComponent(id)}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${process.env.GHL_API_KEY}`, Version: "2021-07-28",
+        "Content-Type": "application/json", Accept: "application/json", "User-Agent": USER_AGENT,
+      },
+      body: JSON.stringify({ customFields: pole }),
+      signal: AbortSignal.timeout(timeoutMs()),
+    });
+    if (!odpoved.ok) console.error("[lead] pole se neuložila", odpoved.status);
+  } catch (e) { console.error("[lead] pole se neuložila:", e?.message ?? "chyba"); }
+}
+
+/* Štítek typu poptávky nejdřív sundat, ať automatika v CRM poběží i u zákazníka, který už poptával
+   (spouštěč „štítek přidán“ jinak u známého kontaktu nezareaguje). */
+async function sundejStitek(id, stitek) {
+  try {
+    await fetch(GHL + `/contacts/${encodeURIComponent(id)}/tags`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${process.env.GHL_API_KEY}`, Version: "2021-07-28",
+        "Content-Type": "application/json", Accept: "application/json", "User-Agent": USER_AGENT,
+      },
+      body: JSON.stringify({ tags: [stitek] }),
+      signal: AbortSignal.timeout(timeoutMs()),
+    });
+  } catch (e) { console.error("[lead] štítek se nesundal:", e?.message ?? "chyba"); }
 }
 
 /* Poznámka k vyřízení poptávky; selhání poznámky poptávku nezastaví (je i v e-mailu). */
@@ -326,7 +408,17 @@ export default async function (req) {
     return json({ chyba: "Bez souhlasu se zpracováním údajů to bohužel nejde." }, 400);
   }
 
-  const [krestni, ...zbytek] = jmeno.split(/\s+/).filter(Boolean);
+  // Starší stránky posílaly „jméno, firma“ v jednom: firmu z jména odřízneme (firma jde zvlášť).
+  const firma = text(telo.firma, 120);
+  const jenJmeno = velkaPismena(jmeno.split(",")[0].trim());
+  const [krestni, ...zbytek] = jenJmeno.split(/\s+/).filter(Boolean);
+  const pole = [
+    { key: POLE_OSLOVENI, field_value: osloveni(krestni, zbytek.join(" "), email) },
+    { key: POLE_SHRNUTI, field_value: shrnuti({
+      typ, palety: text(telo.palety, 200), misto: text(telo.misto, 80),
+      frekvence: text(telo.frekvence, 40), poptavka: text(telo.poptavka, 250),
+    }) },
+  ];
   try { konfigurace(); }
   catch {
     console.error("[lead] chybí povinná konfigurace");
@@ -387,6 +479,10 @@ export default async function (req) {
       const pripraveno = await zacniVzdaleneOdeslani(zabrano.id, zabrano.vlastnik);
       if (pripraveno.stav !== "ok") throw new Error("zastaralý idempotency lease");
       vzdalenaMutaceZajistena = true;
+      // Ruční oslovení u známého kontaktu necháme; shrnutí je vždy k nové poptávce.
+      const maOsloveni = (nalezeny.customFields ?? []).some((f) => f?.id === ID_OSLOVENI && String(f.value ?? "").trim());
+      await ulozPole(nalezeny.id, maOsloveni ? pole.filter((p) => p.key !== POLE_OSLOVENI) : pole);
+      if (typ) await sundejStitek(nalezeny.id, `poptavka-${typ}`);
       await ghl(`/contacts/${encodeURIComponent(nalezeny.id)}/tags`, { tags: stitky });
       await pridejPoznamku(nalezeny.id, textPoznamky);
       const dokonceno = await dokoncitOdeslani(zabrano.id, zabrano.vlastnik);
@@ -403,6 +499,7 @@ export default async function (req) {
       email,
       firstName: krestni ?? "",
       lastName: zbytek.join(" "),
+      ...(firma ? { companyName: firma } : {}),
       ...(telefon ? { phone: telefon } : {}),
       source: `${process.env.MAGNET_SOURCE ?? "lead magnet"} · ${zdroj}`.slice(0, 100),
       // Doklad souhlasu. `fieldValue` je aktuální tvar, `field_value` je
@@ -415,7 +512,9 @@ export default async function (req) {
       } : {}),
     });
 
-    // 3) Štítky až druhým voláním — `tags` v těle by přepsaly celé pole. Pak poznámka s cestou.
+    // 3) Oslovení a shrnutí pro potvrzovací e-mail zvlášť (chyba v nich nesmí shodit založení kontaktu),
+    //    pak štítky — `tags` v těle by přepsaly celé pole. Nakonec poznámka s cestou.
+    await ulozPole(contact.id, pole);
     await ghl(`/contacts/${encodeURIComponent(contact.id)}/tags`, { tags: stitky });
     await pridejPoznamku(contact.id, textPoznamky);
 
