@@ -16,6 +16,9 @@ const KLIC_STARY = "pv-cookies"; // dřívější souhlas jen s Analytics
 const ZAPNUTO = INDEXOVAT || process.env.NEXT_PUBLIC_MERENI_TEST === "ano";
 const NACIST_GOOGLE = INDEXOVAT;
 const OTEVRIT = "pv-cookies-otevrit";
+// Počítadlo návštěv bez cookies (Cloudflare Web Analytics): nic neukládá, nikoho nesleduje napříč weby,
+// proto běží i bez souhlasu. Kód webu (veřejný, smí být ve stránce) přichází při sestavení. Od 14. 12. 2026.
+const CF_TOKEN = process.env.NEXT_PUBLIC_CF_WEB_TOKEN || "";
 
 type Volba = "ano" | "ne";
 
@@ -82,6 +85,15 @@ function sledovatKontakty() {
   }, true);
 }
 
+function spustitPocitadlo() {
+  if (!NACIST_GOOGLE || !CF_TOKEN || document.querySelector("script[data-cf-beacon]")) return;
+  const s = document.createElement("script");
+  s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_TOKEN, spa: true }));
+  document.head.appendChild(s);
+}
+
 function smazatCookiesGoogle() {
   const domeny = ["", location.hostname, "." + location.hostname.replace(/^www\./, "")];
   for (const c of document.cookie.split(";")) {
@@ -106,6 +118,7 @@ export function Mereni() {
 
   useEffect(() => {
     sledovatKontakty();
+    spustitPocitadlo();
     if (!ZAPNUTO) return;
     const v = cist();
     if (v === "ano") spustitGoogle();

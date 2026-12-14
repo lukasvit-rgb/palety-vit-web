@@ -32,6 +32,7 @@ const ODDILY: [string, string[]][] = [
   ["Cookies a měření návštěvnosti", [
     "Web sám ukládá jen to, co potřebuje k fungování, a vaši volbu v liště cookies (v prohlížeči, ne v cookies).",
     "Jen když kliknete na „Souhlasím“, spustíme Google Analytics a Google Ads od Google Ireland Ltd. Ukládají cookies _ga a _gcl (až 2 roky). Z nich vidíme, které stránky lidé čtou, odkud přišli a které reklamy přivádějí poptávky. Do Googlu nepředáváme jméno, e-mail ani telefon.",
+    "Počet návštěv a to, odkud lidé přišli, počítáme i bez souhlasu přes Cloudflare Web Analytics (Cloudflare, Inc.). Neukládá žádné cookies ani nic jiného do vašeho prohlížeče, nesleduje vás napříč weby a nepracuje s vaší IP adresou pro identifikaci. Vidíme jen souhrnná čísla.",
     "Mapu Google v kontaktu načteme až po kliknutí na „Zobrazit mapu Google“. Google při tom může ukládat vlastní cookies.",
     "Souhlas můžete kdykoli změnit nebo odvolat odkazem „Nastavení cookies“ v patičce webu.",
   ]],
