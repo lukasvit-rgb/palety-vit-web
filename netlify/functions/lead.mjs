@@ -25,6 +25,7 @@
 import { getStore } from "@netlify/blobs";
 import { createHmac, randomUUID } from "node:crypto";
 import { zpracujPoptavku } from "../lib/poptavka-ai.mjs";
+import { zapisDoPaletaku, paletakZapnuto } from "../lib/paletak.mjs";
 
 const GHL = "https://services.leadconnectorhq.com";
 const OKNO_S = 10 * 60;
@@ -255,10 +256,11 @@ async function sundejStitek(id, stitek) {
   } catch (e) { console.error("[lead] štítek se nesundal:", e?.message ?? "chyba"); }
 }
 
-/* Poznámka k vyřízení poptávky; selhání poznámky poptávku nezastaví (je i v e-mailu). */
+/* Poznámka k vyřízení poptávky; selhání poznámky poptávku nezastaví (je i v e-mailu).
+   Vrací ID poznámky (značka poptávky pro Paleťák), nebo null. */
 async function pridejPoznamku(id, telo) {
-  try { await ghl(`/contacts/${encodeURIComponent(id)}/notes`, { body: telo }); }
-  catch (e) { console.error("[lead] poznámka se neuložila:", e?.message ?? "chyba"); }
+  try { const d = await ghl(`/contacts/${encodeURIComponent(id)}/notes`, { body: telo }); return d?.note?.id ?? d?.id ?? null; }
+  catch (e) { console.error("[lead] poznámka se neuložila:", e?.message ?? "chyba"); return null; }
 }
 
 /* ── bounded anti-abuse + idempotence v existujících Netlify Blobs ───── */
@@ -374,13 +376,43 @@ async function uvolnitOdeslani(id, vlastnik) {
   });
 }
 
-/* AI shrnutí poptávky (netlify/lib/poptavka-ai.mjs) až po odpovědi zákazníkovi; bez ANTHROPIC_API_KEY se nevolá. */
-function aiNaPozadi(context, id, data) {
+/* Po odpovědi zákazníkovi, na pozadí (Lukáš 16. 12. 2026):
+   1) poptávka hned do Paleťáku (netlify/lib/paletak.mjs; bez PALETAK_POPTAVKY_KLIC se nezapisuje),
+   2) AI shrnutí (netlify/lib/poptavka-ai.mjs; bez ANTHROPIC_API_KEY se nevolá) jednou, výsledek do CRM i do Paleťáku.
+   Značka poptávky = ID poznámky v CRM; Paleťák podle ní nic nezdvojí. Chyba nikdy nic neshodí. */
+function naPozadi(context, id, data, proPaletak, idPoznamky) {
   if (!context?.waitUntil) return;
-  context.waitUntil(zpracujPoptavku(data, {
-    poznamka: (t) => pridejPoznamku(id, t),
-    stitky: (tags) => ghl(`/contacts/${encodeURIComponent(id)}/tags`, { tags }).catch(() => {}),
-  }));
+  const zaklad = proPaletak && paletakZapnuto() ? {
+    ...proPaletak,
+    externi_id: idPoznamky ? `crm-note:${idPoznamky}` : `web:${randomUUID()}`,
+    crm_contact_id: id,
+    odkaz_crm: `https://app.cliqsales.cz/v2/location/${process.env.GHL_LOCATION_ID}/contacts/detail/${id}`,
+  } : null;
+  context.waitUntil((async () => {
+    if (zaklad) await zapisDoPaletaku(zaklad);
+    await zpracujPoptavku(data, {
+      poznamka: (t) => pridejPoznamku(id, t),
+      stitky: (tags) => ghl(`/contacts/${encodeURIComponent(id)}/tags`, { tags }).catch(() => {}),
+      // celá data znovu: kdyby první zápis neprošel, poptávka se založí i se shrnutím
+      paletak: zaklad ? (ai) => zapisDoPaletaku({ ...zaklad, ai }) : null,
+    });
+  })());
+}
+
+/* Co jde do Paleťáku: kontakt pro obchod, obsah poptávky, odkud přišel. Jen poptávky (s typem nebo textem). */
+function poptavkaProPaletak({ typ, telo, firma, jmeno, email, telefon, zdroj, cesta }) {
+  const palety = text(telo.palety, 200), misto = text(telo.misto, 80), frekvence = text(telo.frekvence, 40);
+  const poptavka = text(telo.poptavka, 2000);
+  if (!typ && !poptavka && !palety) return null;
+  return {
+    druh: typ === "vykup" ? "vykup" : "prodej",
+    firma, kontakt: jmeno, email, telefon, ico: text(telo.ico, 20),
+    co: [["ohradky", "vykres", "navrhar"].includes(typ) ? TYPY[typ] : null, palety, frekvence,
+      misto ? (typ === "vykup" ? `nakládka: ${misto}` : `místo: ${misto}`) : null].filter(Boolean).join(" · "),
+    poznamka: poptavka,
+    kanal: stitekZdroje(zdroj).slice("zdroj-".length).replace(/-/g, "_"),
+    stranka: text(telo.stranka, 300) || cesta?.stranky.at(-1)?.p || cesta?.vstup || "",
+  };
 }
 
 export default async function (req, context) {
@@ -435,6 +467,7 @@ export default async function (req, context) {
     palety: text(telo.palety, 200), misto: text(telo.misto, 80),
     frekvence: text(telo.frekvence, 40), poptavka: text(telo.poptavka, 400),
   };
+  const proPaletak = poptavkaProPaletak({ typ, telo, firma, jmeno: jenJmeno, email, telefon, zdroj, cesta });
   try { konfigurace(); }
   catch {
     console.error("[lead] chybí povinná konfigurace");
@@ -500,10 +533,10 @@ export default async function (req, context) {
       await ulozPole(nalezeny.id, maOsloveni ? pole.filter((p) => p.id !== ID_OSLOVENI) : pole);
       if (typ) await sundejStitek(nalezeny.id, `poptavka-${typ}`);
       await ghl(`/contacts/${encodeURIComponent(nalezeny.id)}/tags`, { tags: stitky });
-      await pridejPoznamku(nalezeny.id, textPoznamky);
+      const idPoznamky = await pridejPoznamku(nalezeny.id, textPoznamky);
       const dokonceno = await dokoncitOdeslani(zabrano.id, zabrano.vlastnik);
       if (dokonceno.stav !== "ok") throw new Error("idempotency stav se nepodařilo dokončit");
-      aiNaPozadi(context, nalezeny.id, proAI);
+      naPozadi(context, nalezeny.id, proAI, proPaletak, idPoznamky);
       return json({ ok: true });
     }
 
@@ -533,11 +566,11 @@ export default async function (req, context) {
     //    pak štítky — `tags` v těle by přepsaly celé pole. Nakonec poznámka s cestou.
     await ulozPole(contact.id, pole);
     await ghl(`/contacts/${encodeURIComponent(contact.id)}/tags`, { tags: stitky });
-    await pridejPoznamku(contact.id, textPoznamky);
+    const idPoznamky = await pridejPoznamku(contact.id, textPoznamky);
 
     const dokonceno = await dokoncitOdeslani(zabrano.id, zabrano.vlastnik);
     if (dokonceno.stav !== "ok") throw new Error("idempotency stav se nepodařilo dokončit");
-    aiNaPozadi(context, contact.id, proAI);
+    naPozadi(context, contact.id, proAI, proPaletak, idPoznamky);
     return json({ ok: true });
   } catch (err) {
     if (vzdalenaMutaceZajistena)
