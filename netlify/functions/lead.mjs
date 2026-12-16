@@ -24,6 +24,7 @@
 
 import { getStore } from "@netlify/blobs";
 import { createHmac, randomUUID } from "node:crypto";
+import { zpracujPoptavku } from "../lib/poptavka-ai.mjs";
 
 const GHL = "https://services.leadconnectorhq.com";
 const OKNO_S = 10 * 60;
@@ -373,7 +374,16 @@ async function uvolnitOdeslani(id, vlastnik) {
   });
 }
 
-export default async function (req) {
+/* AI shrnutí poptávky (netlify/lib/poptavka-ai.mjs) až po odpovědi zákazníkovi; bez ANTHROPIC_API_KEY se nevolá. */
+function aiNaPozadi(context, id, data) {
+  if (!context?.waitUntil) return;
+  context.waitUntil(zpracujPoptavku(data, {
+    poznamka: (t) => pridejPoznamku(id, t),
+    stitky: (tags) => ghl(`/contacts/${encodeURIComponent(id)}/tags`, { tags }).catch(() => {}),
+  }));
+}
+
+export default async function (req, context) {
   if (req.method !== "POST") return json({ chyba: "Podporovaná metoda je POST." }, 405);
 
   // Tělo se čte jako text kvůli stropu velikosti — bez něj sem jde poslat
@@ -419,6 +429,12 @@ export default async function (req) {
       frekvence: text(telo.frekvence, 40), poptavka: text(telo.poptavka, 250),
     }) },
   ];
+  // Pro AI jen obsah poptávky, oslovení a firma; e-mail ani telefon ne.
+  const proAI = {
+    typ, firma, zdroj, osloveni: pole[0].field_value,
+    palety: text(telo.palety, 200), misto: text(telo.misto, 80),
+    frekvence: text(telo.frekvence, 40), poptavka: text(telo.poptavka, 400),
+  };
   try { konfigurace(); }
   catch {
     console.error("[lead] chybí povinná konfigurace");
@@ -487,6 +503,7 @@ export default async function (req) {
       await pridejPoznamku(nalezeny.id, textPoznamky);
       const dokonceno = await dokoncitOdeslani(zabrano.id, zabrano.vlastnik);
       if (dokonceno.stav !== "ok") throw new Error("idempotency stav se nepodařilo dokončit");
+      aiNaPozadi(context, nalezeny.id, proAI);
       return json({ ok: true });
     }
 
@@ -520,6 +537,7 @@ export default async function (req) {
 
     const dokonceno = await dokoncitOdeslani(zabrano.id, zabrano.vlastnik);
     if (dokonceno.stav !== "ok") throw new Error("idempotency stav se nepodařilo dokončit");
+    aiNaPozadi(context, contact.id, proAI);
     return json({ ok: true });
   } catch (err) {
     if (vzdalenaMutaceZajistena)

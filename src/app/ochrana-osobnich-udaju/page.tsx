@@ -23,6 +23,7 @@ const ODDILY: [string, string[]][] = [
   ["Komu je předáváme", [
     "Formuláře běží na hostingu Netlify, poptávka nám přijde e-mailem.",
     "Kontakt si ukládáme do našeho systému pro správu zákazníků (CRM CliqSales).",
+    "Text poptávky (bez e-mailu a telefonu) nechává náš systém shrnout nástrojem umělé inteligence Claude od společnosti Anthropic, PBC (USA), aby ji obchodník rychleji vyřídil. Anthropic údaje zpracovává jen pro nás a nepoužívá je k učení svých modelů. Nabídku vám vždy připraví a pošle člověk.",
     "Když odešlete poptávku, uložíme k ní i to, odkud jste na web přišli (například z vyhledávání nebo z reklamy) a které stránky jste prošli. Pomáhá nám to poptávku vyřídit. Dokud poptávku neodešlete, zůstávají tyto údaje jen ve vašem prohlížeči.",
     "Dopravcům předáme jen to, co potřebují k doručení (místo a kontakt na místě). Nikomu údaje neprodáváme.",
   ]],
